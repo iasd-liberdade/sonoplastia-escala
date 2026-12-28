@@ -62,6 +62,12 @@ canvas.cena{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fader .db::before{content:"";position:absolute;right:100%;margin-right:5px;top:50%;width:9px;height:1px;background:#7d73b8}
 .ab-botoes{display:flex;flex-direction:column;gap:8px;align-items:center}
 .ab-adm{padding:8px;color:#cfc8f3;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#6f64b5}
+.ab-toque{display:none}
+#abertura.espera .ab-toque{display:flex;flex-direction:column;align-items:center;gap:16px;font-weight:600;font-size:18px;padding:8px 20px 22px}
+#abertura.espera :is(.ab-dica,.fader,.ab-botoes){display:none}
+.ab-toque span{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle,#fff3d8 0 18%,var(--lampada) 19% 44%,transparent 45%);position:relative}
+.ab-toque span::before,.ab-toque span::after{content:"";position:absolute;inset:0;border:2px solid var(--lampada);border-radius:50%;animation:onda 2s infinite ease-out}.ab-toque span::after{animation-delay:1s}
+@keyframes onda{from{transform:scale(.5);opacity:1}to{transform:scale(1.7);opacity:0}}
 #veu{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 52%,#fffaf0 0,#ffdc9e 38%,#ffb44a 100%)}
 
 /* ───────── Botões e campos ───────── */
@@ -374,6 +380,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
     </div>
     <div class="ab-titulo"><h1>Escala de<br>Sonoplastia</h1><p>Quem cuida do som em cada culto, ensaio e programação da nossa igreja.</p></div>
     <div class="ab-ctrl">
+      <button class="ab-toque" id="abToque"><span></span>Toque para começar</button>
       <div class="ab-dica" id="abDica">Suba o fader para entrar</div>
       <div class="fader parado" id="fader" role="slider" tabindex="0" aria-label="Volume. Suba até o máximo para entrar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="fenda"><i></i></div><div class="cabo"></div>
@@ -631,21 +638,26 @@ const Cena = (() => {
 
 // ================== SOM DA ABERTURA (sintetizado, sem arquivo) ==================
 const Som = (() => {
-  let c, mestre, filtro, ativo = true; try { ativo = localStorage.getItem('sonoSom') !== '0'; } catch {}
+  // Alto-falante de celular não reproduz graves: nele o som abre mais claro e mais forte
+  const CEL = matchMedia('(pointer: coarse)').matches, F0 = CEL ? 520 : 180, FORCA = CEL ? .62 : .3;
+  let c, mestre, filtro, dorme, ativo = true; try { ativo = localStorage.getItem('sonoSom') !== '0'; } catch {}
   const api = {
     get ativo() { return ativo; },
     alternar() { ativo = !ativo; try { localStorage.setItem('sonoSom', ativo ? '1' : '0'); } catch {} if (!ativo) api.fim(.2); return ativo; },
     iniciar() {
-      if (c || !ativo) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      c = new AC(); c.resume(); mestre = c.createGain(); mestre.gain.value = 0; filtro = c.createBiquadFilter(); filtro.type = 'lowpass'; filtro.frequency.value = 180;
+      if (!ativo) return; clearTimeout(dorme);
+      if (c) { if (c.state !== 'running') c.resume().catch(() => {}); return; } // o mesmo contexto serve para rever a abertura
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      c = new AC(); c.resume().catch(() => {}); mestre = c.createGain(); mestre.gain.value = 0; filtro = c.createBiquadFilter(); filtro.type = 'lowpass'; filtro.frequency.value = F0;
       const n = c.sampleRate * 3, ir = c.createBuffer(2, n, c.sampleRate);
       for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); }
       const rev = c.createConvolver(); rev.buffer = ir; const seco = c.createGain(); seco.gain.value = .5; const comp = c.createDynamicsCompressor();
       filtro.connect(seco).connect(mestre); filtro.connect(rev).connect(mestre); mestre.connect(comp).connect(c.destination);
       [73.42, 110, 146.83, 220, 293.66, 369.99, 440].forEach((f, i) => [-5, 6].forEach(det => { const o = c.createOscillator(), g = c.createGain(); o.type = i < 2 ? 'triangle' : 'sawtooth'; o.frequency.value = f; o.detune.value = det; g.gain.value = .13 / (1 + i * .45); o.connect(g).connect(filtro); o.start(); }));
     },
-    nivel(v) { if (!c || !ativo) return; mestre.gain.setTargetAtTime(v * .3, c.currentTime, .12); filtro.frequency.setTargetAtTime(180 + v * v * 3600, c.currentTime, .12); },
-    fim(s = 2.6) { if (!c) return; const x = c; c = null; mestre.gain.cancelScheduledValues(x.currentTime); mestre.gain.setTargetAtTime(0, x.currentTime, s / 4); setTimeout(() => x.close(), s * 1500); }
+    tocando: () => !!c && c.state === 'running',
+    nivel(v) { if (!c || !ativo) return; const t = c.currentTime; mestre.gain.cancelScheduledValues(t); mestre.gain.setTargetAtTime(v * FORCA, t, .12); filtro.frequency.setTargetAtTime(F0 + v * v * 3800, t, .12); },
+    fim(s = 2.6) { if (!c) return; const t = c.currentTime; mestre.gain.cancelScheduledValues(t); mestre.gain.setTargetAtTime(0, t, s / 4); clearTimeout(dorme); dorme = setTimeout(() => c.suspend().catch(() => {}), s * 1500); }
   };
   return api;
 })();
@@ -1185,8 +1197,8 @@ let vol = 0, indo = false, subindo = 0, irAdmin = false;
 [['∞', 0], ['30', .22], ['20', .42], ['10', .62], ['5', .8], ['0', 1]].forEach(([t, p]) => { const s = document.createElement('span'); s.className = 'db'; s.textContent = t; s.style.cssText = `bottom:calc(22px + ${p}*(100% - 44px));--p:calc(23px + ${p}*(100% - 46px))`; fader.append(s); });
 const uiSom = () => $('#abSom').innerHTML = ico(Som.ativo ? 'som' : 'mudo') + (Som.ativo ? 'Som ligado' : 'Som desligado');
 function volume(v) {
-  if (indo) return; vol = Math.max(0, Math.min(1, v)); ab.style.setProperty('--v', vol.toFixed(4)); fader.setAttribute('aria-valuenow', Math.round(vol * 100)); Cena.alvo = vol; Som.nivel(vol);
-  $('#abDica').textContent = vol < .04 ? 'Suba o fader para entrar' : vol < .5 ? 'Continue subindo' : vol < .97 ? 'Mais um pouco' : 'No ar';
+  if (indo) return; vol = Math.max(0, Math.min(1, v)); ab.style.setProperty('--v', vol.toFixed(4)); fader.setAttribute('aria-valuenow', Math.round(vol * 100)); Cena.alvo = vol; if (vol) Som.nivel(Math.max(vol, .16));
+  $('#abDica').textContent = vol < .04 ? (matchMedia('(max-width: 700px)').matches ? 'Arraste para a direita para entrar' : 'Suba o fader para entrar') : vol < .5 ? 'Continue' : vol < .97 ? 'Mais um pouco' : 'No ar';
   if (vol > .985) passar();
 }
 function subir() { if (indo || subindo) return; fader.classList.remove('parado'); Som.iniciar(); if (CALMO) return volume(1); const v0 = vol, t0 = performance.now(); const f = n => { const k = Math.min(1, (n - t0) / 2300); volume(v0 + (1 - v0) * (k * k * (3 - 2 * k))); subindo = k < 1 && !indo ? requestAnimationFrame(f) : 0; }; subindo = requestAnimationFrame(f); }
@@ -1200,7 +1212,11 @@ function passar() {
 }
 function abertura() {
   indo = false; vol = 0; ab.hidden = false; ab.classList.remove('indo'); $('#app').inert = true; Cena.montar($('#palco'), 'abertura'); Cena.entrar = 0; Cena.amp = 0; fader.classList.add('parado'); volume(0); uiSom(); Cena.ligar();
+  // No celular o navegador só libera som depois de um toque completo; arrastar não conta. Por isso pede um toque antes do fader.
+  const gesto = navigator.userActivation?.isActive; ab.classList.toggle('espera', Som.ativo && !gesto && matchMedia('(pointer: coarse)').matches); if (gesto) Som.iniciar();
 }
+function comecar() { if (!ab.classList.contains('espera')) return; ab.classList.remove('espera'); Som.iniciar(); Som.nivel(.16); } // um sopro de som confirma que está ligado
+ab.addEventListener('click', e => { if (!e.target.closest('#abSom')) comecar(); });
 { let ativo = false, dx = 0; const deitado = () => fader.clientWidth > fader.clientHeight;
   const ler = e => { const r = fader.getBoundingClientRect(); return deitado() ? (e.clientX - r.left - 23) / (r.width - 46) : 1 - (e.clientY - r.top - 22) / (r.height - 44); };
   fader.addEventListener('pointerdown', e => { if (indo) return; cancelAnimationFrame(subindo); subindo = 0; ativo = true; fader.setPointerCapture(e.pointerId); fader.classList.remove('parado'); Som.iniciar(); const v = ler(e); dx = Math.abs(v - vol) < .14 ? v - vol : 0; volume(v - dx); });
@@ -1209,7 +1225,7 @@ function abertura() {
   fader.addEventListener('keydown', e => { const p = { ArrowUp: .06, ArrowRight: .06, ArrowDown: -.06, ArrowLeft: -.06, PageUp: .2, PageDown: -.2 }[e.key]; if (p) { e.preventDefault(); fader.classList.remove('parado'); Som.iniciar(); volume(vol + p); } else if (['Enter', ' ', 'End'].includes(e.key)) { e.preventDefault(); subir(); } });
 }
 $('#abEntrar').onclick = subir; $('#abAdm').onclick = () => { irAdmin = true; subir(); };
-$('#abSom').onclick = () => { Som.alternar(); uiSom(); if (Som.ativo && vol > .03) { Som.iniciar(); Som.nivel(vol); } };
+$('#abSom').onclick = () => { Som.alternar(); uiSom(); ab.classList.remove('espera'); if (Som.ativo) { Som.iniciar(); Som.nivel(Math.max(vol, .16)); } };
 
 // ================== INÍCIO DE TUDO ==================
 uiAdmin(); uiInstalar(); conectar();
