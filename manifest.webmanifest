@@ -1,7 +1,7 @@
 {
   "id": "/sonoplastia-escala/",
-  "name": "Escala de Sonoplastia",
-  "short_name": "Sonoplastia",
+  "name": "Escala",
+  "short_name": "Escala",
   "description": "Escala da equipe de som da Igreja Adventista Liberdade.",
   "lang": "pt-BR",
   "start_url": "./",
@@ -10,14 +10,55 @@
   "orientation": "any",
   "background_color": "#130E33",
   "theme_color": "#0C0826",
-  "categories": ["productivity", "lifestyle"],
+  "categories": [
+    "productivity",
+    "lifestyle"
+  ],
   "icons": [
-    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icone-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icone-mascara-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Ver a escala", "url": "./#escala", "icons": [{ "src": "icone-192.png", "sizes": "192x192" }] },
-    { "name": "Ranking", "url": "./#ranking", "icons": [{ "src": "icone-192.png", "sizes": "192x192" }] }
+    {
+      "name": "Ver a escala",
+      "url": "./#escala",
+      "icons": [
+        {
+          "src": "icone-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Ranking",
+      "url": "./#ranking",
+      "icons": [
+        {
+          "src": "icone-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://iasd-liberdade.github.io/sonoplastia-escala/manifest.webmanifest"
+    }
   ]
 }

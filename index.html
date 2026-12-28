@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="versao" content="2c572ce3ff15">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="versao" content="9a246a86f7d2">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da equipe de som da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -12,9 +12,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Sonoplastia">
+<meta name="apple-mobile-web-app-title" content="Escala">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Escala de Sonoplastia - Igreja Adventista Liberdade</title>
+<title>Escala | Sonoplastia Liberdade</title>
 <style>
 @font-face{font-family:Anybody;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/anybody@6.0.1/files/anybody-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:50% 150%;font-display:swap}
 @font-face{font-family:'Instrument Sans';src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/instrument-sans@6.0.0/files/instrument-sans-latin-wght-normal.woff2) format('woff2');font-weight:400 700;font-display:swap}
@@ -25,9 +25,11 @@
   --mola:cubic-bezier(.2,1.25,.35,1);--suave:cubic-bezier(.2,.7,.2,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
+html,body{touch-action:pan-x pan-y}
 html{color-scheme:dark;-webkit-text-size-adjust:100%}
 body{font:400 15px/1.5 var(--txt);color:var(--tinta);background:var(--fundo);min-height:100dvh;overflow-x:hidden}
 button,input,select{font:inherit;color:inherit}
+input,select{font-size:16px} /* abaixo disso o iPhone aproxima a tela ao digitar */
 button{background:none;border:0;cursor:pointer;text-align:inherit}
 button:disabled{cursor:not-allowed;opacity:.45}
 :focus-visible{outline:2px solid var(--lampada);outline-offset:3px}
@@ -48,7 +50,7 @@ canvas.cena{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ab-topo .marca{height:clamp(44px,12vw,54px)}
 .ab-som{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:rgba(12,8,38,.55);font-size:14px}
 .ab-titulo{grid-row:3;align-self:end;pointer-events:none}
-.ab-titulo h1{font-size:clamp(38px,5.3vw,112px);font-weight:800;line-height:.92;font-stretch:calc(50% + var(--v)*100%);white-space:nowrap;text-shadow:0 4px 40px rgba(12,8,38,.7)}
+.ab-titulo h1{font-size:clamp(56px,9.4vw,190px);font-weight:800;line-height:.92;font-stretch:calc(50% + var(--v)*100%);white-space:nowrap;text-shadow:0 4px 40px rgba(12,8,38,.7)}
 .ab-titulo p{margin-top:18px;max-width:38ch;color:#d5cff5;font-size:17px}
 .ab-ctrl{grid-column:2;grid-row:2/4;align-self:end;display:flex;flex-direction:column;align-items:center;gap:18px}
 .ab-dica{font-weight:600;font-size:15px}
@@ -255,13 +257,31 @@ main .novo{align-items:center}
 #rc{display:block;width:min(280px,72vw);height:auto;aspect-ratio:1;margin:0 auto 20px;border-radius:50%;cursor:grab;touch-action:none;box-shadow:0 0 0 4px var(--painel),0 0 0 7px var(--lampada)}#rc:active{cursor:grabbing}
 #rz{width:100%;height:32px;accent-color:var(--lampada)}
 
-/* ───────── App instalado ───────── */
-.convite{display:flex;align-items:center;gap:18px;background:linear-gradient(100deg,#34288a,var(--painel2));border-radius:14px;padding:18px 20px;margin-bottom:22px}
-.convite img{width:58px;height:58px;flex:none}.convite div{flex:1;min-width:0}.convite b{display:block;font:750 18px/1.2 var(--disp)}.convite p{color:#d5cff5;margin-top:4px}
-.convite .acoes{flex:none}
-.comoinst{list-style:none;counter-reset:p;display:grid;gap:18px}.comoinst li{counter-increment:p;position:relative;padding-left:46px;min-height:32px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px}
-.comoinst li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--painel2);font:800 15px/1 var(--disp)}
-.comoinst svg.i{color:var(--lampada)}
+/* ───────── Instalar ───────── */
+#porta{position:fixed;inset:0;z-index:55;overflow:auto;background:radial-gradient(90% 52% at 50% 0,#43319f 0,#1d1550 58%,var(--cabine) 100%);padding:calc(26px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom))}
+#porta.com-topo{padding-top:calc(104px + env(safe-area-inset-top))}#porta:is(.com-meio,.com-esquerda,.com-direita){padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+.p-cx{max-width:440px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.p-topo{display:flex;align-items:center;gap:16px}.p-marca{width:62px;height:60px}#porta h1{font-size:40px;font-weight:800;font-stretch:125%}
+#porta:is(.com-meio,.com-esquerda,.com-direita)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(128px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--cabine) 74%,transparent);pointer-events:none}
+.p-sub{color:#d5cff5;font-size:16px;margin:12px 0 20px;max-width:34ch}
+.p-pas{width:100%;text-align:left}.p-pas h2{font-size:19px;font-weight:700;font-stretch:108%;margin-bottom:12px}
+.passo{list-style:none;counter-reset:p;display:grid;gap:8px}
+.passo li{counter-increment:p;position:relative;padding:13px 14px 13px 56px;min-height:56px;display:flex;align-items:center;border-radius:12px;background:rgba(133,119,255,.13);font-size:16px;line-height:1.4}
+.passo li::before{content:counter(p);position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--painel2);font:800 15px/1 var(--disp)}
+.passo li.um{background:rgba(255,180,74,.16);box-shadow:inset 0 0 0 1.5px var(--lampada)}.passo li.um::before{background:var(--lampada);color:#2a1600}
+.passo svg.i{display:inline-block;vertical-align:-5px;width:22px;height:22px;color:var(--lampada);margin:0 1px}
+.p-bts{width:100%;display:grid;gap:10px;margin-top:16px;position:relative}.p-bts .bt{min-height:56px;font-size:17px;text-decoration:none}
+.p-nota{color:var(--mudo);font-size:14px;margin-top:20px;max-width:38ch}
+.p-ok{background:rgba(69,214,155,.16);box-shadow:inset 0 0 0 1.5px var(--verde);border-radius:14px;padding:20px;line-height:1.45}.p-ok b{display:block;font:750 23px/1.2 var(--disp);color:#a9f3d3;margin-bottom:8px}
+.p-seta{position:fixed;z-index:56;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;font-weight:700;color:#2a1600;animation:vai 1.15s ease-in-out infinite}
+.p-seta span{background:var(--lampada);padding:6px 14px;border-radius:99px;font-size:15px;white-space:nowrap;box-shadow:0 8px 24px rgba(5,2,22,.5)}
+.p-seta svg{width:30px;height:50px;fill:none;stroke:var(--lampada);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 4px 10px rgba(5,2,22,.6))}
+.p-seta.meio{bottom:calc(8px + env(safe-area-inset-bottom));left:50%;margin-left:-60px;width:120px}
+.p-seta.esquerda{bottom:calc(8px + env(safe-area-inset-bottom));left:max(6px,calc(27% - 60px));width:120px}
+.p-seta.direita{bottom:calc(8px + env(safe-area-inset-bottom));right:8px;align-items:flex-end}.p-seta.direita svg{margin-right:6px}
+.p-seta.topo{top:calc(8px + env(safe-area-inset-top));right:8px;flex-direction:column-reverse;align-items:flex-end}.p-seta.topo svg{transform:rotate(180deg);margin-right:2px}
+.p-seta.botao{position:static;margin:4px 0 2px}.p-seta.botao svg{height:38px}
+@keyframes vai{50%{transform:translateY(9px)}}.p-seta.topo{animation-name:vem}@keyframes vem{50%{transform:translateY(-9px)}}
 
 /* ───────── Diálogo e aviso ───────── */
 dialog{margin:auto;border:0;border-radius:18px;background:var(--painel);color:var(--tinta);padding:28px;width:min(480px,calc(100vw - 28px));max-height:86dvh;box-shadow:0 40px 100px rgba(4,1,20,.7)}
@@ -302,7 +322,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   /* abertura: fader deitado, no alcance do polegar */
   .ab-ui{grid-template:auto auto 1fr auto/minmax(0,1fr)}
   .ab-titulo{grid-row:2;align-self:start;margin-top:26px}
-  .ab-titulo h1{font-size:9.1vw}
+  .ab-titulo h1{font-size:15.8vw}
   .ab-titulo p{font-size:16px;margin-top:12px;opacity:calc(1 - var(--v)*1.7)}
   .anoN{display:block!important;text-align:center;font:800 22px/1 var(--disp)}.focos .s{display:none}
   .abas button{white-space:nowrap}
@@ -316,7 +336,6 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   @keyframes convite{0%,55%,100%{transform:none}25%{transform:translateX(26px)}}
   .ab-botoes{flex-direction:row;width:100%;justify-content:space-between}
 
-  .convite{flex-wrap:wrap}.convite .acoes{width:100%}.convite .bt{flex:1}
   .heroi{min-height:560px;margin-inline:-4px}
   .heroi::before{background:linear-gradient(to top,rgba(18,12,50,.96) 24%,rgba(18,12,50,.5) 52%,transparent 74%)}
   .heroi h2{font-size:12vw;font-stretch:100%}.heroi h2.longo{font-size:9vw}
@@ -343,8 +362,8 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="gv" gradientUnits="userSpaceOnUse" x1="0" y1="22" x2="0" y2="61"><stop stop-color="#B3A8FF"/><stop offset="1" stop-color="#6F5FF2"/></linearGradient>
-<symbol id="marca" viewBox="0 0 64 62"><path d="M38.70 26.56L43.50 30.11V59.90H38.70Z" fill="url(#gv)" stroke="url(#gv)" stroke-width="2.2" stroke-linejoin="round" style="transform-origin:0 61px;transform:scaleY(calc(.22 + var(--v,1)*.78))"/><path d="M20.50 30.11L25.30 26.56V59.90H20.50Z" fill="url(#gv)" stroke="url(#gv)" stroke-width="2.2" stroke-linejoin="round" style="transform-origin:0 61px;transform:scaleY(calc(.22 + var(--v,1)*.78))"/><path d="M48.30 33.66L53.10 37.21V59.90H48.30Z" fill="url(#gv)" stroke="url(#gv)" stroke-width="2.2" stroke-linejoin="round" style="transform-origin:0 61px;transform:scaleY(calc(.22 + var(--v,1)*.78))"/><path d="M10.90 37.21L15.70 33.66V59.90H10.90Z" fill="url(#gv)" stroke="url(#gv)" stroke-width="2.2" stroke-linejoin="round" style="transform-origin:0 61px;transform:scaleY(calc(.22 + var(--v,1)*.78))"/><path d="M57.90 40.77L62.70 44.32V59.90H57.90Z" fill="url(#gv)" stroke="url(#gv)" stroke-width="2.2" stroke-linejoin="round" style="transform-origin:0 61px;transform:scaleY(calc(.22 + var(--v,1)*.78))"/><path d="M1.30 44.32L6.10 40.77V59.90H1.30Z" fill="url(#gv)" stroke="url(#gv)" stroke-width="2.2" stroke-linejoin="round" style="transform-origin:0 61px;transform:scaleY(calc(.22 + var(--v,1)*.78))"/><rect x="28.9" y="1" width="6.2" height="60" rx="2" fill="#FFB44A"/><rect x="20.6" y="9.4" width="22.8" height="8.8" rx="2.4" fill="#FFB44A"/><rect x="20.6" y="12.9" width="22.8" height="1.8" fill="#5A3200"/></symbol>
+<linearGradient id="gv" gradientUnits="userSpaceOnUse" x1="0" y1="22" x2="0" y2="52"><stop stop-color="#D6CEFF"/><stop offset="1" stop-color="#7A6AF6"/></linearGradient><linearGradient id="go" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="58"><stop stop-color="#FFE6B0"/><stop offset="1" stop-color="#F2A238"/></linearGradient>
+<symbol id="marca" viewBox="0 0 64 62" fill="none"><path d="M22.8 23.6V50.4" stroke="url(#gv)" stroke-width="3.8" stroke-linecap="round" style="transform-origin:0 37px;transform:scaleY(calc(.16 + var(--v,1)*.84))"/><path d="M41.2 23.6V50.4" stroke="url(#gv)" stroke-width="3.8" stroke-linecap="round" style="transform-origin:0 37px;transform:scaleY(calc(.16 + var(--v,1)*.84))"/><path d="M14.399999999999999 28.4V45.6" stroke="url(#gv)" stroke-width="3.8" stroke-linecap="round" style="transform-origin:0 37px;transform:scaleY(calc(.16 + var(--v,1)*.84))"/><path d="M49.6 28.4V45.6" stroke="url(#gv)" stroke-width="3.8" stroke-linecap="round" style="transform-origin:0 37px;transform:scaleY(calc(.16 + var(--v,1)*.84))"/><path d="M6 33.4V40.6" stroke="url(#gv)" stroke-width="3.8" stroke-linecap="round" style="transform-origin:0 37px;transform:scaleY(calc(.16 + var(--v,1)*.84))"/><path d="M58 33.4V40.6" stroke="url(#gv)" stroke-width="3.8" stroke-linecap="round" style="transform-origin:0 37px;transform:scaleY(calc(.16 + var(--v,1)*.84))"/><path d="M32 5V58" stroke="url(#go)" stroke-width="3.8" stroke-linecap="round"/><path d="M23.6 15.4H40.4" stroke="url(#go)" stroke-width="3.8" stroke-linecap="round"/></symbol>
 <symbol id="casa" viewBox="0 0 24 24"><path d="M12 2v5M10 4h4M5 21V12l7-5 7 5v9M10 21v-5a2 2 0 0 1 4 0v5M3 21h18"/></symbol>
 <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
 <symbol id="mesa" viewBox="0 0 24 24"><path d="M5 3v18M12 3v18M19 3v18"/><path d="M2.5 15h5M9.5 7h5M16.5 12h5" stroke-width="3.4"/></symbol>
@@ -367,11 +386,19 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
 <symbol id="camera" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5h6l1.500 3H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.500"/></symbol>
 <symbol id="celular" viewBox="0 0 24 24"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 7v6.500M9.200 11l2.800 2.800 2.800-2.800M10.500 18h3"/></symbol>
 <symbol id="partilha" viewBox="0 0 24 24"><path d="M12 15V3M8 6.500 12 3l4 3.500M7 10H5v11h14V10h-2"/></symbol>
+<symbol id="maisq" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="listras" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></symbol>
+<symbol id="pontosv" viewBox="0 0 24 24"><path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="4"/></symbol>
+<symbol id="pontosh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.500 12v.01M12 12v.01M16.500 12v.01" stroke-width="2.800"/></symbol>
 <symbol id="sair" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
 </defs></svg>
 
 <!-- ===== ABERTURA ===== -->
-<section id="abertura" style="--v:0" aria-label="Abertura">
+<!-- ===== INSTALAR (celular no navegador) ===== -->
+<section id="porta" hidden aria-label="Instale o app"></section>
+
+<!-- abertura -->
+<section id="abertura" hidden style="--v:0" aria-label="Abertura">
   <div class="palco" id="palco"></div>
   <div class="ab-ui">
     <div class="ab-topo">
@@ -379,7 +406,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
       <span>Igreja Adventista Liberdade</span>
       <button class="ab-som" id="abSom"></button>
     </div>
-    <div class="ab-titulo"><h1>Escala de<br>Sonoplastia</h1><p>Quem cuida do som em cada culto, ensaio e programação da nossa igreja.</p></div>
+    <div class="ab-titulo"><h1>Escala</h1><p>Quem cuida da sonoplastia em cada culto, ensaio e programação da nossa igreja.</p></div>
     <div class="ab-ctrl">
       <button class="ab-toque" id="abToque"><span></span>Toque para começar</button>
       <div class="ab-dica" id="abDica">Suba o fader para entrar</div>
@@ -394,14 +421,14 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
 
 <!-- ===== SISTEMA ===== -->
 <div id="app">
-  <header class="barra"><svg class="marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg>Sonoplastia
+  <header class="barra"><svg class="marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg>Escala
     <div class="lig"><i></i><span>Conectando…</span></div>
     <button data-act="instalar" class="so-inst" aria-label="Instalar o app"><svg class="i"><use href="#celular"/></svg></button>
     <button data-act="rever" aria-label="Rever a abertura"><svg class="i"><use href="#play"/></svg></button>
     <button data-act="sair" class="so-adm" aria-label="Sair do modo administrador"><svg class="i"><use href="#sair"/></svg></button>
   </header>
   <aside class="trilho">
-    <div class="id"><svg class="marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg><div>Sonoplastia<small>Igreja Adventista Liberdade</small></div></div>
+    <div class="id"><svg class="marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg><div>Escala<small>Sonoplastia da Igreja Adventista Liberdade</small></div></div>
     <nav aria-label="Principal">
       <a href="#inicio"><svg class="i"><use href="#casa"/></svg>Início</a>
       <a href="#escala"><svg class="i"><use href="#cal"/></svg>Escala</a>
@@ -418,7 +445,6 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   </aside>
   <main>
     <section class="pg" id="pg-inicio"><div class="heroi" id="heroi"><div class="txt" id="heroiTxt"></div></div>
-      <div id="convite"></div>
       <div class="duas"><div class="painel"><h3>Próximas escalas</h3><div id="proximas"></div></div>
       <div class="painel"><h3>Minha escala</h3><div id="minha"></div></div></div></section>
     <section class="pg" id="pg-escala"></section>
@@ -728,23 +754,51 @@ function confirmar(titulo, texto, botao, fn) {
 
 // ================== APP INSTALÁVEL ==================
 const NO_APP = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let convite = null, instalado = NO_APP;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); convite = e; uiInstalar(); });
-addEventListener('appinstalled', () => { convite = null; instalado = true; uiInstalar(); toast('App instalado. Procure o ícone na tela inicial.'); });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); convite = e; uiInstalar(); porta(); });
+addEventListener('appinstalled', () => { convite = null; instalado = pronto = true; uiInstalar(); PORTA ? porta() : toast('App instalado. Procure o ícone Escala.'); });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(e => console.warn('Modo sem internet indisponível:', e)));
-function uiInstalar() {
-  $$('.so-inst').forEach(b => b.hidden = instalado);
-  const cel = IOS || matchMedia('(pointer:coarse)').matches, ver = !instalado && cel && le('sonoConvite') !== '0';
-  $('#convite').innerHTML = ver ? `<div class="convite"><img src="icone-192.png" alt=""><div><b>Tenha a escala no celular</b><p>Abre em tela cheia e mostra a última escala mesmo sem internet.</p></div><div class="acoes"><button class="bt" data-act="semConvite">Agora não</button><button class="bt p" data-act="instalar">Instalar</button></div></div>` : '';
+const uiInstalar = () => $$('.so-inst').forEach(b => b.hidden = instalado);
+async function instalar() { // botão do menu no computador
+  if (convite) { const c = convite; convite = null; c.prompt(); await c.userChoice; return; }
+  abrir(`<h3>Instalar o Escala</h3><p class="sub">Se já instalou, procure o ícone entre os seus apps.</p><ol class="passo">${['No celular, abra este mesmo endereço e siga a seta.', 'Neste computador, use o Chrome ou o Edge e abra o menu do navegador.', 'Escolha <b>Instalar</b>. No Chrome, fica em Transmitir, salvar e compartilhar.'].map(t => `<li><span>${t}</span></li>`).join('')}</ol>`);
 }
-async function instalar() {
-  if (convite) { const c = convite; convite = null; c.prompt(); const { outcome } = await c.userChoice; if (outcome !== 'accepted') uiInstalar(); return; }
-  const li = IOS ? [`Toque em ${ico('partilha')} <b>Compartilhar</b>, na barra do navegador`, 'Role e escolha <b>Adicionar à Tela de Início</b>', 'Toque em <b>Adicionar</b>']
-    : /Android/.test(navigator.userAgent) ? ['Toque nos <b>três pontos</b> do navegador', 'Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>', 'Confirme em <b>Instalar</b>']
-    : ['Para o celular, abra este mesmo endereço no aparelho e toque em <b>Instalar</b>', 'Neste computador, use o Chrome ou o Edge e abra o <b>menu do navegador</b>', 'Escolha <b>Instalar</b>. No Chrome, fica em Transmitir, salvar e compartilhar'];
-  abrir(`<h3>Instalar o app</h3><p class="sub">${IOS ? 'No iPhone, a instalação é feita pelo navegador. Se abriu pelo Instagram ou Facebook, abra antes no Safari.' : 'Se já instalou, procure o ícone da Sonoplastia entre os seus apps.'}</p><ol class="comoinst">${li.map(t => `<li><span>${t}</span></li>`).join('')}</ol>`);
+
+// ---- no celular o Escala só abre instalado. O computador continua no navegador.
+const UA = navigator.userAgent, ANDROID = /Android/i.test(UA), IPHONE = /iPhone|iPod/i.test(UA), POR_DENTRO = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|TikTok|musical_ly|Snapchat|; wv\)/i.test(UA);
+const PORTA = (ANDROID || IPHONE) && !NO_APP; let pronto = false, jaTem = false;
+function porta() {
+  if (!PORTA) return; const el = $('#porta'), link = location.origin + location.pathname, b = t => `<b>${t}</b>`, i = n => ico(n);
+  let titulo = 'Como instalar', passos = [], seta = '', extra = '', nota = 'Já instalou? Feche esta página e abra pelo ícone <b>Escala</b>.';
+  const fim = `Toque em ${b('Adicionar')}. Se aparecer ${b('Abrir como App Web')}, deixe ligado.`, abra = `Feche o navegador e abra pelo ícone ${b('Escala')}.`, tela = `Toque em ${b('Adicionar à Tela de Início')} ${i('maisq')}`;
+  const copiar = '<button class="bt" data-act="copiarLink">Copiar o link</button>';
+  if (pronto || jaTem) { titulo = ''; nota = ''; extra = `<div class="p-ok"><b>${pronto ? 'Instalado' : 'O Escala já está neste celular'}</b><span>Feche o navegador e toque no ícone Escala, na tela do celular.${pronto ? ' Pode levar alguns segundos para ele aparecer.' : ''}</span></div>`; }
+  else if (POR_DENTRO && ANDROID) { titulo = 'Primeiro, abra no Chrome'; passos = [`Toque em ${b('Abrir no Chrome')}, aqui embaixo.`, 'No Chrome, siga a seta que vai aparecer.']; seta = 'botao'; extra = `<a class="bt p" href="intent://${esc(location.host + location.pathname)}#Intent;scheme=https;package=com.android.chrome;end">Abrir no Chrome</a>${copiar}`; }
+  else if (POR_DENTRO) { titulo = 'Primeiro, abra no Safari'; passos = [`Toque em ${i('pontosh')} ou na bússola e escolha ${b('Abrir no Safari')}.`, 'Não achou? Copie o link aqui embaixo e cole no Safari.', 'No Safari, siga a seta que vai aparecer.']; extra = copiar; }
+  else if (IPHONE) {
+    const chrome = /CriOS/.test(UA), outro = /FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo/.test(UA), v = +((/Version\/(\d+)/.exec(UA) || [])[1] || 0);
+    if (chrome) { titulo = 'No Chrome do iPhone'; seta = 'topo'; passos = [`Toque em ${b('Compartilhar')} ${i('partilha')}, na barra de endereço, no alto à direita.`, `Toque em ${b('Ver mais')}.`, tela + '.', fim, abra]; }
+    else if (outro) { titulo = 'No iPhone'; passos = [`Toque em ${b('Compartilhar')} ${i('partilha')}, na barra de endereço ou no menu ${i('pontosh')}.`, `Se aparecer, toque em ${b('Ver mais')}.`, tela + '.', fim, abra]; extra = copiar; nota = 'Não achou a opção? Copie o link e abra no <b>Safari</b>.'; }
+    else if (v >= 26) { titulo = 'No Safari do iPhone'; seta = 'esquerda'; passos = [`Toque nas ${b('três listras')} ${i('listras')}, embaixo, à esquerda do endereço.`, `Toque em ${b('Compartilhar')} ${i('partilha')}.`, `Toque em ${b('Ver mais')} e depois em ${b('Adicionar à Tela de Início')} ${i('maisq')}.`, fim, abra]; }
+    else { titulo = 'No Safari do iPhone'; seta = 'meio'; passos = [`Toque em ${b('Compartilhar')} ${i('partilha')}, na barra de baixo.`, 'Role a lista para cima.', tela + '.', fim, abra]; }
+  } else if (convite) { titulo = 'No Android'; seta = 'botao'; passos = [`Toque em ${b('Instalar o Escala')}, aqui embaixo.`, `Confirme em ${b('Instalar')}.`, abra]; extra = '<button class="bt p" data-act="instalarPorta">Instalar o Escala</button>'; }
+  else { titulo = 'No Android'; const sam = /SamsungBrowser/i.test(UA), fox = /Firefox/i.test(UA); seta = sam || fox ? 'direita' : 'topo'; if (fox) seta = '';
+    passos = sam ? [`Toque no menu ${i('listras')}, embaixo, à direita.`, `Toque em ${b('Adicionar página a')} e em ${b('Tela inicial')}.`, `Confirme em ${b('Adicionar')}.`, abra] : [`Toque nos ${b('três pontinhos')} ${i('pontosv')}${fox ? ' do navegador' : ', no alto à direita'}.`, `Toque em ${b('Instalar app')} ou ${b('Adicionar à tela inicial')}.`, `Confirme em ${b('Instalar')}.`, abra]; nota = 'Não aparece a opção? Abra no <b>Chrome</b>. ' + nota; }
+  const s = `<div class="p-seta ${seta}" aria-hidden="true"><span>Comece aqui</span><svg viewBox="0 0 24 40"><path d="M12 2v34M3 27l9 9 9-9"/></svg></div>`;
+  el.className = seta ? 'com-' + seta : ''; el.hidden = false; $('#app').inert = true; ab.hidden = true;
+  el.innerHTML = `<div class="p-cx"><div class="p-topo"><svg class="p-marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg><h1>Escala</h1></div><p class="p-sub">${POR_DENTRO ? 'Você abriu dentro de outro aplicativo, e daqui não dá para instalar.' : 'No celular, o Escala funciona como aplicativo. Instale uma vez e abra sempre pelo ícone.'}</p>
+    ${titulo ? `<div class="p-pas"><h2>${titulo}</h2><ol class="passo">${passos.map((t, n) => `<li class="${n ? '' : 'um'}"><span>${t}</span></li>`).join('')}</ol></div>` : ''}<div class="p-bts">${seta === 'botao' ? s : ''}${extra}</div>${nota ? `<p class="p-nota">${nota}</p>` : ''}</div>${seta && seta !== 'botao' ? s : ''}`;
 }
+async function instalarPorta() { const c = convite; if (!c) return porta(); convite = null; c.prompt(); const { outcome } = await c.userChoice; if (outcome === 'accepted') pronto = true; porta(); }
+async function copiarLink() { const l = location.origin + location.pathname; try { await navigator.clipboard.writeText(l); } catch { const t = document.createElement('textarea'); t.value = l; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); } toast(`Link copiado. Abra o ${ANDROID ? 'Chrome' : 'Safari'} e cole.`); }
+if (PORTA) navigator.getInstalledRelatedApps?.().then(l => { if (l.length) { jaTem = true; porta(); } }).catch(() => {});
+
+// ---- sem zoom: pinça, toque duplo e atalhos do computador
+['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) e.preventDefault(); }, { passive: false });
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '_', '0'].includes(e.key)) e.preventDefault(); });
+
 // ---- atualização automática: confere ao voltar para o app, ao reconectar e a cada 15 minutos
 const VERSAO = $('meta[name=versao]')?.content || '';
 let nova = '', conferiu = Date.now(), saiu = 0;
@@ -760,7 +814,7 @@ function atualizar() {
   sess('sonoTentou', nova); sess('sonoAtualizou', JSON.stringify([S.mes, S.ano])); location.reload();
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') { saiu = Date.now(); return atualizar(); }
+  if (document.visibilityState === 'hidden') { if (!$('#abertura').hidden) Som.fim(.1); saiu = Date.now(); return atualizar(); }
   if (banco && saiu && Date.now() - saiu > 3e4) { banco.goOffline?.(); banco.goOnline?.(); } // refaz a conexão e traz a escala mais recente
   nova ? atualizar() : conferirVersao();
 });
@@ -1035,7 +1089,7 @@ function tRanking(entrou) {
   <div class="periodo"><div class="abas" style="margin:0">${[['mes', 'Este mês'], ['ano', 'Este ano'], ['tudo', 'Tudo']].map(([k, t]) => `<button data-act="periodo" data-k="${k}" aria-pressed="${S.rk === k}">${t}</button>`).join('')}</div>
   <label><span class="sr">De</span><input type="date" id="rIni" value="${S.ini}"></label><label><span class="sr">Até</span><input type="date" id="rFim" value="${S.fim}"></label></div>
   ${R.length ? `<div class="mesa ${S.solo ? 'solo' : ''}">${R.map((r, i) => `<button class="canal m${r.p}" data-act="solo" data-q="${esc(r.n)}" aria-pressed="${S.solo === r.n}" style="--r:${entrou ? 0 : r.t / mx * .95};--d:${entrou ? i * 60 : 0}ms" data-r="${r.t / mx * .95}" aria-label="${r.p}º lugar, ${esc(r.n)}, ${pl(r.t, 'escala', 'escalas')}"><span class="pos">${r.p}º</span><span class="solo">Solo</span><span class="corpo"><span class="vu"><i></i></span><span class="via"><i></i></span></span><span class="tot">${r.t}</span>${av(r.n)}<span class="fita">${esc(r.n)}</span></button>`).join('')}</div>
-  <div class="painel detalhe">${s ? `<div class="quem">${av(s.n)}${esc(s.n)}</div><div class="k"><dt>Mais escalado em</dt><dd>${dias.slice(0, 3).map(([d, n]) => `${DIAG[d].toLowerCase()} (${n})`).join(', ')}</dd></div><div class="k"><dt>Parte do total</dt><dd>${Math.round(s.t / L.length * 100)}%</dd></div><div class="k"><dt>Próxima escala</dt><dd>${prox ? `${longa(prox.data)}` : 'Nenhuma marcada'}</dd></div>` : `<p style="color:var(--mudo)">Toque em Solo para ouvir um canal: os dias em que a pessoa mais serve e a próxima escala dela.</p>`}</div>`
+  ${s ? `<div class="painel detalhe"><div class="quem">${av(s.n)}${esc(s.n)}</div><div class="k"><dt>Mais escalado em</dt><dd>${dias.slice(0, 3).map(([d, n]) => `${DIAG[d].toLowerCase()} (${n})`).join(', ')}</dd></div><div class="k"><dt>Parte do total</dt><dd>${Math.round(s.t / L.length * 100)}%</dd></div><div class="k"><dt>Próxima escala</dt><dd>${prox ? `${longa(prox.data)}` : 'Nenhuma marcada'}</dd></div></div>` : ''}`
   : `<div class="painel"><p class="vazio">${S.pronto ? 'Nenhuma escala neste período. Escolha outras datas ou toque em Tudo.' : espera()}</p></div>`}`;
   if (entrou) { void $('#pg-ranking').offsetHeight; requestAnimationFrame(() => $$('.canal').forEach(c => c.style.setProperty('--r', c.dataset.r))); }
 }
@@ -1195,7 +1249,7 @@ const ACT = {
   fechar: () => dlg.close(), rever: () => { sess('sonoEntrou', null); abertura(); },
   sair: () => { S.admin = false; auth?.signOut(); uiAdmin(); toast('Você saiu do modo administrador'); SO_ADMIN.includes(S.pg) ? location.hash = 'inicio' : pintar(); },
   ics, zap, png: () => png().catch(e => { console.error(e); toast('Não foi possível gerar a imagem neste navegador.'); }),
-  instalar, semConvite: () => { guarda('sonoConvite', '0'); uiInstalar(); }, pdfAno: escolherPdf, pdf: d => pdf(d.k === 'claro').catch(e => { console.error(e); toast('Não foi possível gerar o PDF neste navegador.'); }),
+  instalar, instalarPorta, copiarLink, pdfAno: escolherPdf, pdf: d => pdf(d.k === 'claro').catch(e => { console.error(e); toast('Não foi possível gerar o PDF neste navegador.'); }),
   dia: d => verDia(d.d), trocar: d => semBanco() || trocar(d.id), tirar: d => semBanco() || tirar(d.id), tirarPessoa: d => semBanco() || tirarPessoa(d.id),
   escalarDia: d => { dlg.close(); S.aba = 'um'; S.modo = 'dia'; S.data = d.d; location.hash = 'montar'; },
   mes: d => animar(() => { S.mes = +d.n; tEscala(); }), ano: d => animar(() => { S.ano += +d.n; tEscala(); }), mesHoje: () => animar(() => { S.mes = agora.getMonth(); S.ano = agora.getFullYear(); tEscala(); }),
@@ -1220,7 +1274,7 @@ let vol = 0, indo = false, subindo = 0, irAdmin = false;
 [['∞', 0], ['30', .22], ['20', .42], ['10', .62], ['5', .8], ['0', 1]].forEach(([t, p]) => { const s = document.createElement('span'); s.className = 'db'; s.textContent = t; s.style.cssText = `bottom:calc(22px + ${p}*(100% - 44px));--p:calc(23px + ${p}*(100% - 46px))`; fader.append(s); });
 const uiSom = () => $('#abSom').innerHTML = ico(Som.ativo ? 'som' : 'mudo') + (Som.ativo ? 'Som ligado' : 'Som desligado');
 function volume(v) {
-  if (indo) return; vol = Math.max(0, Math.min(1, v)); ab.style.setProperty('--v', vol.toFixed(4)); fader.setAttribute('aria-valuenow', Math.round(vol * 100)); Cena.alvo = vol; if (vol) Som.nivel(Math.max(vol, .16));
+  if (indo) return; vol = Math.max(0, Math.min(1, v)); ab.style.setProperty('--v', vol.toFixed(4)); fader.setAttribute('aria-valuenow', Math.round(vol * 100)); Cena.alvo = vol; Som.nivel(vol > .02 ? Math.max(vol, .14) : 0); // só soa depois que o botão desliza um pouco
   $('#abDica').textContent = vol < .04 ? (matchMedia('(max-width: 700px)').matches ? 'Arraste para a direita para entrar' : 'Suba o fader para entrar') : vol < .5 ? 'Continue' : vol < .97 ? 'Mais um pouco' : 'No ar';
   if (vol > .985) passar();
 }
@@ -1238,7 +1292,7 @@ function abertura() {
   // No celular o navegador só libera som depois de um toque completo; arrastar não conta. Por isso pede um toque antes do fader.
   const gesto = navigator.userActivation?.isActive; ab.classList.toggle('espera', Som.ativo && !gesto && matchMedia('(pointer: coarse)').matches); if (gesto) Som.iniciar();
 }
-function comecar() { if (!ab.classList.contains('espera')) return; ab.classList.remove('espera'); Som.iniciar(); Som.nivel(.16); } // um sopro de som confirma que está ligado
+function comecar() { if (!ab.classList.contains('espera')) return; ab.classList.remove('espera'); Som.iniciar(); } // o toque só libera o áudio; o som começa ao deslizar
 ab.addEventListener('click', e => { if (!e.target.closest('#abSom')) comecar(); });
 { let ativo = false, dx = 0; const deitado = () => fader.clientWidth > fader.clientHeight;
   const ler = e => { const r = fader.getBoundingClientRect(); return deitado() ? (e.clientX - r.left - 23) / (r.width - 46) : 1 - (e.clientY - r.top - 22) / (r.height - 44); };
@@ -1248,13 +1302,13 @@ ab.addEventListener('click', e => { if (!e.target.closest('#abSom')) comecar(); 
   fader.addEventListener('keydown', e => { const p = { ArrowUp: .06, ArrowRight: .06, ArrowDown: -.06, ArrowLeft: -.06, PageUp: .2, PageDown: -.2 }[e.key]; if (p) { e.preventDefault(); fader.classList.remove('parado'); Som.iniciar(); volume(vol + p); } else if (['Enter', ' ', 'End'].includes(e.key)) { e.preventDefault(); subir(); } });
 }
 $('#abEntrar').onclick = subir; $('#abAdm').onclick = () => { irAdmin = true; subir(); };
-$('#abSom').onclick = () => { Som.alternar(); uiSom(); ab.classList.remove('espera'); if (Som.ativo) { Som.iniciar(); Som.nivel(Math.max(vol, .16)); } };
+$('#abSom').onclick = () => { Som.alternar(); uiSom(); ab.classList.remove('espera'); if (Som.ativo) { Som.iniciar(); Som.nivel(vol > .02 ? Math.max(vol, .14) : 0); } };
 
 // ================== INÍCIO DE TUDO ==================
-uiAdmin(); uiInstalar(); conectar();
+uiAdmin(); uiInstalar(); if (PORTA) porta(); else conectar();
 // no app instalado a abertura aparece uma vez por dia
-if (sess('sonoEntrou') === '1' || (NO_APP && le('sonoAbertura') === hoje())) { ab.hidden = true; rota(); } else { rota(); if (dlg.open) dlg.close(); abertura(); }
-addEventListener('hashchange', rota);
+if (PORTA) { /* fica na tela de instalar */ } else if (sess('sonoEntrou') === '1' || (NO_APP && le('sonoAbertura') === hoje())) { ab.hidden = true; rota(); } else { rota(); if (dlg.open) dlg.close(); abertura(); }
+if (!PORTA) addEventListener('hashchange', rota);
 </script>
 </body>
 </html>
