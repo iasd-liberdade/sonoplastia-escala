@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="07ff578d1396">
+<meta name="versao" content="7f6f49f27666">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -351,7 +351,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   .barra .marca{height:32px;margin-right:6px}
   .barra .lig{padding:0 6px;margin-left:auto}.barra .lig span{display:none}
   .barra button{width:44px;height:44px;display:grid;place-items:center;color:var(--mudo)}
-  .cal td,.cal td button.dia{height:112px;min-height:112px}
+  .cal td{height:112px}.cal td button.dia{min-height:112px}
   #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 }
 @media(max-width:700px){
@@ -384,7 +384,8 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   table.cal{border-spacing:3px;margin:0 -3px;width:calc(100% + 6px)}
   .cal col.f{width:17%}
   .cal th{text-align:center;font-size:12px;padding:2px 0 6px}
-  .cal td,.cal td button.dia{height:70px;min-height:70px}.cal td>.dia,.cal td button.dia{padding:5px 2px;text-align:center}
+  .cal td{height:70px}.cal td button.dia{min-height:70px}
+  .cal td.varios button.dia,.cal td.varios>.dia{display:flex;flex-flow:row wrap;justify-content:center;align-content:flex-start;gap:6px 5px}.cal td.varios .n{width:100%}.cal td.varios .ev{margin:0!important}.cal td.varios .ev .av{--s:23px;outline-width:1.5px}.cal td>.dia,.cal td button.dia{padding:5px 2px;text-align:center}
   .cal .n{font-size:12px;display:block;line-height:1.2}
   .ev{justify-content:center;margin-top:5px}.cal td:not(.f) .ev{align-items:center}
   .ev .av{--s:31px}.ev div{display:none}.ev~.ev{margin-top:7px}
@@ -1106,7 +1107,7 @@ function tEscala() {
   for (let c = 0; c < Math.ceil((w0 + n) / 7) * 7; c++) {
     if (c % 7 === 0) g += '<tr>'; const d = c - w0 + 1, f = FORTE.includes(c % 7) ? 'f' : '';
     if (d < 1 || d > n) g += '<td class="fora"></td>';
-    else { const s = `${S.ano}-${p2(S.mes + 1)}-${p2(d)}`, ev = porDia[s] || [], cl = [f, ev.length ? 'tem' : '', s === H ? 'hoje' : '', S.foco && !ev.some(e => e.sonoplasta === S.foco) ? 'apaga' : ''].join(' ');
+    else { const s = `${S.ano}-${p2(S.mes + 1)}-${p2(d)}`, ev = porDia[s] || [], cl = [f, ev.length ? 'tem' : '', ev.length > 1 ? 'varios' : '', s === H ? 'hoje' : '', S.foco && !ev.some(e => e.sonoplasta === S.foco) ? 'apaga' : ''].join(' ');
       const nm = musicas(s).length, dentro = `<span class="n">${d}${nm ? `<em class="mus" title="${pl(nm, 'música', 'músicas')}">${ico('nota')}${nm}</em>` : ''}</span>${ev.map(e => `<div class="ev" style="--c:${cor(e.sonoplasta)}">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><small>${esc(e.evento || 'Evento')}</small></div></div>`).join('')}`;
       g += `<td class="${cl}">${ev.length || S.admin || nm || fora.has(s) ? `<button class="dia" data-act="dia" data-d="${s}" aria-label="${longa(s)}${ev.length ? ': ' + esc(ev.map(e => e.sonoplasta).join(', ')) : ', livre'}">${dentro}</button>` : `<div class="dia">${dentro}</div>`}</td>`; }
     if (c % 7 === 6) g += '</tr>';
