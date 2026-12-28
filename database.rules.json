@@ -65,7 +65,7 @@
     "musicas": {
       ".read": true,
       "$dia": {
-        ".write": "auth != null && (auth.token.email === 'admin@sonoplastia-escala.firebaseapp.com' || auth.token.email === 'regencia@sonoplastia-escala.firebaseapp.com')",
+        ".write": true,
         ".validate": "$dia.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && newData.hasChildren(['itens', 'por', 'em'])",
         "itens": {
           "$i": {
