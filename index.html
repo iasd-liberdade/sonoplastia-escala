@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="versao" content="2c572ce3ff15">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da equipe de som da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -731,7 +732,7 @@ const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform 
 let convite = null, instalado = NO_APP;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); convite = e; uiInstalar(); });
 addEventListener('appinstalled', () => { convite = null; instalado = true; uiInstalar(); toast('App instalado. Procure o ícone na tela inicial.'); });
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Modo sem internet indisponível:', e)));
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(e => console.warn('Modo sem internet indisponível:', e)));
 function uiInstalar() {
   $$('.so-inst').forEach(b => b.hidden = instalado);
   const cel = IOS || matchMedia('(pointer:coarse)').matches, ver = !instalado && cel && le('sonoConvite') !== '0';
@@ -744,17 +745,39 @@ async function instalar() {
     : ['Para o celular, abra este mesmo endereço no aparelho e toque em <b>Instalar</b>', 'Neste computador, use o Chrome ou o Edge e abra o <b>menu do navegador</b>', 'Escolha <b>Instalar</b>. No Chrome, fica em Transmitir, salvar e compartilhar'];
   abrir(`<h3>Instalar o app</h3><p class="sub">${IOS ? 'No iPhone, a instalação é feita pelo navegador. Se abriu pelo Instagram ou Facebook, abra antes no Safari.' : 'Se já instalou, procure o ícone da Sonoplastia entre os seus apps.'}</p><ol class="comoinst">${li.map(t => `<li><span>${t}</span></li>`).join('')}</ol>`);
 }
+// ---- atualização automática: confere ao voltar para o app, ao reconectar e a cada 15 minutos
+const VERSAO = $('meta[name=versao]')?.content || '';
+let nova = '', conferiu = Date.now(), saiu = 0;
+async function conferirVersao(ja) {
+  if (!VERSAO || !navigator.onLine || !location.protocol.startsWith('http') || (!ja && Date.now() - conferiu < 6e4)) return; conferiu = Date.now();
+  try { const r = await fetch('./', { cache: 'no-cache' }); if (!r.ok) return; const v = (await r.text()).match(/<meta name="versao" content="([\w-]+)"/)?.[1];
+    if (v && v !== VERSAO && sess('sonoTentou') !== v) { nova = v; atualizar(); } } catch {}
+}
+// só recarrega quando ninguém está no meio de algo; senão espera a pessoa trocar de tela ou sair do app
+function atualizar() {
+  const f = document.activeElement, digitando = f && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName);
+  if (!nova || !$('#abertura').hidden || dlg.open || digitando || salvando || gerando || S.imp || S.fotoNova || S.quem || S.evento || S.rod.gente.length) return;
+  sess('sonoTentou', nova); sess('sonoAtualizou', JSON.stringify([S.mes, S.ano])); location.reload();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { saiu = Date.now(); return atualizar(); }
+  if (banco && saiu && Date.now() - saiu > 3e4) { banco.goOffline?.(); banco.goOnline?.(); } // refaz a conexão e traz a escala mais recente
+  nova ? atualizar() : conferirVersao();
+});
+addEventListener('online', () => conferirVersao(true)); addEventListener('hashchange', () => setTimeout(atualizar, 600)); setInterval(() => document.visibilityState === 'visible' && conferirVersao(true), 9e5);
+try { const a = JSON.parse(sess('sonoAtualizou') || 'null'); if (a) { sess('sonoAtualizou', null); [S.mes, S.ano] = a; setTimeout(() => toast('App atualizado'), 700); } } catch {}
+
 // guarda a última escala para abrir sem internet
 let gT; const guardaDados = () => { clearTimeout(gT); gT = setTimeout(() => guarda('sonoDados', JSON.stringify({ e: S.escala, s: S.sono })), 400); };
 function lerSono(v) { S.sono = v || {}; S.fotos = {}; Object.values(S.sono).forEach(p => { if (p?.nome && /^(data:image\/|https:\/\/)/.test(p.foto || '')) S.fotos[norm(p.nome)] = p.foto; }); }
 try { const d = JSON.parse(le('sonoDados') || 'null'); if (d?.e) { S.escala = d.e; lerSono(d.s); S.pronto = true; } } catch {}
 
 // ================== FIREBASE ==================
-let refE, refS, auth;
+let refE, refS, auth, banco;
 function conectar() {
   try {
     firebase.initializeApp(firebaseConfig);
-    const db = firebase.database(); refE = db.ref('escala'); refS = db.ref('sonoplastas');
+    const db = banco = firebase.database(); refE = db.ref('escala'); refS = db.ref('sonoplastas');
     db.ref('.info/connected').on('value', s => { const on = s.val() === true; document.body.classList.toggle('on', on); $$('.lig span').forEach(x => x.textContent = on ? 'Sincronizado' : 'Sem conexão'); });
     const falha = e => { S.falhou = true; console.error(e); pintar(); };
     refE.on('value', s => { S.escala = s.val() || {}; S.pronto = true; S.falhou = false; guardaDados(); pintar(); }, falha);
