@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="eb64ae9e4a04">
+<meta name="versao" content="dd8fa22a276d">
 <meta name="theme-color" content="#0C0826">
-<meta name="description" content="Escala da equipe de som da Igreja Adventista Liberdade.">
+<meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Escala">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Escala | Sonoplastia Liberdade</title>
+<title>Escala | Igreja Adventista Liberdade</title>
 <style>
 @font-face{font-family:Anybody;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/anybody@6.0.1/files/anybody-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:50% 150%;font-display:swap}
 @font-face{font-family:'Instrument Sans';src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/instrument-sans@6.0.0/files/instrument-sans-latin-wght-normal.woff2) format('woff2');font-weight:400 700;font-display:swap}
@@ -29,7 +29,7 @@ html,body{touch-action:pan-x pan-y}
 html{color-scheme:dark;-webkit-text-size-adjust:100%}
 body{font:400 15px/1.5 var(--txt);color:var(--tinta);background:var(--fundo);min-height:100dvh;overflow-x:hidden}
 button,input,select{font:inherit;color:inherit}
-input,select{font-size:16px} /* abaixo disso o iPhone aproxima a tela ao digitar */
+input,select,textarea{font-size:16px} /* abaixo disso o iPhone aproxima a tela ao digitar */
 button{background:none;border:0;cursor:pointer;text-align:inherit}
 button:disabled{cursor:not-allowed;opacity:.45}
 :focus-visible{outline:2px solid var(--lampada);outline-offset:3px}
@@ -284,6 +284,33 @@ main .novo{align-items:center}
 .p-seta.botao{position:static;margin:4px 0 2px}.p-seta.botao svg{height:38px}
 @keyframes vai{50%{transform:translateY(9px)}}.p-seta.topo{animation-name:vem}@keyframes vem{50%{transform:translateY(-9px)}}
 
+/* ───────── Equipes e músicas ───────── */
+body[data-eq=reg]{--lampada:#FF9DB2}
+.eqp{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(133,119,255,.12);border-radius:12px;padding:4px}
+.eqp button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:9px;font-weight:600;font-size:14px;color:var(--mudo);padding:0 6px}
+.eqp button svg.i{width:17px;height:17px}.eqp button:hover{color:var(--tinta)}.eqp [aria-pressed=true]{background:var(--lampada);color:#2a1600}.eqp [aria-pressed=true]:hover{color:#2a1600}
+.trilho .eqp{margin:-10px 0 -8px}.trilho .eqp button{flex-direction:column;gap:3px;min-height:58px}
+#escolha{position:fixed;inset:0;z-index:45;overflow:auto;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(90% 60% at 50% 0,#43319f 0,#1d1550 58%,var(--cabine) 100%)}
+.es-cx{width:min(760px,100%);text-align:center;display:grid;justify-items:center;gap:22px}.es-cx h2{font-size:clamp(30px,5vw,48px);font-weight:800;font-stretch:115%}.es-cx p{color:var(--mudo)}
+.es-op{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.es-op button{display:grid;justify-items:start;align-content:end;gap:8px;min-height:220px;padding:26px;border-radius:18px;text-align:left;background:var(--painel2);box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .15s,background .15s}
+.es-op svg.i{width:46px;height:46px;stroke-width:1.5;color:#FFB44A;margin-bottom:auto}.es-op [data-eq=reg] svg.i{color:#FF9DB2}
+.es-op b{font:800 26px/1.1 var(--disp)}.es-op span{color:#d5cff5;font-size:16px}.es-op button:hover{background:#33297a;box-shadow:inset 0 0 0 1.5px #FFB44A}.es-op [data-eq=reg]:hover{box-shadow:inset 0 0 0 1.5px #FF9DB2}
+#cancoes{margin-bottom:22px}.can-cab{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;align-items:center;margin-bottom:10px}.can-cab h3{margin:0;font-size:24px}
+.dupla-eq{display:flex;flex-wrap:wrap;gap:12px 28px}.dupla-eq>span{display:grid;grid-template-columns:auto auto;column-gap:14px;align-items:center;line-height:1.3}.dupla-eq .av{--s:36px}.dupla-eq i{grid-row:1/3;display:flex;gap:9px}.dupla-eq small{color:var(--mudo);font-size:13px}.dupla-eq b{font-weight:600;grid-column:2}
+.cancoes{list-style:none;counter-reset:m;columns:2 300px;column-gap:34px;margin:6px 0}
+.cancoes li{counter-increment:m;break-inside:avoid;display:flex;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--linha);font-size:17px;overflow-wrap:anywhere}
+.cancoes li::before{content:counter(m);font:800 20px/1 var(--disp);color:var(--lampada);min-width:26px}
+.cancoes a,.recado a{color:var(--lampada)}
+.recado{background:rgba(133,119,255,.13);border-radius:10px;padding:12px 16px;margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}.recado b{display:block;font-weight:600;font-size:14px;color:var(--mudo)}
+.porquem{color:var(--mudo);font-size:14px;margin-top:12px}.bt.larga{width:100%;margin-top:14px}#cancoes .bt.larga{width:auto}
+em.mus{font-style:normal;display:inline-flex;align-items:center;gap:4px;margin-left:10px;color:var(--lampada);font-weight:600;font-size:13px}em.mus svg.i{width:14px;height:14px;stroke-width:2.2}
+.cal .n em.mus{float:right;margin:0}button.lin{text-align:left;border-radius:0}button.lin:hover b{color:var(--lampada)}
+dialog h4{font:700 15px/1.2 var(--disp);color:var(--lampada);margin:20px 0 2px}dialog .cancoes{columns:1}dialog h4+.item{border-top:0}
+.ed{list-style:none;display:grid;gap:8px;margin-bottom:10px}.ed li{display:grid;grid-template-columns:minmax(0,1fr) 40px 40px;gap:4px;align-items:center}
+.ed button{height:46px;border-radius:9px;display:grid;place-items:center;color:var(--mudo)}.ed button:hover:not(:disabled){background:var(--painel2);color:var(--tinta)}.ed button:disabled{opacity:.25}
+textarea{width:100%;padding:12px 14px;border-radius:10px;background:var(--cabine);border:1px solid var(--linha);color:inherit;font:16px/1.45 var(--txt);resize:vertical}textarea:focus{outline:2px solid var(--violeta);border-color:transparent}textarea::placeholder{color:#8d84bf}
+
 /* ───────── Diálogo e aviso ───────── */
 dialog{margin:auto;border:0;border-radius:18px;background:var(--painel);color:var(--tinta);padding:28px;width:min(480px,calc(100vw - 28px));max-height:86dvh;box-shadow:0 40px 100px rgba(4,1,20,.7)}
 dialog::backdrop{background:rgba(9,5,30,.74);backdrop-filter:blur(5px)}
@@ -307,12 +334,13 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
 @media(max-width:940px){
   #app{display:block;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   .trilho{position:fixed;inset:auto 0 0;height:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(5,2,22,.6)}
-  .trilho .id,.trilho .pe{display:none}
+  .trilho .id,.trilho .pe,.trilho .eqp{display:none}
   nav{flex-direction:row}
   nav a{flex:1;flex-direction:column;gap:3px;justify-content:center;font-size:12px;min-height:58px;padding:0 2px}
   nav a[aria-current]::before{left:28%;right:28%;top:-6px;bottom:auto;width:auto;height:3px;border-radius:0 0 4px 4px}
   nav a .cad{position:absolute;top:8px;left:calc(50% + 11px);width:12px;height:12px}
   .barra{display:flex;align-items:center;gap:6px;padding:calc(12px + env(safe-area-inset-top)) 16px 0;font-family:var(--disp);font-weight:750;font-size:16px}
+  .barra{flex-wrap:wrap}.barra .eqp{width:100%;order:9;margin:8px 0 2px;font-family:var(--txt)}.barra .eqp button{width:auto;display:flex}
   .barra .marca{height:32px;margin-right:6px}
   .barra .lig{padding:0 6px;margin-left:auto}.barra .lig span{display:none}
   .barra button{width:44px;height:44px;display:grid;place-items:center;color:var(--mudo)}
@@ -337,6 +365,9 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   @keyframes convite{0%,55%,100%{transform:none}25%{transform:translateX(26px)}}
   .ab-botoes{flex-direction:row;width:100%;justify-content:space-between}
 
+  .es-op{grid-template-columns:1fr}.es-op button{min-height:170px;padding:22px}
+  .cal .n em.mus{float:none;display:flex;justify-content:center;gap:1px;font-size:0;height:0;position:relative;top:-13px;left:13px}.cal .n em.mus svg.i{width:11px;height:11px}
+  #cancoes .bt.larga{width:100%}
   .heroi{min-height:560px;margin-inline:-4px}
   .heroi::before{background:linear-gradient(to top,rgba(18,12,50,.96) 24%,rgba(18,12,50,.5) 52%,transparent 74%)}
   .heroi h2{font-size:12vw;font-stretch:100%}.heroi h2.longo{font-size:9vw}
@@ -391,6 +422,8 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
 <symbol id="listras" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></symbol>
 <symbol id="pontosv" viewBox="0 0 24 24"><path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="4"/></symbol>
 <symbol id="pontosh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.500 12v.01M12 12v.01M16.500 12v.01" stroke-width="2.800"/></symbol>
+<symbol id="nota" viewBox="0 0 24 24"><circle cx="7" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M10 18V6l10-2v12"/></symbol>
+<symbol id="sobe" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
 <symbol id="sair" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
 </defs></svg>
 
@@ -407,7 +440,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
       <span>Igreja Adventista Liberdade</span>
       <button class="ab-som" id="abSom"></button>
     </div>
-    <div class="ab-titulo"><h1>Escala</h1><p>Quem cuida da sonoplastia em cada culto, ensaio e programação da nossa igreja.</p></div>
+    <div class="ab-titulo"><h1>Escala</h1><p>Sonoplastia e regência de cada culto e programação da nossa igreja.</p></div>
     <div class="ab-ctrl">
       <button class="ab-toque" id="abToque"><span></span>Toque para começar</button>
       <div class="ab-dica" id="abDica">Suba o fader para entrar</div>
@@ -419,6 +452,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   </div>
 </section>
 <div id="veu"></div>
+<section id="escolha" hidden aria-label="Escolha a escala"></section>
 
 <!-- ===== SISTEMA ===== -->
 <div id="app">
@@ -427,9 +461,11 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
     <button data-act="instalar" class="so-inst" aria-label="Instalar o app"><svg class="i"><use href="#celular"/></svg></button>
     <button data-act="rever" aria-label="Rever a abertura"><svg class="i"><use href="#play"/></svg></button>
     <button data-act="sair" class="so-adm" aria-label="Sair do modo administrador"><svg class="i"><use href="#sair"/></svg></button>
+    <div class="eqp" role="group" aria-label="Qual escala ver"></div>
   </header>
   <aside class="trilho">
-    <div class="id"><svg class="marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg><div>Escala<small>Sonoplastia da Igreja Adventista Liberdade</small></div></div>
+    <div class="id"><svg class="marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg><div>Escala<small>Igreja Adventista Liberdade</small></div></div>
+    <div class="eqp" role="group" aria-label="Qual escala ver"></div>
     <nav aria-label="Principal">
       <a href="#inicio"><svg class="i"><use href="#casa"/></svg>Início</a>
       <a href="#escala"><svg class="i"><use href="#cal"/></svg>Escala</a>
@@ -446,6 +482,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   </aside>
   <main>
     <section class="pg" id="pg-inicio"><div class="heroi" id="heroi"><div class="txt" id="heroiTxt"></div></div>
+      <div class="painel" id="cancoes" hidden></div>
       <div class="duas"><div class="painel"><h3>Próximas escalas</h3><div id="proximas"></div></div>
       <div class="painel"><h3>Minha escala</h3><div id="minha"></div></div></div></section>
     <section class="pg" id="pg-escala"></section>
@@ -464,6 +501,8 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
 // ================== CONFIGURAÇÕES ==================
 // Usuário administrador criado no Firebase (Authentication). A senha fica só lá, nunca aqui.
 const ADMIN_EMAIL = "admin@sonoplastia-escala.firebaseapp.com";
+// Usuário da regência: uma senha só para quem rege, usada para escrever as músicas
+const REGENCIA_EMAIL = "regencia@sonoplastia-escala.firebaseapp.com";
 
 // Planilha antiga de fotos: usada só pelo botão "Trazer fotos da planilha antiga" da tela Equipe
 const PLANILHA_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTl1OYbuv6NtiWvmOPRj26QT8Y5RpMQeaFq6B2YzIgV70GnIAxkLeCGJJnFtERO6l0vRsKtk_jGH2Rx/pub?gid=115075574&single=true&output=csv";
@@ -714,10 +753,16 @@ const ico = n => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
 const segunda = s => { const w = D(s).getDay(); return mais(s, w === 0 ? -6 : 1 - w); };
 
 const agora = new Date();
+// As duas equipes usam as mesmas telas; muda só de onde vêm os dados e as palavras
+const EQ = {
+  som: { nome: 'Sonoplastia', um: 'sonoplasta', varios: 'sonoplastas', coluna: 'SONOPLASTA', caminho: ['escala', 'sonoplastas'], hoje: 'Hoje na mesa de som', prox: 'Próximo na mesa de som', proxs: 'Próximos na mesa de som', livre: 'Mesa livre', eu: 'sonoEu', ic: 'mesa' },
+  reg: { nome: 'Regência', um: 'regente', varios: 'regentes', coluna: 'REGENTE', caminho: ['regencia/escala', 'regencia/pessoas'], hoje: 'Hoje na regência', prox: 'Próximo na regência', proxs: 'Próximos na regência', livre: 'Sem regente', eu: 'regEu', ic: 'nota' }
+};
+const novaEq = k => ({ escala: {}, sono: {}, fotos: {}, pronto: false, falhou: false, negado: false, eu: le(EQ[k].eu), refE: null, refS: null });
 const S = {
-  escala: {}, sono: {}, fotos: {}, pronto: false, falhou: false,
+  eq: le('sonoEq') === 'reg' ? 'reg' : 'som', t: { som: novaEq('som'), reg: novaEq('reg') }, mus: {}, musNegado: false, rasc: {}, papel: '',
   admin: false, pg: '', destino: '',
-  mes: agora.getMonth(), ano: agora.getFullYear(), foco: '', eu: le('sonoEu'),
+  mes: agora.getMonth(), ano: agora.getFullYear(), foco: '',
   rk: 'mes', ini: '', fim: '', solo: '',
   aba: 'um', modo: 'normal', data: hoje(), quem: '', evento: '',
   fotoNova: '', imp: null, impModo: 'pular',
@@ -725,15 +770,18 @@ const S = {
 };
 { const s = segunda(mais(hoje(), 7)); S.rod.ini = s; S.rod.fim = mais(s, 7 * 12 - 1); }
 
-const lista = () => Object.entries(S.escala).filter(([, e]) => e && e.data && e.sonoplasta).map(([id, e]) => ({ id, ...e }))
+['escala', 'sono', 'fotos', 'pronto', 'falhou', 'eu'].forEach(c => Object.defineProperty(S, c, { get: () => S.t[S.eq][c], set: v => { S.t[S.eq][c] = v; } }));
+const tx = () => EQ[S.eq], outra = () => S.eq === 'som' ? 'reg' : 'som';
+
+const lista = (k = S.eq) => Object.entries(S.t[k].escala).filter(([, e]) => e && e.data && e.sonoplasta).map(([id, e]) => ({ id, ...e }))
   .sort((a, b) => a.data.localeCompare(b.data) || (a.evento || '').localeCompare(b.evento || ''));
-const nomes = () => Object.values(S.sono).filter(s => s && s.nome).map(s => s.nome).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const nomes = (k = S.eq) => Object.values(S.t[k].sono).filter(s => s && s.nome).map(s => s.nome).sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
 // cada pessoa tem sempre a mesma cor
 const CORES = ['#A79BFF', '#FFB44A', '#5BE0AE', '#FF9AA8', '#6CC8FF', '#F2D45C', '#E79BFF', '#9BD86B', '#FF9E6B', '#8FB4FF'];
-const cor = n => { const t = nomes().map(norm), i = t.indexOf(norm(n)); if (i >= 0) return CORES[i % CORES.length]; let h = 0; for (const c of norm(n)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return CORES[h % CORES.length]; };
+const cor = (n, k = S.eq) => { const t = nomes(k).map(norm), i = t.indexOf(norm(n)); if (i >= 0) return CORES[i % CORES.length]; let h = 0; for (const c of norm(n)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return CORES[h % CORES.length]; };
 const iniciais = n => String(n || '?').trim().split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase();
-const av = n => { const u = S.fotos[norm(n)]; return `<span class="av" style="--c:${cor(n)}" aria-hidden="true">${esc(iniciais(n))}${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span>`; };
+const av = (n, k = S.eq) => { const u = S.t[k].fotos[norm(n)]; return `<span class="av" style="--c:${cor(n, k)}" aria-hidden="true">${esc(iniciais(n))}${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span>`; };
 document.addEventListener('error', e => { if (e.target.matches?.('.av img')) e.target.remove(); }, true); // foto quebrada: ficam as iniciais
 
 // ================== AVISOS E DIÁLOGO ==================
@@ -747,7 +795,8 @@ const erro = e => /permission.denied/i.test(e?.code + ' ' + e?.message) ? toast(
 const dlg = $('#dlg');
 function abrir(html) { dlg.innerHTML = `<button class="bt q x" data-act="fechar" aria-label="Fechar">${ico('x')}</button>${html}`; if (!dlg.open) dlg.showModal(); }
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-dlg.addEventListener('close', () => { S.dia = ''; });
+dlg.addEventListener('close', () => { S.dia = ''; // rascunho sem mudança não precisa ficar guardado
+  Object.entries(S.rasc).forEach(([d, r]) => { if (r.itens.map(t => t.trim()).filter(Boolean).join('\n') === musicas(d).join('\n') && r.recado.trim() === (S.mus[d]?.recado || '')) delete S.rasc[d]; }); });
 function confirmar(titulo, texto, botao, fn) {
   abrir(`<h3>${esc(titulo)}</h3><p class="sub">${esc(texto)}</p><div class="rod"><button class="bt" data-act="fechar">Cancelar</button><button class="bt perigo" id="ok">${esc(botao)}</button></div>`);
   $('#ok').onclick = () => { dlg.close(); fn(); };
@@ -811,7 +860,7 @@ async function conferirVersao(ja) {
 // só recarrega quando ninguém está no meio de algo; senão espera a pessoa trocar de tela ou sair do app
 function atualizar() {
   const f = document.activeElement, digitando = f && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName);
-  if (!nova || !$('#abertura').hidden || dlg.open || digitando || salvando || gerando || S.imp || S.fotoNova || S.quem || S.evento || S.rod.gente.length) return;
+  if (!nova || !$('#abertura').hidden || dlg.open || !$('#escolha').hidden || Object.keys(S.rasc).length || digitando || salvando || gerando || S.imp || S.fotoNova || S.quem || S.evento || S.rod.gente.length) return;
   sess('sonoTentou', nova); sess('sonoAtualizou', JSON.stringify([S.mes, S.ano])); location.reload();
 }
 document.addEventListener('visibilitychange', () => {
@@ -823,32 +872,34 @@ addEventListener('online', () => conferirVersao(true)); addEventListener('hashch
 try { const a = JSON.parse(sess('sonoAtualizou') || 'null'); if (a) { sess('sonoAtualizou', null); [S.mes, S.ano] = a; setTimeout(() => toast('App atualizado'), 700); } } catch {}
 
 // guarda a última escala para abrir sem internet
-let gT; const guardaDados = () => { clearTimeout(gT); gT = setTimeout(() => guarda('sonoDados', JSON.stringify({ e: S.escala, s: S.sono })), 400); };
-function lerSono(v) { S.sono = v || {}; S.fotos = {}; Object.values(S.sono).forEach(p => { if (p?.nome && /^(data:image\/|https:\/\/)/.test(p.foto || '')) S.fotos[norm(p.nome)] = p.foto; }); }
-try { const d = JSON.parse(le('sonoDados') || 'null'); if (d?.e) { S.escala = d.e; lerSono(d.s); S.pronto = true; } } catch {}
+let gT; const guardaDados = () => { clearTimeout(gT); gT = setTimeout(() => guarda('sonoDados', JSON.stringify({ som: [S.t.som.escala, S.t.som.sono], reg: [S.t.reg.escala, S.t.reg.sono], m: S.mus })), 400); };
+function lerPessoas(v, t) { t.sono = v || {}; t.fotos = {}; Object.values(t.sono).forEach(p => { if (p?.nome && /^(data:image\/|https:\/\/)/.test(p.foto || '')) t.fotos[norm(p.nome)] = p.foto; }); }
+try { const d = JSON.parse(le('sonoDados') || 'null'); if (d) { if (d.e) d.som = [d.e, d.s]; ['som', 'reg'].forEach(k => { if (d[k]) { S.t[k].escala = d[k][0] || {}; lerPessoas(d[k][1], S.t[k]); S.t[k].pronto = k === 'som' || Object.keys(S.t[k].escala).length > 0; } }); S.mus = d.m || {}; } } catch {}
 
 // ================== FIREBASE ==================
-let refE, refS, auth, banco;
+let refE, refS, refM, auth, banco;
 function conectar() {
   try {
     firebase.initializeApp(firebaseConfig);
-    const db = banco = firebase.database(); refE = db.ref('escala'); refS = db.ref('sonoplastas');
+    const db = banco = firebase.database(); refM = db.ref('musicas');
+    ['som', 'reg'].forEach(k => { S.t[k].refE = db.ref(EQ[k].caminho[0]); S.t[k].refS = db.ref(EQ[k].caminho[1]); }); ({ refE, refS } = S.t[S.eq]);
     db.ref('.info/connected').on('value', s => { const on = s.val() === true; document.body.classList.toggle('on', on); $$('.lig span').forEach(x => x.textContent = on ? 'Sincronizado' : 'Sem conexão'); });
-    const falha = e => { S.falhou = true; console.error(e); pintar(); };
-    refE.on('value', s => { S.escala = s.val() || {}; S.pronto = true; S.falhou = false; guardaDados(); pintar(); }, falha);
-    refS.on('value', s => { lerSono(s.val()); guardaDados(); pintar(); }, falha);
-  } catch (e) { S.falhou = true; $$('.lig span').forEach(x => x.textContent = 'Sem conexão'); console.error(e); }
+    ['som', 'reg'].forEach(k => { const t = S.t[k], falha = e => { t.falhou = true; t.negado = /permission/i.test(e?.code + ' ' + e?.message); if (t.negado) t.pronto = false; console.warn(EQ[k].nome, e?.message); pintar(); };
+      t.refE.on('value', s => { t.escala = s.val() || {}; t.pronto = true; t.falhou = t.negado = false; guardaDados(); pintar(); }, falha);
+      t.refS.on('value', s => { lerPessoas(s.val(), t); guardaDados(); pintar(); }, falha); });
+    refM.on('value', s => { S.mus = s.val() || {}; S.musNegado = false; guardaDados(); pintar(); }, () => { S.musNegado = true; pintar(); });
+  } catch (e) { S.t.som.falhou = S.t.reg.falhou = true; $$('.lig span').forEach(x => x.textContent = 'Sem conexão'); console.error(e); }
   try {
-    auth = firebase.auth(); auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(() => {}); // sai ao fechar a aba
-    auth.onAuthStateChanged(u => { const antes = S.admin; S.admin = !!u && u.email === ADMIN_EMAIL; if (S.admin === antes) return;
+    auth = firebase.auth();
+    auth.onAuthStateChanged(u => { const antes = S.papel; S.papel = u?.email === ADMIN_EMAIL ? 'admin' : u?.email === REGENCIA_EMAIL ? 'reg' : ''; S.admin = S.papel === 'admin'; loginVisto(); if (S.papel === antes) return;
       if (S.admin && S.destino && dlg.open && $('#fL')) { dlg.close(); irDestino(); }
       if (!S.admin && SO_ADMIN.includes(S.pg)) location.hash = 'inicio';
       pintar(); });
   } catch (e) { auth = null; console.error(e); }
-  setTimeout(() => { if (!S.pronto) { S.falhou = true; pintar(); } }, 9000);
+  setTimeout(() => { Object.values(S.t).forEach(t => { if (!t.pronto) t.falhou = true; }); pintar(); }, 9000);
 }
 const semBanco = () => { if (refE) return false; toast('Sem conexão com o banco de dados. Verifique a internet e recarregue.'); return true; };
-const espera = () => S.falhou && !S.pronto ? 'Não foi possível carregar a escala. Verifique a internet e recarregue a página.' : 'Carregando a escala…';
+const espera = () => S.t[S.eq].negado ? 'Esta área ainda não foi liberada. O administrador precisa publicar as regras novas no Firebase.' : S.falhou && !S.pronto ? 'Não foi possível carregar a escala. Verifique a internet e recarregue a página.' : 'Carregando a escala…';
 function gravar(itens) { // [{data, sonoplasta, evento}] → chaves criadas
   const up = {}; itens.forEach(i => { up[refE.push().key] = { ...i, timestamp: new Date().toISOString() }; });
   return refE.update(up).then(() => Object.keys(up));
@@ -935,26 +986,91 @@ function login() {
     if (!auth) { $('#eL').textContent = 'Sem conexão com o login. Verifique a internet e recarregue.'; return; }
     if (!$('#senha').value) { $('#eL').textContent = 'Digite a senha.'; return; }
     bt.disabled = true; bt.textContent = 'Entrando…'; $('#eL').textContent = '';
-    try { await auth.signInWithEmailAndPassword(ADMIN_EMAIL, $('#senha').value); S.admin = true; uiAdmin(); if (dlg.open) { dlg.close(); irDestino(); } toast('Modo administrador ligado'); }
-    catch (x) { if (!f.isConnected) return; bt.disabled = false; bt.textContent = 'Entrar como administrador'; const c = x.code || '';
-      $('#eL').textContent = /operation-not-allowed|configuration-not-found/.test(c) ? 'O login por senha ainda não foi ativado no Firebase. Siga o passo 1 do guia.' : /user-not-found/.test(c) ? 'O usuário administrador ainda não foi criado no Firebase. Siga o passo 2 do guia.' : /too-many/.test(c) ? 'Muitas tentativas. Espere alguns minutos.' : /network/.test(c) ? 'Sem internet. Verifique a conexão e tente de novo.' : /wrong-password|invalid-(login-)?credential|INVALID_LOGIN/.test(c + x.message) ? 'Senha incorreta. Confira e digite de novo.' : 'Não foi possível entrar (' + (c || 'erro desconhecido') + ').';
+    try { await entrar(ADMIN_EMAIL, $('#senha').value, 'SESSION'); S.papel = 'admin'; S.admin = true; uiAdmin(); if (dlg.open) { dlg.close(); irDestino(); } toast('Modo administrador ligado'); }
+    catch (x) { if (!f.isConnected) return; bt.disabled = false; bt.textContent = 'Entrar como administrador'; $('#eL').textContent = erroLogin(x, 'administrador', 2);
       f.classList.remove('treme'); void f.offsetWidth; f.classList.add('treme'); $('#senha').select(); } };
+}
+// administrador sai ao fechar o app; a regência fica ligada no aparelho
+const entrar = async (email, senha, onde) => { await auth.setPersistence(firebase.auth.Auth.Persistence[onde]); return auth.signInWithEmailAndPassword(email, senha); };
+function erroLogin(x, quem, passo) { const c = x.code || '';
+  return /operation-not-allowed|configuration-not-found/.test(c) ? 'O login por senha ainda não foi ativado no Firebase. Siga o passo 1 do guia.' : /user-not-found/.test(c) ? `O usuário ${quem} ainda não foi criado no Firebase. Siga o passo ${passo} do guia.` : /too-many/.test(c) ? 'Muitas tentativas. Espere alguns minutos.' : /network/.test(c) ? 'Sem internet. Verifique a conexão e tente de novo.' : /wrong-password|invalid-(login-)?credential|INVALID_LOGIN/.test(c + x.message) ? 'Senha incorreta. Confira e digite de novo.' : 'Não foi possível entrar (' + (c || 'erro desconhecido') + ').'; }
+
+// ================== EQUIPES (SONOPLASTIA E REGÊNCIA) ==================
+const uiEquipe = () => { document.body.dataset.eq = S.eq; $$('.eqp').forEach(e => { e.innerHTML = ['som', 'reg'].map(k => `<button data-act="eq" data-k="${k}" aria-pressed="${S.eq === k}">${ico(EQ[k].ic)}${EQ[k].nome}</button>`).join(''); }); };
+function mudarEquipe(k) {
+  if (!EQ[k] || salvando || gerando) return; guarda('sonoEq', k); if (k === S.eq) return uiEquipe();
+  $('#toast').classList.remove('v'); if (dlg.open) dlg.close(); // o "Desfazer" pertence à equipe anterior
+  const troca = () => { S.eq = k; ({ refE, refS } = S.t[k]); S.foco = S.solo = S.quem = S.evento = S.fotoNova = ''; S.imp = null; S.rod.gente = []; if ($('#novo')) $('#novo').value = ''; uiEquipe(); if (S.pg) TELAS[S.pg](true); };
+  animar(troca);
+}
+// primeira vez no aparelho: pergunta qual escala a pessoa quer ver
+let depoisEscolha = null;
+function escolher(fn) {
+  if (le('sonoEq')) return fn?.(); depoisEscolha = fn; const el = $('#escolha'); el.hidden = false; $('#app').inert = true;
+  el.innerHTML = `<div class="es-cx"><svg class="p-marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg><h2>Qual escala você quer ver?</h2><div class="es-op"><button data-eq="som">${ico('mesa')}<b>Sonoplastia</b><span>Quem está na mesa de som e as músicas do dia</span></button><button data-eq="reg">${ico('nota')}<b>Regência</b><span>Quem rege e a lista de músicas para escrever</span></button></div><p>Você pode trocar quando quiser, no alto da tela.</p></div>`;
+  el.querySelectorAll('[data-eq]').forEach(b => b.onclick = () => { el.hidden = true; $('#app').inert = false; guarda('sonoEq', b.dataset.eq); mudarEquipe(b.dataset.eq); const f = depoisEscolha; depoisEscolha = null; f?.(); });
+}
+
+// ================== MÚSICAS DO DIA ==================
+const musicas = d => { const v = S.mus[d]?.itens; return v ? Object.values(v).filter(Boolean) : []; };
+const regentes = d => [...new Set(lista('reg').filter(e => e.data === d).map(e => e.sonoplasta))];
+const souRegente = d => !!S.t.reg.eu && regentes(d).some(n => norm(n) === norm(S.t.reg.eu));
+const podeEscrever = d => S.admin || (S.eq === 'reg' && souRegente(d));
+const comLink = t => esc(t).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">abrir link</a>`);
+const quandoTxt = i => { const d = new Date(i); if (isNaN(d)) return ''; const s = iso(d); return `${s === hoje() ? 'hoje' : s === mais(hoje(), -1) ? 'ontem' : 'em ' + curta(s)}, às ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+function blocoMusicas(d) {
+  const L = musicas(d), m = S.mus[d] || {}, R = regentes(d), pode = podeEscrever(d);
+  return (L.length ? `<ol class="cancoes">${L.map(x => `<li><span>${comLink(x)}</span></li>`).join('')}</ol>` : `<p class="vazio">${S.musNegado ? 'As músicas ainda não foram liberadas no Firebase.' : R.length ? `${esc(R.join(' e '))} ainda não escreveu as músicas.` : 'Ainda não há regente nem músicas neste dia.'}</p>`)
+    + (m.recado ? `<p class="recado"><b>Recado da regência</b>${comLink(m.recado)}</p>` : '') + (L.length && m.por ? `<p class="porquem">Escrito por ${esc(m.por)}, ${quandoTxt(m.em)}</p>` : '')
+    + (pode ? `<button class="bt p larga" data-act="musicas" data-d="${d}">${ico('nota')}${L.length ? 'Editar músicas' : 'Escrever músicas'}</button>` : S.eq === 'reg' && R.length ? `<p class="porquem">${S.t.reg.eu ? `Quem escreve neste dia é ${esc(R.join(' ou '))}.` : 'É você? Escolha seu nome no Início para escrever.'}</p>` : '');
+}
+let loginVisto; const loginPronto = new Promise(ok => { loginVisto = ok; }); // o Firebase leva um instante para lembrar quem já entrou
+async function escreverMusicas(d) {
+  if (semBanco()) return; if (!S.papel) await Promise.race([loginPronto, new Promise(ok => setTimeout(ok, 4000))]); if (S.papel) return editorMusicas(d);
+  S.dia = ''; abrir(`<h3>Senha da regência</h3><p class="sub">Só quem rege escreve as músicas. Você digita uma vez, e este aparelho lembra.</p><form id="fR"><label class="c" for="senhaR">Senha</label><input type="password" id="senhaR" autocomplete="current-password"><p class="erro" id="eR" role="alert"></p><div class="rod"><button class="bt p" id="bR">Continuar</button></div></form>`);
+  $('#senhaR').focus();
+  $('#fR').onsubmit = async e => { e.preventDefault(); const f = $('#fR'), b = $('#bR'); if (!auth) return $('#eR').textContent = 'Sem conexão com o login. Verifique a internet e recarregue.'; if (!$('#senhaR').value) return $('#eR').textContent = 'Digite a senha.';
+    b.disabled = true; b.textContent = 'Entrando…'; $('#eR').textContent = '';
+    try { await entrar(REGENCIA_EMAIL, $('#senhaR').value, 'LOCAL'); S.papel = 'reg'; if (f.isConnected) editorMusicas(d); }
+    catch (x) { if (!f.isConnected) return; b.disabled = false; b.textContent = 'Continuar'; $('#eR').textContent = erroLogin(x, 'da regência', 3); f.classList.remove('treme'); void f.offsetWidth; f.classList.add('treme'); $('#senhaR').select(); } };
+}
+function editorMusicas(d) {
+  S.dia = ''; const ja = S.mus[d] || {}, r = S.rasc[d] ??= { itens: musicas(d).length ? musicas(d) : ['', '', ''], recado: ja.recado || '' };
+  abrir(`<h3>Músicas</h3><p class="sub">${longa(d)}. A sonoplastia vê assim que você salvar.</p><form id="fM"><ol class="ed" id="edL"></ol><button type="button" class="bt larga" id="edMais">${ico('mais')}Adicionar música</button><label class="c" for="edR" style="margin-top:22px">Recado para a sonoplastia (opcional)</label><textarea id="edR" rows="2" maxlength="500" placeholder="Tom, playback, link, entrada…"></textarea><p class="erro" id="eM" role="alert"></p><div class="rod"><button class="bt p" id="edS">Salvar músicas</button></div></form>`);
+  $('#edR').value = r.recado; $('#edR').oninput = e => r.recado = e.target.value;
+  const pinta = foco => { $('#edL').innerHTML = r.itens.map((t, i) => `<li><label class="sr" for="m${i}">Música ${i + 1}</label><input type="text" id="m${i}" maxlength="200" autocomplete="off" enterkeyhint="next" placeholder="Música ${i + 1}" value="${esc(t)}"><button type="button" data-s="${i}" aria-label="Subir a música ${i + 1}" ${i ? '' : 'disabled'}>${ico('sobe')}</button><button type="button" data-x="${i}" aria-label="Tirar a música ${i + 1}">${ico('x')}</button></li>`).join('');
+    if (foco !== undefined) $('#m' + foco)?.focus(); };
+  const soma = () => { if (r.itens.length >= 40) return; r.itens.push(''); pinta(r.itens.length - 1); };
+  $('#edL').oninput = e => { r.itens[+e.target.id.slice(1)] = e.target.value; };
+  $('#edL').onkeydown = e => { if (e.key !== 'Enter') return; e.preventDefault(); const i = +e.target.id?.slice(1); i < r.itens.length - 1 ? $('#m' + (i + 1)).focus() : soma(); };
+  $('#edL').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.x) { r.itens.splice(+b.dataset.x, 1); if (!r.itens.length) r.itens.push(''); pinta(); } else { const i = +b.dataset.s; [r.itens[i - 1], r.itens[i]] = [r.itens[i], r.itens[i - 1]]; pinta(); } };
+  $('#edMais').onclick = soma; pinta(musicas(d).length ? undefined : 0);
+  $('#fM').onsubmit = async e => { e.preventDefault(); const itens = r.itens.map(t => t.trim().replace(/\s+/g, ' ')).filter(Boolean), recado = r.recado.trim(), antes = S.mus[d] || null, b = $('#edS');
+    if (!itens.length && !antes) return $('#eM').textContent = 'Escreva pelo menos uma música.'; b.disabled = true; b.textContent = 'Salvando…';
+    const por = (souRegente(d) && nomes('reg').find(n => norm(n) === norm(S.t.reg.eu))) || (S.admin ? 'administração' : S.t.reg.eu) || 'regência';
+    try { itens.length ? await refM.child(d).set({ itens, ...(recado ? { recado } : {}), por, em: new Date().toISOString() }) : await refM.child(d).remove();
+      delete S.rasc[d]; if (dlg.open && $('#fM')) dlg.close(); toast(itens.length ? `${pl(itens.length, 'música salva', 'músicas salvas')} para ${curta(d)}` : `Músicas de ${curta(d)} removidas`, () => (antes ? refM.child(d).set(antes) : refM.child(d).remove()).catch(erro)); }
+    catch (x) { if (!$('#eM')) return erro(x); b.disabled = false; b.textContent = 'Salvar músicas'; $('#eM').textContent = /permission/i.test(x?.code + ' ' + x?.message) ? 'O Firebase recusou. O administrador precisa publicar as regras novas.' : 'Não foi salvo. Verifique a internet e tente de novo.'; } };
 }
 
 // ================== INÍCIO ==================
 function linha(e) {
   const d = D(e.data), n = falta(e.data);
-  return `<div class="lin"><div class="dt">${p2(d.getDate())}<small>${DIA[d.getDay()]}, ${MES[d.getMonth()].slice(0, 3).toLowerCase()}</small></div>${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><span class="e">${esc(e.evento || 'Evento')}</span></div><span class="fal ${n < 2 ? 'ja' : ''}">${n < 0 ? '' : faltaTxt(e.data)}</span></div>`;
+  const m = musicas(e.data).length;
+  return `<button class="lin" data-act="dia" data-d="${e.data}"><div class="dt">${p2(d.getDate())}<small>${DIA[d.getDay()]}, ${MES[d.getMonth()].slice(0, 3).toLowerCase()}</small></div>${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><span class="e">${esc(e.evento || 'Evento')}${m ? `<em class="mus">${ico('nota')}${pl(m, 'música', 'músicas')}</em>` : ''}</span></div><span class="fal ${n < 2 ? 'ja' : ''}">${n < 0 ? '' : faltaTxt(e.data)}</span></button>`;
 }
 function tInicio() {
   const fut = lista().filter(e => e.data >= hoje()), h = $('#heroiTxt');
-  if (!S.pronto) h.innerHTML = `<h2 class="longo">${S.falhou ? 'Sem conexão' : 'Passagem de som'}</h2><p class="det">${espera()}</p>`;
-  else if (!fut.length) h.innerHTML = `<h2 class="longo">Mesa livre</h2><p class="det">Ninguém está escalado daqui para frente.</p><p style="margin-top:20px"><a class="bt p" style="text-decoration:none" href="#montar">Montar a escala</a></p>`;
+  if (!S.pronto) h.innerHTML = `<h2 class="longo">${S.t[S.eq].negado ? tx().nome : S.falhou ? 'Sem conexão' : 'Passagem de som'}</h2><p class="det">${espera()}</p>`;
+  else if (!fut.length) h.innerHTML = `<h2 class="longo">${tx().livre}</h2><p class="det">Ninguém está escalado daqui para frente.</p><p style="margin-top:20px"><a class="bt p" style="text-decoration:none" href="#montar">Montar a escala</a></p>`;
   else {
     const dia = fut[0].data, ev = fut.filter(e => e.data === dia), g = [...new Set(ev.map(e => e.sonoplasta))], nome = g.join(' e ');
-    h.innerHTML = `<div class="fotos">${g.slice(0, 4).map(av).join('')}</div><div class="quando">${falta(dia) === 0 ? 'Hoje na mesa de som' : g.length > 1 ? 'Próximos na mesa de som' : 'Próximo na mesa de som'}<span class="selo">${faltaTxt(dia)}</span></div>
+    h.innerHTML = `<div class="fotos">${g.slice(0, 4).map(n => av(n)).join('')}</div><div class="quando">${falta(dia) === 0 ? tx().hoje : g.length > 1 ? tx().proxs : tx().prox}<span class="selo">${faltaTxt(dia)}</span></div>
     <h2 class="${nome.length > 12 ? 'longo' : ''}">${esc(nome)}</h2><p class="det">${longa(dia)}<br>${esc([...new Set(ev.map(e => e.evento || 'Evento'))].join(', '))}</p>`;
   }
+  // o próximo dia com escala em qualquer das equipes: quem rege, quem opera e o que vai tocar
+  const dM = [fut[0]?.data, lista(outra()).find(e => e.data >= hoje())?.data, Object.keys(S.mus).filter(d => d >= hoje() && musicas(d).length).sort()[0]].filter(Boolean).sort()[0], pes = k => [...new Set(lista(k).filter(e => e.data === dM).map(e => e.sonoplasta))];
+  $('#cancoes').innerHTML = dM ? `<div class="can-cab"><div><h3>Músicas de ${falta(dM) === 0 ? 'hoje' : falta(dM) === 1 ? 'amanhã' : longa(dM).toLowerCase()}</h3></div><div class="dupla-eq">${['reg', 'som'].map(k => `<span><i>${pes(k).map(n => av(n, k)).join('')}</i><small>${EQ[k].nome}</small><b>${esc(pes(k).join(' e ') || 'Sem ninguém')}</b></span>`).join('')}</div></div>${blocoMusicas(dM)}` : ''; $('#cancoes').hidden = !dM;
   const dia0 = fut[0]?.data, prox = fut.filter(e => e.data !== dia0).slice(0, 7);
   $('#proximas').innerHTML = prox.length ? prox.map(linha).join('') + `<p style="margin-top:16px"><a class="bt" style="text-decoration:none" href="#escala">Ver o mês inteiro</a></p>` : `<p class="vazio">${S.pronto ? 'Nenhuma outra escala marcada.' : espera()}</p>`;
   const todos = nomes(), eu = todos.find(n => norm(n) === norm(S.eu)) || '', meus = eu ? fut.filter(e => norm(e.sonoplasta) === norm(eu)) : [];
@@ -962,12 +1078,12 @@ function tInicio() {
     (!eu ? `<p class="vazio">Escolha seu nome uma vez. Este aparelho lembra e mostra só os seus dias.</p>` : !meus.length ? `<p class="vazio">Você não está escalado nos próximos dias.</p>` :
       `<div style="margin-top:12px">${meus.slice(0, 5).map(linha).join('')}</div>${meus.length > 5 ? `<p class="vazio">E mais ${meus.length - 5} depois.</p>` : ''}<button class="bt p" style="width:100%;margin-top:14px" data-act="ics">${ico('cal')}Pôr na agenda do celular</button>`);
 }
-document.addEventListener('change', e => { if (e.target.id === 'eu') { S.eu = e.target.value; guarda('sonoEu', S.eu || undefined); tInicio(); } });
+document.addEventListener('change', e => { if (e.target.id === 'eu') { S.eu = e.target.value; guarda(tx().eu, S.eu || undefined); tInicio(); } });
 function baixar(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 function ics() {
   const x = s => String(s).replace(/[\\;,]/g, '\\$&').replace(/\n/g, ' '), c = s => s.replace(/-/g, ''), ag = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
   const ev = lista().filter(e => e.data >= hoje() && norm(e.sonoplasta) === norm(S.eu));
-  baixar(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sonoplastia Liberdade//PT', ...ev.flatMap(e => ['BEGIN:VEVENT', `UID:${e.id}@sonoplastia`, `DTSTAMP:${ag}`, `DTSTART;VALUE=DATE:${c(e.data)}`, `DTEND;VALUE=DATE:${c(mais(e.data, 1))}`, `SUMMARY:${x('Sonoplastia: ' + (e.evento || 'Evento'))}`, 'LOCATION:Igreja Adventista Liberdade', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Sonoplastia amanhã', 'TRIGGER:-PT6H', 'END:VALARM', 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n')], { type: 'text/calendar' }), 'minha-escala-sonoplastia.ics');
+  baixar(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sonoplastia Liberdade//PT', ...ev.flatMap(e => ['BEGIN:VEVENT', `UID:${e.id}@${S.eq === 'som' ? 'sonoplastia' : 'regencia'}`, `DTSTAMP:${ag}`, `DTSTART;VALUE=DATE:${c(e.data)}`, `DTEND;VALUE=DATE:${c(mais(e.data, 1))}`, `SUMMARY:${x(tx().nome + ': ' + (e.evento || 'Evento'))}`, 'LOCATION:Igreja Adventista Liberdade', 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${tx().nome} amanhã`, 'TRIGGER:-PT6H', 'END:VALARM', 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n')], { type: 'text/calendar' }), `minha-escala-${norm(tx().nome)}.ics`);
   toast('Arquivo pronto. Abra para adicionar à agenda.');
 }
 
@@ -978,16 +1094,16 @@ function tEscala() {
   const quem = {}; M.forEach(e => quem[e.sonoplasta] = (quem[e.sonoplasta] || 0) + 1);
   if (S.foco && !quem[S.foco]) S.foco = '';
   const porDia = {}; M.forEach(e => (porDia[e.data] ??= []).push(e));
-  const n = new Date(S.ano, S.mes + 1, 0).getDate(), w0 = new Date(S.ano, S.mes, 1).getDay(), H = hoje(); let g = '';
+  const n = new Date(S.ano, S.mes + 1, 0).getDate(), w0 = new Date(S.ano, S.mes, 1).getDay(), H = hoje(), fora = new Set(lista(outra()).map(e => e.data)); let g = '';
   for (let c = 0; c < Math.ceil((w0 + n) / 7) * 7; c++) {
     if (c % 7 === 0) g += '<tr>'; const d = c - w0 + 1, f = FORTE.includes(c % 7) ? 'f' : '';
     if (d < 1 || d > n) g += '<td class="fora"></td>';
     else { const s = `${S.ano}-${p2(S.mes + 1)}-${p2(d)}`, ev = porDia[s] || [], cl = [f, ev.length ? 'tem' : '', s === H ? 'hoje' : '', S.foco && !ev.some(e => e.sonoplasta === S.foco) ? 'apaga' : ''].join(' ');
-      const dentro = `<span class="n">${d}</span>${ev.map(e => `<div class="ev" style="--c:${cor(e.sonoplasta)}">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><small>${esc(e.evento || 'Evento')}</small></div></div>`).join('')}`;
-      g += `<td class="${cl}">${ev.length || S.admin ? `<button class="dia" data-act="dia" data-d="${s}" aria-label="${longa(s)}${ev.length ? ': ' + esc(ev.map(e => e.sonoplasta).join(', ')) : ', livre'}">${dentro}</button>` : `<div class="dia">${dentro}</div>`}</td>`; }
+      const nm = musicas(s).length, dentro = `<span class="n">${d}${nm ? `<em class="mus" title="${pl(nm, 'música', 'músicas')}">${ico('nota')}${nm}</em>` : ''}</span>${ev.map(e => `<div class="ev" style="--c:${cor(e.sonoplasta)}">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><small>${esc(e.evento || 'Evento')}</small></div></div>`).join('')}`;
+      g += `<td class="${cl}">${ev.length || S.admin || nm || fora.has(s) ? `<button class="dia" data-act="dia" data-d="${s}" aria-label="${longa(s)}${ev.length ? ': ' + esc(ev.map(e => e.sonoplasta).join(', ')) : ', livre'}">${dentro}</button>` : `<div class="dia">${dentro}</div>`}</td>`; }
     if (c % 7 === 6) g += '</tr>';
   }
-  $('#pg-escala').innerHTML = `<div class="cab"><div><h2>${MES[S.mes]}</h2><p>${!S.pronto ? espera() : M.length ? `${pl(M.length, 'escala', 'escalas')} em ${pl(Object.keys(porDia).length, 'dia', 'dias')}, com ${pl(Object.keys(quem).length, 'sonoplasta', 'sonoplastas')}.` : 'Ninguém escalado neste mês ainda.'}</p></div>
+  $('#pg-escala').innerHTML = `<div class="cab"><div><h2>${MES[S.mes]}</h2><p>${!S.pronto ? espera() : M.length ? `${pl(M.length, 'escala', 'escalas')} em ${pl(Object.keys(porDia).length, 'dia', 'dias')}, com ${pl(Object.keys(quem).length, tx().um, tx().varios)}.` : 'Ninguém escalado neste mês ainda.'}</p></div>
     <div class="acoes">${S.mes !== agora.getMonth() || S.ano !== agora.getFullYear() ? '<button class="bt" data-act="mesHoje">Ir para hoje</button>' : ''}<button class="bt" data-act="zap" ${M.length ? '' : 'disabled'}>${ico('zap')}Enviar no WhatsApp</button><button class="bt" data-act="png" ${M.length ? '' : 'disabled'}>${ico('img')}Gerar imagem</button><button class="bt" data-act="pdfAno" ${cont.some(Boolean) ? '' : 'disabled'}>${ico('baixar')}Ano em PDF</button></div></div>
   <div class="ano"><button class="bt q" data-act="ano" data-n="-1" aria-label="Ano anterior">${ico('esq')}</button><span class="anoN">${S.ano}</span><div class="eq" role="group" aria-label="Meses de ${S.ano}">${MES.map((m, i) => `<button data-act="mes" data-n="${i}" aria-pressed="${i === S.mes}" aria-label="${m}, ${pl(cont[i], 'escala', 'escalas')}"><span class="col"><i style="--h:${cont[i] / mx * 100}"></i></span>${m.slice(0, 3)}</button>`).join('')}</div><button class="bt q" data-act="ano" data-n="1" aria-label="Próximo ano">${ico('dir')}</button></div>
   <div class="focos"><span class="chip s" style="font-family:var(--disp)">${S.ano}</span>${Object.entries(quem).sort((a, b) => b[1] - a[1]).map(([q, t]) => `<button class="chip" data-act="foco" data-q="${esc(q)}" aria-pressed="${S.foco === q}">${av(q)}${esc(q)}<em>${t}</em></button>`).join('')}</div>
@@ -995,10 +1111,9 @@ function tEscala() {
   <div class="agenda painel">${M.filter(e => !S.foco || e.sonoplasta === S.foco).map(linha).join('') || '<p class="vazio">Sem escalas neste mês.</p>'}</div>`;
 }
 function verDia(s) {
-  S.dia = s; const ev = lista().filter(e => e.data === s);
-  abrir(`<h3>${longa(s)}</h3><p class="sub">${ev.length ? (falta(s) >= 0 ? 'A escala é ' + faltaTxt(s) + '.' : 'Já aconteceu.') : 'Ninguém escalado neste dia.'}</p>
-  ${ev.map(e => `<div class="item">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><small>${esc(e.evento || 'Evento')}${e.trocaDe ? `, no lugar de ${esc(e.trocaDe)}` : ''}</small></div>${S.admin ? `<button class="bt q" data-act="trocar" data-id="${esc(e.id)}" aria-label="Trocar ${esc(e.sonoplasta)}">${ico('troca')}</button><button class="bt q" data-act="tirar" data-id="${esc(e.id)}" aria-label="Remover ${esc(e.sonoplasta)}">${ico('lixo')}</button>` : ''}</div>`).join('')}
-  ${S.admin ? `<div class="rod"><button class="bt p" data-act="escalarDia" data-d="${s}">Escalar alguém neste dia</button></div>` : ''}`);
+  S.dia = s; const bloco = k => { const ev = lista(k).filter(e => e.data === s), meu = k === S.eq && S.admin; if (!ev.length && k !== S.eq) return S.t[k].pronto ? `<h4>${EQ[k].nome}</h4><p class="vazio">Ninguém escalado.</p>` : '';
+    return `<h4>${EQ[k].nome}</h4>${ev.map(e => `<div class="item">${av(e.sonoplasta, k)}<div><b>${esc(e.sonoplasta)}</b><small>${esc(e.evento || 'Evento')}${e.trocaDe ? `, no lugar de ${esc(e.trocaDe)}` : ''}</small></div>${meu ? `<button class="bt q" data-act="trocar" data-id="${esc(e.id)}" aria-label="Trocar ${esc(e.sonoplasta)}">${ico('troca')}</button><button class="bt q" data-act="tirar" data-id="${esc(e.id)}" aria-label="Remover ${esc(e.sonoplasta)}">${ico('lixo')}</button>` : ''}</div>`).join('') || '<p class="vazio">Ninguém escalado.</p>'}${meu ? `<button class="bt larga" data-act="escalarDia" data-d="${s}">${ico('mais')}Escalar alguém</button>` : ''}`; };
+  abrir(`<h3>${longa(s)}</h3><p class="sub">${falta(s) >= 0 ? faltaTxt(s).replace(/^./, c => c.toUpperCase()) + '.' : 'Já aconteceu.'}</p>${bloco(S.eq)}${bloco(outra())}<h4>Músicas</h4>${blocoMusicas(s)}`);
 }
 function trocar(id) {
   const e = S.escala[id]; if (!e) return; S.dia = '';
@@ -1008,7 +1123,7 @@ function trocar(id) {
 }
 function tirar(id) { const e = S.escala[id]; if (!e) return; dlg.close(); refE.child(id).remove().then(() => toast(`${e.sonoplasta} saiu de ${curta(e.data)}`, () => refE.child(id).set(e).catch(erro)), erro); }
 function zap() {
-  const t = `*Escala de Sonoplastia*\n*${MES[S.mes]} de ${S.ano}*\n\n` + doMes().map(e => `${DIA[D(e.data).getDay()]} ${curta(e.data)}: *${e.sonoplasta}* (${e.evento || 'Evento'})`).join('\n') + '\n\nNão vai poder em algum dia? Avise com antecedência.';
+  const t = `*Escala de ${tx().nome}*\n*${MES[S.mes]} de ${S.ano}*\n\n` + doMes().map(e => `${DIA[D(e.data).getDay()]} ${curta(e.data)}: *${e.sonoplasta}* (${e.evento || 'Evento'})`).join('\n') + '\n\nNão vai poder em algum dia? Avise com antecedência.';
   open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
 }
 // foto pronta para desenhar na imagem; sem foto (ou bloqueada pelo Google), devolve null e entram as iniciais
@@ -1031,7 +1146,7 @@ async function desenhaMes(ano, mes, { altura = 0, k = 1, claro = false } = {}) {
   const gr = g.createRadialGradient(850, 100, 40, 700, 200, Hh); gr.addColorStop(0, '#4d3ab5'); gr.addColorStop(.5, '#231a5e'); gr.addColorStop(1, '#130E33'); g.fillStyle = claro ? '#fff' : gr; g.fillRect(0, 0, W, Hh);
   for (let i = 0; i < 40; i++) { const h = 24 + Math.pow(Math.sin(i / 39 * Math.PI), 2) * 130 * (.55 + .45 * Math.abs(Math.sin(i * 1.7))); for (let y = 0; y < h; y += 11) { g.fillStyle = y > 95 ? X.topo : X.eq; g.fillRect(W - mg - 405 + i * 10.2, 214 - y, 7, 7); } }
   const cabe = (t, f, s, m) => { do g.font = `${f} ${s}px Anybody, sans-serif`; while (g.measureText(t).width > m && --s > 12); return s; }, caixa = (x, y, w, h) => { g.beginPath(); g.roundRect(x, y, w, h, 12); g.fill(); };
-  g.fillStyle = X.t; cabe(MES[mes], 850, 104, 560); g.fillText(MES[mes], mg + 4, 148); g.font = `600 34px ${T}`; g.fillStyle = X.sub; g.fillText(`Escala de Sonoplastia ${ano}`, mg + 6, 208);
+  g.fillStyle = X.t; cabe(MES[mes], 850, 104, 560); g.fillText(MES[mes], mg + 4, 148); g.font = `600 34px ${T}`; g.fillStyle = X.sub; g.fillText(`Escala de ${tx().nome} ${ano}`, mg + 6, 208);
   g.textAlign = 'center'; DIA.forEach((d, i) => { g.font = `600 ${usa[i] ? 27 : 21}px ${T}`; g.fillStyle = usa[i] ? X.t : X.mudo; g.fillText(d, xs[i] + lar[i] / 2, y0 - 18); }); g.textAlign = 'left';
   const rosto = (n, cx, cy, r) => { const im = retrato[n]; g.fillStyle = cor(n); g.beginPath(); g.arc(cx, cy, r + 3, 0, 7); g.fill();
     if (im) { const k = Math.min(im.naturalWidth, im.naturalHeight); g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(im, (im.naturalWidth - k) / 2, (im.naturalHeight - k) / 2, k, k, cx - r, cy - r, r * 2, r * 2); g.restore(); }
@@ -1051,7 +1166,7 @@ function entregar(b, nome, msg) { const arq = new File([b], nome, { type: b.type
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [arq] })) navigator.share({ files: [arq] }).catch(e => { if (e.name !== 'AbortError') { baixar(b, nome); toast(msg); } });
   else { baixar(b, nome); toast(msg); } }
 const paraBlob = (c, t, q) => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(Error('imagem')), t, q));
-async function png() { const c = await desenhaMes(S.ano, S.mes); entregar(await paraBlob(c, 'image/png'), `escala-${norm(MES[S.mes])}-${S.ano}.png`, 'Imagem baixada'); }
+async function png() { const c = await desenhaMes(S.ano, S.mes); entregar(await paraBlob(c, 'image/png'), `escala-${norm(tx().nome)}-${norm(MES[S.mes])}-${S.ano}.png`, 'Imagem baixada'); }
 
 // ano inteiro em PDF: uma folha A4 por mês que tenha escala
 const mesesDoAno = ano => MES.map((_, i) => i).filter(i => lista().some(e => e.data.startsWith(`${ano}-${p2(i + 1)}`)));
@@ -1062,13 +1177,13 @@ async function pdf(claro) {
   if (gerando) return; gerando = true; dlg.close(); const ano = S.ano, ms = mesesDoAno(ano), folhas = [];
   try {
     for (const [i, m] of ms.entries()) { toast(`Montando o PDF: ${MES[m].toLowerCase()}, ${i + 1} de ${ms.length}`); const c = await desenhaMes(ano, m, { altura: 1528, k: 1.7, claro }); folhas.push({ b: new Uint8Array(await (await paraBlob(c, 'image/jpeg', .9)).arrayBuffer()), w: c.width, h: c.height }); c.width = c.height = 0; }
-    entregar(montaPdf(folhas, `Escala de Sonoplastia ${ano}`), `escala-sonoplastia-${ano}${claro ? '-imprimir' : ''}.pdf`, `PDF de ${ano} baixado`);
+    entregar(montaPdf(folhas, `Escala de ${tx().nome} ${ano}`), `escala-${norm(tx().nome)}-${ano}${claro ? '-imprimir' : ''}.pdf`, `PDF de ${ano} baixado`);
   } finally { gerando = false; }
 }
 function montaPdf(folhas, titulo) { // PDF mínimo: cada página é um JPEG que ocupa a folha
   const te = new TextEncoder(), partes = [], pos = []; let n = 0; const poe = x => { const u = typeof x === 'string' ? te.encode(x) : x; partes.push(u); n += u.length; }, obj = (i, ...x) => { pos[i] = n; poe(`${i} 0 obj\n`); x.forEach(poe); poe('\nendobj\n'); };
   const A = 595.28, B = 841.89; poe('%PDF-1.4\n'); poe(new Uint8Array([37, 226, 227, 207, 211, 10]));
-  obj(1, '<< /Type /Catalog /Pages 2 0 R >>'); obj(2, `<< /Type /Pages /Count ${folhas.length} /Kids [${folhas.map((_, i) => `${4 + i * 3} 0 R`).join(' ')}] >>`); obj(3, `<< /Title (${titulo}) /Author (Igreja Adventista Liberdade) >>`);
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>'); obj(2, `<< /Type /Pages /Count ${folhas.length} /Kids [${folhas.map((_, i) => `${4 + i * 3} 0 R`).join(' ')}] >>`); obj(3, `<< /Title <FEFF${[...titulo].map(c => c.charCodeAt(0).toString(16).padStart(4, '0')).join('')}> /Author (Igreja Adventista Liberdade) >>`);
   folhas.forEach((f, i) => { const p = 4 + i * 3, e = Math.min(A / f.w, B / f.h), w = f.w * e, h = f.h * e, d = `q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${((A - w) / 2).toFixed(2)} ${(B - h).toFixed(2)} cm /I Do Q`;
     obj(p, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${A} ${B}] /Resources << /XObject << /I ${p + 2} 0 R >> >> /Contents ${p + 1} 0 R >>`); obj(p + 1, `<< /Length ${d.length} >>\nstream\n${d}\nendstream`);
     obj(p + 2, `<< /Type /XObject /Subtype /Image /Width ${f.w} /Height ${f.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${f.b.length} >>\nstream\n`, f.b, '\nendstream'); });
@@ -1114,7 +1229,7 @@ function tMontar() {
   const press = c => `aria-pressed="${!!c}"`, sem = '<p class="vazio">Ninguém cadastrado. Adicione as pessoas na tela Equipe.</p>';
   const um = `<div class="painel"><div class="campo"><span class="rot">Período</span><div class="modos">${[['normal', 'Semana normal', 'Quarta, sábado e domingo'], ['completa', 'Semana completa', 'Segunda a domingo'], ['dia', 'Um dia', 'Evento em data específica']].map(([k, t, d]) => `<button data-act="modo" data-k="${k}" ${press(S.modo === k)}><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>
     <div class="campo"><label class="c" for="mData">${S.modo === 'dia' ? 'Data do evento' : 'Qualquer dia da semana desejada'}</label><input type="date" id="mData" value="${S.data}"></div>
-    <div class="campo"><span class="rot">Sonoplasta</span><div class="gente">${N.map(n => `<button class="chip" data-act="quem" data-q="${esc(n)}" ${press(S.quem === n)}>${av(n)}${esc(n)}</button>`).join('') || sem}</div></div>
+    <div class="campo"><span class="rot">${tx().um.replace(/^./, c => c.toUpperCase())}</span><div class="gente">${N.map(n => `<button class="chip" data-act="quem" data-q="${esc(n)}" ${press(S.quem === n)}>${av(n)}${esc(n)}</button>`).join('') || sem}</div></div>
     <div><label class="c" for="mEv">Tipo do evento</label><input type="text" id="mEv" value="${esc(S.evento)}" placeholder="Culto, ensaio, vigília…" autocomplete="off"><div class="sug">${sugestoes().map(s => `<button data-act="sug" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div></div></div>`;
   const ro = `<div class="painel"><div class="dupla"><div class="campo"><label class="c" for="rI">Começa em</label><input type="date" id="rI" value="${r.ini}"></div><div class="campo"><label class="c" for="rF">Termina em</label><input type="date" id="rF" value="${r.fim}"></div></div>
     <div class="campo"><span class="rot">Quem participa, na ordem do rodízio</span><div class="gente">${N.map(n => { const i = r.gente.indexOf(n); return `<button class="chip" data-act="rGente" data-q="${esc(n)}" ${press(i >= 0)}>${av(n)}${esc(n)}${i >= 0 ? `<span class="ord">${i + 1}</span>` : ''}</button>`; }).join('') || sem}</div>${N.length ? `<div class="sug"><button data-act="rTodos">${r.gente.length === N.length ? 'Limpar' : 'Escolher todos'}</button></div>` : ''}</div>
@@ -1124,9 +1239,9 @@ function tMontar() {
     <label class="check"><input type="checkbox" id="rPular" ${r.pular ? 'checked' : ''}>Pular dias que já têm alguém</label></div>`;
   const im = `<div class="painel"><h3>Trazer a escala pronta</h3>
     <ol class="passos"><li><b>Baixe a planilha modelo</b><span>Ela já vem com as próximas datas de culto e a lista da equipe.</span><button class="bt" data-act="modelo">${ico('baixar')}Baixar planilha modelo</button></li>
-    <li><b>Preencha a coluna SONOPLASTA</b><span>Linhas sem nome são ignoradas. Evento vazio entra como Culto.</span></li>
+    <li><b>Preencha a coluna ${tx().coluna}</b><span>Linhas sem nome são ignoradas. Evento vazio entra como Culto.</span></li>
     <li><b>Envie o arquivo preenchido</b><label class="solta" id="solta"><input type="file" id="arq" class="sr" accept=".xlsx,.csv">${ico('planilha')}<span>${S.imp ? esc(S.imp.arq) : 'Escolha o arquivo ou solte aqui'}</span><small>Excel (.xlsx) ou CSV</small></label></li></ol></div>`;
-  $('#pg-montar').innerHTML = `<div class="cab"><div><h2>Montar escala</h2><p>Escale uma pessoa por vez, gere o rodízio de vários meses ou importe uma planilha.</p></div></div>
+  $('#pg-montar').innerHTML = `<div class="cab"><div><h2>Montar escala</h2><p>${tx().nome}. Escale uma pessoa por vez, gere o rodízio de vários meses ou importe uma planilha.</p></div></div>
   <div class="abas"><button data-act="aba" data-k="um" ${press(S.aba === 'um')}>Uma pessoa</button><button data-act="aba" data-k="rod" ${press(S.aba === 'rod')}>Rodízio</button><button data-act="aba" data-k="imp" ${press(S.aba === 'imp')}>Planilha</button></div>
   <div class="montar">${S.aba === 'um' ? um : S.aba === 'rod' ? ro : im}<div class="painel prev" id="previa"></div></div>`;
   previa(); if (id && $('#' + id)) { $('#' + id).focus(); if (pos !== null) $('#' + id).setSelectionRange(pos, pos); }
@@ -1134,9 +1249,9 @@ function tMontar() {
 function previa() {
   const el = $('#previa'); if (!el) return; if (S.aba === 'imp') return previaImp(el);
   if (S.aba === 'um') {
-    const ds = S.data ? diasDe(S.data, S.modo) : [], o = ocupados(), ch = ds.filter(d => o[d]), ok = ds.length && S.quem && S.evento.trim();
+    const ds = S.data ? diasDe(S.data, S.modo) : [], o = ocupados(), ch = ds.filter(d => o[d]), ok = ds.length && S.quem && S.evento.trim(), dup = S.quem ? ds.filter(d => lista(outra()).some(e => e.data === d && norm(e.sonoplasta) === norm(S.quem))) : [];
     el.innerHTML = `<h3>Como vai ficar</h3>${ds.length ? ds.map(d => { const x = D(d); return `<div class="lin" style="grid-template-columns:62px auto minmax(0,1fr)"><div class="dt">${p2(x.getDate())}<small>${DIA[x.getDay()]}, ${MES[x.getMonth()].slice(0, 3).toLowerCase()}</small></div>${S.quem ? av(S.quem) : '<span></span>'}<div><b>${esc(S.quem || 'Escolha a pessoa')}</b><span class="e">${esc(S.evento || 'Escolha o evento')}</span></div></div>`; }).join('') : '<p class="vazio">Escolha uma data.</p>'}
-    ${ch.length ? `<p class="aviso">${ch.map(d => `${curta(d)} já tem ${esc(o[d].join(' e '))}`).join('. ')}. Se salvar, ficam juntos no mesmo dia.</p>` : ''}<button class="bt p" style="margin-top:14px" data-act="salvar" ${ok ? '' : 'disabled'}>Salvar na escala</button>`;
+    ${ch.length ? `<p class="aviso">${ch.map(d => `${curta(d)} já tem ${esc(o[d].join(' e '))}`).join('. ')}. Se salvar, ficam juntos no mesmo dia.</p>` : ''}${dup.length ? `<p class="aviso">${esc(S.quem)} também está na ${EQ[outra()].nome} em ${dup.map(curta).join(', ')}.</p>` : ''}<button class="bt p" style="margin-top:14px" data-act="salvar" ${ok ? '' : 'disabled'}>Salvar na escala</button>`;
   } else {
     const P = plano(), sm = {}, tot = {}; P.forEach(p => { (sm[p.sem + p.sonoplasta] ??= []).push(p); tot[p.sonoplasta] = (tot[p.sonoplasta] || 0) + 1; });
     const r = S.rod, porque = !r.gente.length ? 'Escolha quem participa para ver o rodízio aqui.' : r.fim < r.ini ? 'A data final está antes da inicial.' : (D(r.fim) - D(r.ini)) / 864e5 > 740 ? 'Escolha um período de até dois anos.' : !r.dias.length ? 'Escolha pelo menos um dia da semana.' : 'Todos os dias desse período já têm alguém.';
@@ -1159,15 +1274,15 @@ const excel = () => window.ExcelJS ? Promise.resolve(window.ExcelJS) : xl ??= ne
 async function baixarModelo() {
   toast('Preparando a planilha…'); const X = await excel(), wb = new X.Workbook(), s = wb.addWorksheet('Escala', { views: [{ state: 'frozen', ySplit: 1 }] }), g = wb.addWorksheet('Como preencher'), N = nomes();
   const fonte = { name: 'Arial', size: 11 }, topo = r => r.eachCell(c => { c.font = { ...fonte, bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF3C3489' } }; });
-  s.columns = [{ width: 14 }, { width: 13 }, { width: 28 }, { width: 26 }]; topo(s.addRow(['DATA', 'DIA', 'SONOPLASTA', 'EVENTO']));
+  s.columns = [{ width: 14 }, { width: 13 }, { width: 28 }, { width: 26 }]; topo(s.addRow(['DATA', 'DIA', tx().coluna, 'EVENTO']));
   const o = ocupados(), datas = []; for (let d = hoje(), i = 0; datas.length < 78 && i < 900; d = mais(d, 1), i++) if (FORTE.includes(D(d).getDay()) && !o[d]) datas.push(d);
   for (let i = 0; i < 200; i++) { const n = i + 2, d = datas[i], [a, m, x] = d ? d.split('-').map(Number) : [];
     const r = s.addRow([d ? new Date(Date.UTC(a, m - 1, x)) : null, { formula: `IF(A${n}="","",CHOOSE(WEEKDAY(A${n}),"Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"))`, result: d ? DIAG[D(d).getDay()] : '' }, null, d ? 'Culto' : null]);
     for (let c = 1; c < 5; c++) { r.getCell(c).font = fonte; r.getCell(c).alignment = { horizontal: 'left' }; } r.getCell(1).numFmt = 'dd/mm/yyyy'; r.getCell(3).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF3DC' } };
     if (N.length) r.getCell(3).dataValidation = { type: 'list', allowBlank: true, showErrorMessage: false, formulae: [`'Como preencher'!$A$14:$A$${13 + N.length}`] }; }
   g.columns = [{ width: 34 }, { width: 16 }, { width: 28 }, { width: 26 }];
-  [['Como preencher'], ['1. Na aba Escala, escolha o nome na coluna SONOPLASTA (amarela).'], ['2. Mude, apague ou acrescente datas à vontade. Formato: dia/mês/ano.'], ['3. Escreva o evento, se não for culto. Linhas sem nome são ignoradas.'], ['4. Não mude os títulos das colunas. A coluna DIA se preenche sozinha.'], ['5. No site: Montar, Planilha, envie o arquivo.'], [], ['Exemplo de linha preenchida'], ['DATA', 'DIA', 'SONOPLASTA', 'EVENTO'], ['03/01/2027', 'Domingo', N[0] || 'Nome da pessoa', 'Culto'], [], ['Equipe cadastrada no site'], ['NOME'], ...N.map(n => [n])].forEach((l, i) => { const r = g.addRow(l); r.eachCell(c => c.font = { ...fonte, bold: [0, 7, 11].includes(i), size: i ? 11 : 14 }); if (i === 8 || i === 12) topo(r); });
-  baixar(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'modelo-escala-sonoplastia.xlsx'); toast('Planilha modelo baixada');
+  [['Como preencher'], [`1. Na aba Escala, escolha o nome na coluna ${tx().coluna} (amarela).`], ['2. Mude, apague ou acrescente datas à vontade. Formato: dia/mês/ano.'], ['3. Escreva o evento, se não for culto. Linhas sem nome são ignoradas.'], ['4. Não mude os títulos das colunas. A coluna DIA se preenche sozinha.'], [`5. No app: escolha ${tx().nome} no alto, depois Montar, Planilha, e envie o arquivo.`], [], ['Exemplo de linha preenchida'], ['DATA', 'DIA', tx().coluna, 'EVENTO'], ['03/01/2027', 'Domingo', N[0] || 'Nome da pessoa', 'Culto'], [], ['Equipe cadastrada no site'], ['NOME'], ...N.map(n => [n])].forEach((l, i) => { const r = g.addRow(l); r.eachCell(c => c.font = { ...fonte, bold: [0, 7, 11].includes(i), size: i ? 11 : 14 }); if (i === 8 || i === 12) topo(r); });
+  baixar(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `modelo-escala-${norm(tx().nome)}.xlsx`); toast('Planilha modelo baixada');
 }
 const celula = v => v == null ? '' : v instanceof Date ? v : typeof v === 'object' ? (v.richText ? v.richText.map(t => t.text).join('') : v.result !== undefined ? celula(v.result) : v.text !== undefined ? celula(v.text) : '') : v;
 function lerData(v) { // aceita data do Excel, número de série, 03/01/2027, 3/1/27 e 2027-01-03
@@ -1186,11 +1301,11 @@ async function lerArquivo(f) {
       try { await wb.xlsx.load(await f.arrayBuffer()); } catch { throw Error('Não consegui abrir esse arquivo. Salve de novo como .xlsx e tente outra vez.'); }
       folhas = wb.worksheets.map(w => { const R = []; w.eachRow({ includeEmpty: true }, (r, n) => { const l = []; r.eachCell({ includeEmpty: true }, (c, k) => l[k - 1] = celula(c.value)); R[n - 1] = l; }); return R; }); }
     else throw Error('Envie um arquivo .xlsx ou .csv.');
-    let achou; for (const R of folhas) { for (let i = 0; i < Math.min(R.length, 15) && !achou; i++) { const h = Array.from(R[i] || [], norm), d = h.indexOf('data'), q = h.findIndex(x => x === 'sonoplasta' || x === 'nome'), e = h.findIndex(x => x.startsWith('evento') || x === 'tipo'); if (d >= 0 && q >= 0) achou = { R, i, d, q, e }; } if (achou) break; }
-    if (!achou) throw Error('Não achei as colunas DATA e SONOPLASTA. Use a planilha modelo.');
+    let achou; for (const R of folhas) { for (let i = 0; i < Math.min(R.length, 15) && !achou; i++) { const h = Array.from(R[i] || [], norm), d = h.indexOf('data'), q = h.findIndex(x => x === norm(tx().coluna) || x === 'nome'), e = h.findIndex(x => x.startsWith('evento') || x === 'tipo'); if (d >= 0 && q >= 0) achou = { R, i, d, q, e }; } if (achou) break; }
+    if (!achou) throw Error(folhas.some(R => R.slice(0, 15).some(l => Array.from(l || [], norm).includes(norm(EQ[outra()].coluna)))) ? `Esta planilha é da ${EQ[outra()].nome}. Troque a equipe no alto da tela e envie de novo.` : `Não achei as colunas DATA e ${tx().coluna}. Use a planilha modelo.`);
     const { R, i, d, q, e } = achou, linhas = [], erros = [];
     for (let k = i + 1; k < R.length; k++) { const r = R[k] || [], nome = String(r[q] ?? '').trim().replace(/\s+/g, ' '); if (!nome) continue; const data = lerData(r[d] ?? ''); data ? linhas.push({ data, nome, evento: String((e >= 0 ? r[e] : '') || '').trim() || 'Culto' }) : erros.push(`Linha ${k + 1}: a data de ${nome} não foi entendida`); }
-    if (!linhas.length && !erros.length) throw Error('A planilha não tem nenhum nome preenchido na coluna SONOPLASTA.');
+    if (!linhas.length && !erros.length) throw Error(`A planilha não tem nenhum nome preenchido na coluna ${tx().coluna}.`);
     S.imp = { arq: f.name, linhas, erros, mapa: {} };
   } catch (x) { S.imp = { arq: f.name, linhas: [], erros: [x.message], mapa: {} }; }
   if (S.pg === 'montar' && S.aba === 'imp') { tMontar(); if (innerWidth <= 1180) $('#previa').scrollIntoView({ behavior: CALMO ? 'auto' : 'smooth' }); }
@@ -1233,8 +1348,8 @@ document.addEventListener('change', e => { if (e.target.id === 'arq' && e.target
 function tEquipe() {
   const at = document.activeElement?.id === 'novo', val = $('#novo')?.value || '', L = lista(), a = String(new Date().getFullYear());
   const it = Object.entries(S.sono).filter(([, s]) => s?.nome).sort((x, y) => x[1].nome.localeCompare(y[1].nome, 'pt-BR'));
-  $('#pg-equipe').innerHTML = `<div class="cab"><div><h2>Equipe</h2><p>Cadastre as pessoas com nome e foto. Para trocar uma foto, toque nela.</p></div>${it.some(([, s]) => !s.foto) && it.length ? `<button class="bt" data-act="trazerFotos">${ico('baixar')}Trazer fotos da planilha antiga</button>` : ''}</div>
-  <form class="novo" id="fN"><button type="button" class="fotoN" data-act="fotoNova" aria-label="${S.fotoNova ? 'Trocar a foto escolhida' : 'Escolher foto'}">${S.fotoNova ? `<img src="${S.fotoNova}" alt="">` : ico('camera')}</button><label class="sr" for="novo">Nome do sonoplasta</label><input type="text" id="novo" placeholder="Nome do sonoplasta" autocomplete="off" value="${esc(val)}"><button class="bt p">${ico('mais')}Cadastrar</button></form><p class="erro" id="eN" role="alert"></p>
+  $('#pg-equipe').innerHTML = `<div class="cab"><div><h2>Equipe</h2><p>${tx().nome}: cadastre as pessoas com nome e foto. Para trocar uma foto, toque nela.</p></div>${S.eq === 'som' && it.some(([, s]) => !s.foto) && it.length ? `<button class="bt" data-act="trazerFotos">${ico('baixar')}Trazer fotos da planilha antiga</button>` : ''}</div>
+  <form class="novo" id="fN"><button type="button" class="fotoN" data-act="fotoNova" aria-label="${S.fotoNova ? 'Trocar a foto escolhida' : 'Escolher foto'}">${S.fotoNova ? `<img src="${S.fotoNova}" alt="">` : ico('camera')}</button><label class="sr" for="novo">Nome</label><input type="text" id="novo" placeholder="Nome do ${tx().um}" autocomplete="off" value="${esc(val)}"><button class="bt p">${ico('mais')}Cadastrar</button></form><p class="erro" id="eN" role="alert"></p>
   <div class="equipe">${it.map(([id, s]) => { const m = L.filter(e => norm(e.sonoplasta) === norm(s.nome)), p = m.find(e => e.data >= hoje()); return `<div class="membro"><button class="fotoB" data-act="foto" data-id="${esc(id)}" aria-label="${s.foto ? 'Trocar' : 'Adicionar'} foto de ${esc(s.nome)}">${av(s.nome)}<span class="cam">${ico('camera')}</span></button><div><b>${esc(s.nome)}</b><small>${pl(m.filter(e => e.data.startsWith(a)).length, 'escala', 'escalas')} em ${a}</small><small>${p ? 'Próxima: ' + DIA[D(p.data).getDay()].toLowerCase() + ' ' + curta(p.data) : 'Sem escala marcada'}</small></div><button class="bt q" data-act="tirarPessoa" data-id="${esc(id)}" aria-label="Remover ${esc(s.nome)}">${ico('lixo')}</button></div>`; }).join('') || '<p class="vazio">Ninguém cadastrado ainda. Digite o primeiro nome acima.</p>'}</div>`;
   if (at) { const i = $('#novo'); i.focus(); i.setSelectionRange(val.length, val.length); }
   $('#fN').onsubmit = e => { e.preventDefault(); const i = $('#novo'), n = i.value.trim().replace(/\s+/g, ' ');
@@ -1247,8 +1362,9 @@ function tirarPessoa(id) { const s = S.sono[id]; if (!s) return; const n = lista
 
 // ================== CLIQUES ==================
 const ACT = {
+  eq: d => mudarEquipe(d.k), musicas: d => escreverMusicas(d.d),
   fechar: () => dlg.close(), rever: () => { sess('sonoEntrou', null); abertura(); },
-  sair: () => { S.admin = false; auth?.signOut(); uiAdmin(); toast('Você saiu do modo administrador'); SO_ADMIN.includes(S.pg) ? location.hash = 'inicio' : pintar(); },
+  sair: () => { S.admin = false; S.papel = ''; auth?.signOut(); uiAdmin(); toast('Você saiu do modo administrador'); SO_ADMIN.includes(S.pg) ? location.hash = 'inicio' : pintar(); },
   ics, zap, png: () => png().catch(e => { console.error(e); toast('Não foi possível gerar a imagem neste navegador.'); }),
   instalar, instalarPorta, copiarLink, pdfAno: escolherPdf, pdf: d => pdf(d.k === 'claro').catch(e => { console.error(e); toast('Não foi possível gerar o PDF neste navegador.'); }),
   dia: d => verDia(d.d), trocar: d => semBanco() || trocar(d.id), tirar: d => semBanco() || tirar(d.id), tirarPessoa: d => semBanco() || tirarPessoa(d.id),
@@ -1259,7 +1375,7 @@ const ACT = {
   aba: d => { S.aba = d.k; tMontar(); }, modo: d => { S.modo = d.k; tMontar(); }, quem: d => { S.quem = d.q; tMontar(); }, sug: d => { S.evento = d.q; tMontar(); },
   rGente: d => { const g = S.rod.gente, i = g.indexOf(d.q); i < 0 ? g.push(d.q) : g.splice(i, 1); tMontar(); }, rTodos: () => { const n = nomes(); S.rod.gente = S.rod.gente.length === n.length ? [] : [...S.rod.gente, ...n.filter(x => !S.rod.gente.includes(x))]; tMontar(); },
   rDia: d => { const g = S.rod.dias, i = g.indexOf(+d.n); i < 0 ? g.push(+d.n) : g.splice(i, 1); tMontar(); }, rPor: d => { S.rod.por = d.k; tMontar(); },
-  salvar: () => { const ds = diasDe(S.data, S.modo); salvarItens(ds.map(data => ({ data, sonoplasta: S.quem, evento: S.evento.trim() })), `${S.quem} escalado em ${pl(ds.length, 'dia', 'dias')}`); },
+  salvar: () => { const ds = diasDe(S.data, S.modo); salvarItens(ds.map(data => ({ data, sonoplasta: S.quem, evento: S.evento.trim() })), `${pl(ds.length, 'dia marcado', 'dias marcados')} para ${S.quem}`); },
   foto: d => semBanco() || fotoPessoa(d.id), fotoNova: () => escolherFoto(f => { S.fotoNova = f; tEquipe(); $('#novo').focus(); }), trazerFotos: () => trazerFotos().catch(erro),
   modelo: () => baixarModelo().catch(e => { console.error(e); toast('Não foi possível gerar o modelo. Verifique a internet e tente de novo.'); }),
   impModo: d => { S.impModo = d.k; previa(); }, importar, impLimpar: () => { S.imp = null; tMontar(); },
@@ -1281,7 +1397,7 @@ function volume(v) {
 }
 function subir() { if (indo || subindo) return; fader.classList.remove('parado'); Som.iniciar(); if (CALMO) return volume(1); const v0 = vol, t0 = performance.now(); const f = n => { const k = Math.min(1, (n - t0) / 2300); volume(v0 + (1 - v0) * (k * k * (3 - 2 * k))); subindo = k < 1 && !indo ? requestAnimationFrame(f) : 0; }; subindo = requestAnimationFrame(f); }
 function passar() {
-  indo = true; subindo = 0; const v = $('#veu'), fim = () => { sess('sonoEntrou', '1'); guarda('sonoAbertura', hoje()); ab.hidden = true; $('#app').inert = false; Som.fim(); cenaNoPainel(); if (irAdmin) { irAdmin = false; if (S.admin) location.hash = 'montar'; else { S.destino = 'montar'; login(); } } };
+  indo = true; subindo = 0; const v = $('#veu'), fim = () => { sess('sonoEntrou', '1'); guarda('sonoAbertura', hoje()); ab.hidden = true; $('#app').inert = false; Som.fim(); cenaNoPainel(); escolher(() => { if (irAdmin) { irAdmin = false; if (S.admin) location.hash = 'montar'; else { S.destino = 'montar'; login(); } } }); };
   if (CALMO || !Cena.ok) { Cena.amp = 1; setTimeout(fim, 500); return; }
   setTimeout(() => { ab.classList.add('indo'); const t0 = performance.now();
     const f = n => { const k = Math.min(1, (n - t0) / 1900); Cena.entrar = k; v.style.opacity = Math.max(0, (k - .62) / .38);
@@ -1306,9 +1422,9 @@ $('#abEntrar').onclick = subir; $('#abAdm').onclick = () => { irAdmin = true; su
 $('#abSom').onclick = () => { Som.alternar(); uiSom(); ab.classList.remove('espera'); if (Som.ativo) { Som.iniciar(); Som.nivel(vol > .02 ? Math.max(vol, .14) : 0); } };
 
 // ================== INÍCIO DE TUDO ==================
-uiAdmin(); uiInstalar(); if (PORTA) porta(); else conectar();
+uiAdmin(); uiEquipe(); uiInstalar(); if (PORTA) porta(); else conectar();
 // no app instalado a abertura aparece uma vez por dia
-if (PORTA) { /* fica na tela de instalar */ } else if (sess('sonoEntrou') === '1' || (NO_APP && le('sonoAbertura') === hoje())) { ab.hidden = true; rota(); } else { rota(); if (dlg.open) dlg.close(); abertura(); }
+if (PORTA) { /* fica na tela de instalar */ } else if (sess('sonoEntrou') === '1' || (NO_APP && le('sonoAbertura') === hoje())) { ab.hidden = true; rota(); escolher(); } else { rota(); if (dlg.open) dlg.close(); abertura(); }
 if (!PORTA) addEventListener('hashchange', rota);
 </script>
 </body>
