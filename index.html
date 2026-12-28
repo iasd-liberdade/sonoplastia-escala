@@ -855,7 +855,7 @@ function tEscala() {
     if (c % 7 === 6) g += '</tr>';
   }
   $('#pg-escala').innerHTML = `<div class="cab"><div><h2>${MES[S.mes]}</h2><p>${!S.pronto ? espera() : M.length ? `${pl(M.length, 'escala', 'escalas')} em ${pl(Object.keys(porDia).length, 'dia', 'dias')}, com ${pl(Object.keys(quem).length, 'sonoplasta', 'sonoplastas')}.` : 'Ninguém escalado neste mês ainda.'}</p></div>
-    <div class="acoes">${S.mes !== agora.getMonth() || S.ano !== agora.getFullYear() ? '<button class="bt" data-act="mesHoje">Ir para hoje</button>' : ''}<button class="bt" data-act="zap" ${M.length ? '' : 'disabled'}>${ico('zap')}Enviar no WhatsApp</button><button class="bt" data-act="png" ${M.length ? '' : 'disabled'}>${ico('img')}Gerar imagem</button></div></div>
+    <div class="acoes">${S.mes !== agora.getMonth() || S.ano !== agora.getFullYear() ? '<button class="bt" data-act="mesHoje">Ir para hoje</button>' : ''}<button class="bt" data-act="zap" ${M.length ? '' : 'disabled'}>${ico('zap')}Enviar no WhatsApp</button><button class="bt" data-act="png" ${M.length ? '' : 'disabled'}>${ico('img')}Gerar imagem</button><button class="bt" data-act="pdfAno" ${cont.some(Boolean) ? '' : 'disabled'}>${ico('baixar')}Ano em PDF</button></div></div>
   <div class="ano"><button class="bt q" data-act="ano" data-n="-1" aria-label="Ano anterior">${ico('esq')}</button><span class="anoN">${S.ano}</span><div class="eq" role="group" aria-label="Meses de ${S.ano}">${MES.map((m, i) => `<button data-act="mes" data-n="${i}" aria-pressed="${i === S.mes}" aria-label="${m}, ${pl(cont[i], 'escala', 'escalas')}"><span class="col"><i style="--h:${cont[i] / mx * 100}"></i></span>${m.slice(0, 3)}</button>`).join('')}</div><button class="bt q" data-act="ano" data-n="1" aria-label="Próximo ano">${ico('dir')}</button></div>
   <div class="focos"><span class="chip s" style="font-family:var(--disp)">${S.ano}</span>${Object.entries(quem).sort((a, b) => b[1] - a[1]).map(([q, t]) => `<button class="chip" data-act="foco" data-q="${esc(q)}" aria-pressed="${S.foco === q}">${av(q)}${esc(q)}<em>${t}</em></button>`).join('')}</div>
   <table class="cal"><colgroup>${DIA.map((_, i) => `<col class="${FORTE.includes(i) ? 'f' : ''}">`).join('')}</colgroup><thead><tr>${DIA.map((d, i) => `<th scope="col" class="${FORTE.includes(i) ? 'f' : ''}">${d}</th>`).join('')}</tr></thead><tbody>${g}</tbody></table>
@@ -880,37 +880,67 @@ function zap() {
 }
 // foto pronta para desenhar na imagem; sem foto (ou bloqueada pelo Google), devolve null e entram as iniciais
 const fotoImg = n => new Promise(ok => { const u = S.fotos[norm(n)]; if (!u) return ok(null); const i = new Image(), t = setTimeout(() => ok(null), 6000), fim = v => { clearTimeout(t); ok(v); }; if (!u.startsWith('data:')) i.crossOrigin = 'anonymous'; i.onload = () => fim(i); i.onerror = () => fim(null); i.src = u; });
-async function png() {
-  const M = doMes(), W = 1080, mg = 32, vao = 8, y0 = 318;
+// desenha um mês em calendário. altura: estica até o tamanho da folha; k: nitidez; claro: versão para imprimir
+async function desenhaMes(ano, mes, { altura = 0, k = 1, claro = false } = {}) {
+  const X = claro ? { t: '#1B1446', sub: '#4A3FA0', mudo: '#5F5791', cheio: '#EFECFC', vazio: '#F8F7FD', num: '#8A82B5', eq: '#A79BFF', topo: '#F0A02E' } : { t: '#F4F1FF', sub: '#c9c1f2', mudo: '#ACA4D9', cheio: 'rgba(12,8,38,.62)', vazio: 'rgba(12,8,38,.26)', num: '#8f86c4', eq: 'rgba(133,119,255,.55)', topo: '#FFB44A' };
+  const M = lista().filter(e => e.data.startsWith(`${ano}-${p2(mes + 1)}`)), W = 1080, mg = 32, vao = 8, y0 = 318;
   await Promise.all([document.fonts.load('800 90px Anybody'), document.fonts.load('600 30px "Instrument Sans"')]).catch(() => {});
   const gente = [...new Set(M.map(e => e.sonoplasta))], retrato = Object.fromEntries(await Promise.all(gente.map(async n => [n, await fotoImg(n)])));
   const porDia = {}; M.forEach(e => (porDia[D(e.data).getDate()] ??= []).push(e));
   // colunas com escala ficam largas; as vazias, estreitas
-  const w0 = new Date(S.ano, S.mes, 1).getDay(), nd = new Date(S.ano, S.mes + 1, 0).getDate(), sem = Math.ceil((w0 + nd) / 7), usa = [0, 1, 2, 3, 4, 5, 6].map(i => M.some(e => D(e.data).getDay() === i)), peso = usa.map(u => u ? 1 : .3), un = (W - mg * 2 - vao * 6) / peso.reduce((a, x) => a + x, 0), lar = peso.map(p => p * un), xs = lar.map((_, i) => mg + lar.slice(0, i).reduce((a, x) => a + x + vao, 0));
+  const w0 = new Date(ano, mes, 1).getDay(), nd = new Date(ano, mes + 1, 0).getDate(), sem = Math.ceil((w0 + nd) / 7), usa = [0, 1, 2, 3, 4, 5, 6].map(i => M.some(e => D(e.data).getDay() === i)), peso = usa.map(u => u ? 1 : .3), un = (W - mg * 2 - vao * 6) / peso.reduce((a, x) => a + x, 0), lar = peso.map(p => p * un), xs = lar.map((_, i) => mg + lar.slice(0, i).reduce((a, x) => a + x + vao, 0));
   const lado = Math.min(...lar.filter((_, i) => usa[i])) >= 180, mede = document.createElement('canvas').getContext('2d'), larEv = e => lar[D(e.data).getDay()] - (lado ? 87 : 14);
   mede.font = `500 ${lado ? 20 : 18}px "Instrument Sans", sans-serif`;
   const linhasEv = e => { const m = larEv(e), L = ['']; (e.evento || 'Evento').split(/\s+/).forEach(p => { const u = L.length - 1, j = L[u] ? L[u] + ' ' + p : p; mede.measureText(j).width <= m || !L[u] ? L[u] = j : L.push(p); }); if (L.length > 2) L.splice(1, L.length - 1, L.slice(1).join(' ')); return L.map(t => { if (mede.measureText(t).width <= m) return t; while (t.length > 1 && mede.measureText(t + '…').width > m) t = t.slice(0, -1); return t.trimEnd() + '…'; }); };
-  const hEv = (lado ? 92 : 146) + (M.some(e => linhasEv(e).length > 1) ? 22 : 0), alt = Array.from({ length: sem }, (_, r) => 50 + hEv * Math.max(1, ...[0, 1, 2, 3, 4, 5, 6].map(i => (porDia[r * 7 + i - w0 + 1] || []).length))), Hh = y0 + alt.reduce((a, x) => a + x + vao, 0) + 82;
-  const c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d'), T = '"Instrument Sans", sans-serif';
-  const gr = g.createRadialGradient(850, 100, 40, 700, 200, Hh); gr.addColorStop(0, '#4d3ab5'); gr.addColorStop(.5, '#231a5e'); gr.addColorStop(1, '#130E33'); g.fillStyle = gr; g.fillRect(0, 0, W, Hh);
-  for (let i = 0; i < 40; i++) { const h = 24 + Math.pow(Math.sin(i / 39 * Math.PI), 2) * 130 * (.55 + .45 * Math.abs(Math.sin(i * 1.7))); for (let y = 0; y < h; y += 11) { g.fillStyle = y > 95 ? '#FFB44A' : 'rgba(133,119,255,.55)'; g.fillRect(W - mg - 405 + i * 10.2, 214 - y, 7, 7); } }
+  const hEv = (lado ? 92 : 146) + (M.some(e => linhasEv(e).length > 1) ? 22 : 0), alt = Array.from({ length: sem }, (_, r) => 50 + hEv * Math.max(1, ...[0, 1, 2, 3, 4, 5, 6].map(i => (porDia[r * 7 + i - w0 + 1] || []).length))), soma = () => y0 + alt.reduce((a, x) => a + x + vao, 0) + 82;
+  if (altura > soma()) { const extra = (altura - soma()) / sem; alt.forEach((_, i) => alt[i] += extra); } const Hh = soma();
+  const c = document.createElement('canvas'); c.width = W * k; c.height = Math.round(Hh * k); const g = c.getContext('2d'); g.scale(k, k); const T = '"Instrument Sans", sans-serif';
+  const gr = g.createRadialGradient(850, 100, 40, 700, 200, Hh); gr.addColorStop(0, '#4d3ab5'); gr.addColorStop(.5, '#231a5e'); gr.addColorStop(1, '#130E33'); g.fillStyle = claro ? '#fff' : gr; g.fillRect(0, 0, W, Hh);
+  for (let i = 0; i < 40; i++) { const h = 24 + Math.pow(Math.sin(i / 39 * Math.PI), 2) * 130 * (.55 + .45 * Math.abs(Math.sin(i * 1.7))); for (let y = 0; y < h; y += 11) { g.fillStyle = y > 95 ? X.topo : X.eq; g.fillRect(W - mg - 405 + i * 10.2, 214 - y, 7, 7); } }
   const cabe = (t, f, s, m) => { do g.font = `${f} ${s}px Anybody, sans-serif`; while (g.measureText(t).width > m && --s > 12); return s; }, caixa = (x, y, w, h) => { g.beginPath(); g.roundRect(x, y, w, h, 12); g.fill(); };
-  g.fillStyle = '#F4F1FF'; cabe(MES[S.mes], 850, 104, 560); g.fillText(MES[S.mes], mg + 4, 148); g.font = `600 34px ${T}`; g.fillStyle = '#c9c1f2'; g.fillText(`Escala de Sonoplastia ${S.ano}`, mg + 6, 208);
-  g.textAlign = 'center'; DIA.forEach((d, i) => { g.font = `600 ${usa[i] ? 27 : 21}px ${T}`; g.fillStyle = usa[i] ? '#F4F1FF' : '#ACA4D9'; g.fillText(d, xs[i] + lar[i] / 2, y0 - 18); }); g.textAlign = 'left';
+  g.fillStyle = X.t; cabe(MES[mes], 850, 104, 560); g.fillText(MES[mes], mg + 4, 148); g.font = `600 34px ${T}`; g.fillStyle = X.sub; g.fillText(`Escala de Sonoplastia ${ano}`, mg + 6, 208);
+  g.textAlign = 'center'; DIA.forEach((d, i) => { g.font = `600 ${usa[i] ? 27 : 21}px ${T}`; g.fillStyle = usa[i] ? X.t : X.mudo; g.fillText(d, xs[i] + lar[i] / 2, y0 - 18); }); g.textAlign = 'left';
   const rosto = (n, cx, cy, r) => { const im = retrato[n]; g.fillStyle = cor(n); g.beginPath(); g.arc(cx, cy, r + 3, 0, 7); g.fill();
     if (im) { const k = Math.min(im.naturalWidth, im.naturalHeight); g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(im, (im.naturalWidth - k) / 2, (im.naturalHeight - k) / 2, k, k, cx - r, cy - r, r * 2, r * 2); g.restore(); }
     else { g.fillStyle = '#130E33'; g.font = '750 20px Anybody, sans-serif'; g.textAlign = 'center'; g.fillText(iniciais(n), cx, cy + 7); g.textAlign = 'left'; } };
   let y = y0; for (let r = 0; r < sem; r++) { for (let i = 0; i < 7; i++) { const d = r * 7 + i - w0 + 1; if (d < 1 || d > nd) continue; const ev = porDia[d] || [], x = xs[i], w = lar[i];
-      g.fillStyle = ev.length ? 'rgba(12,8,38,.62)' : 'rgba(12,8,38,.26)'; caixa(x, y, w, alt[r]);
-      g.fillStyle = ev.length ? '#F4F1FF' : '#8f86c4'; g.font = ev.length ? '800 28px Anybody, sans-serif' : `600 22px ${T}`; g.fillText(d, x + 13, y + 36);
+      g.fillStyle = ev.length ? X.cheio : X.vazio; caixa(x, y, w, alt[r]);
+      g.fillStyle = ev.length ? X.t : X.num; g.font = ev.length ? '800 28px Anybody, sans-serif' : `600 22px ${T}`; g.fillText(d, x + 13, y + 36);
       ev.forEach((e, j) => { const [p1, ...rs] = e.sonoplasta.trim().split(/\s+/), p2 = rs.join(' '), ty = y + 50 + j * hEv, evt = linhasEv(e); g.save(); g.beginPath(); g.rect(x, y, w, alt[r]); g.clip();
-        if (lado) { rosto(e.sonoplasta, x + 41, ty + 34, 26); const tx = x + 79, m = w - 79 - 8, s = Math.min(cabe(p1, 700, 25, m), cabe(p2 || p1, 700, 25, m)); g.font = `700 ${s}px Anybody, sans-serif`; g.fillStyle = '#F4F1FF'; g.fillText(p1, tx, ty + (p2 ? 24 : 32)); if (p2) g.fillText(p2, tx, ty + 51); g.font = `500 20px ${T}`; g.fillStyle = '#ACA4D9'; evt.forEach((t, q) => g.fillText(t, tx, ty + (p2 ? 76 : 60) + q * 22)); }
-        else { const cx = x + w / 2, m = w - 12; rosto(e.sonoplasta, cx, ty + 28, 26); const s = Math.min(cabe(p1, 700, 22, m), cabe(p2 || p1, 700, 22, m)); g.textAlign = 'center'; g.font = `700 ${s}px Anybody, sans-serif`; g.fillStyle = '#F4F1FF'; g.fillText(p1, cx, ty + 82); if (p2) g.fillText(p2, cx, ty + 105); g.font = `500 18px ${T}`; g.fillStyle = '#ACA4D9'; evt.forEach((t, q) => g.fillText(t, cx, ty + 129 + q * 21)); g.textAlign = 'left'; } g.restore(); }); }
+        if (lado) { rosto(e.sonoplasta, x + 41, ty + 34, 26); const tx = x + 79, m = w - 79 - 8, s = Math.min(cabe(p1, 700, 25, m), cabe(p2 || p1, 700, 25, m)); g.font = `700 ${s}px Anybody, sans-serif`; g.fillStyle = X.t; g.fillText(p1, tx, ty + (p2 ? 24 : 32)); if (p2) g.fillText(p2, tx, ty + 51); g.font = `500 20px ${T}`; g.fillStyle = X.mudo; evt.forEach((t, q) => g.fillText(t, tx, ty + (p2 ? 76 : 60) + q * 22)); }
+        else { const cx = x + w / 2, m = w - 12; rosto(e.sonoplasta, cx, ty + 28, 26); const s = Math.min(cabe(p1, 700, 22, m), cabe(p2 || p1, 700, 22, m)); g.textAlign = 'center'; g.font = `700 ${s}px Anybody, sans-serif`; g.fillStyle = X.t; g.fillText(p1, cx, ty + 82); if (p2) g.fillText(p2, cx, ty + 105); g.font = `500 18px ${T}`; g.fillStyle = X.mudo; evt.forEach((t, q) => g.fillText(t, cx, ty + 129 + q * 21)); g.textAlign = 'left'; } g.restore(); }); }
     y += alt[r] + vao; }
-  g.fillStyle = '#ACA4D9'; g.font = `500 25px ${T}`; g.fillText('Igreja Adventista Liberdade', mg + 4, Hh - 34);
-  const b = await new Promise(r => c.toBlob(r, 'image/png')), nome = `escala-${norm(MES[S.mes])}-${S.ano}.png`, arq = new File([b], nome, { type: 'image/png' });
-  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [arq] })) navigator.share({ files: [arq] }).catch(e => { if (e.name !== 'AbortError') baixar(b, nome); });
-  else { baixar(b, nome); toast('Imagem baixada'); }
+  g.fillStyle = X.mudo; g.font = `500 25px ${T}`; g.fillText('Igreja Adventista Liberdade', mg + 4, Hh - 34);
+  return c;
+}
+// no celular abre o compartilhar; no computador baixa
+function entregar(b, nome, msg) { const arq = new File([b], nome, { type: b.type });
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [arq] })) navigator.share({ files: [arq] }).catch(e => { if (e.name !== 'AbortError') { baixar(b, nome); toast(msg); } });
+  else { baixar(b, nome); toast(msg); } }
+const paraBlob = (c, t, q) => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(Error('imagem')), t, q));
+async function png() { const c = await desenhaMes(S.ano, S.mes); entregar(await paraBlob(c, 'image/png'), `escala-${norm(MES[S.mes])}-${S.ano}.png`, 'Imagem baixada'); }
+
+// ano inteiro em PDF: uma folha A4 por mês que tenha escala
+const mesesDoAno = ano => MES.map((_, i) => i).filter(i => lista().some(e => e.data.startsWith(`${ano}-${p2(i + 1)}`)));
+function escolherPdf() { const n = mesesDoAno(S.ano).length;
+  abrir(`<h3>Escala de ${S.ano} em PDF</h3><p class="sub">${pl(n, 'página', 'páginas')} A4, uma para cada mês com escala.</p><div class="modos" style="grid-template-columns:1fr"><button data-act="pdf" data-k="cor"><b>Colorido</b><small>Fundo escuro, para ver e enviar pelo celular</small></button><button data-act="pdf" data-k="claro"><b>Para imprimir</b><small>Fundo branco, gasta menos tinta</small></button></div>`); }
+let gerando = false;
+async function pdf(claro) {
+  if (gerando) return; gerando = true; dlg.close(); const ano = S.ano, ms = mesesDoAno(ano), folhas = [];
+  try {
+    for (const [i, m] of ms.entries()) { toast(`Montando o PDF: ${MES[m].toLowerCase()}, ${i + 1} de ${ms.length}`); const c = await desenhaMes(ano, m, { altura: 1528, k: 1.7, claro }); folhas.push({ b: new Uint8Array(await (await paraBlob(c, 'image/jpeg', .9)).arrayBuffer()), w: c.width, h: c.height }); c.width = c.height = 0; }
+    entregar(montaPdf(folhas, `Escala de Sonoplastia ${ano}`), `escala-sonoplastia-${ano}${claro ? '-imprimir' : ''}.pdf`, `PDF de ${ano} baixado`);
+  } finally { gerando = false; }
+}
+function montaPdf(folhas, titulo) { // PDF mínimo: cada página é um JPEG que ocupa a folha
+  const te = new TextEncoder(), partes = [], pos = []; let n = 0; const poe = x => { const u = typeof x === 'string' ? te.encode(x) : x; partes.push(u); n += u.length; }, obj = (i, ...x) => { pos[i] = n; poe(`${i} 0 obj\n`); x.forEach(poe); poe('\nendobj\n'); };
+  const A = 595.28, B = 841.89; poe('%PDF-1.4\n'); poe(new Uint8Array([37, 226, 227, 207, 211, 10]));
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>'); obj(2, `<< /Type /Pages /Count ${folhas.length} /Kids [${folhas.map((_, i) => `${4 + i * 3} 0 R`).join(' ')}] >>`); obj(3, `<< /Title (${titulo}) /Author (Igreja Adventista Liberdade) >>`);
+  folhas.forEach((f, i) => { const p = 4 + i * 3, e = Math.min(A / f.w, B / f.h), w = f.w * e, h = f.h * e, d = `q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${((A - w) / 2).toFixed(2)} ${(B - h).toFixed(2)} cm /I Do Q`;
+    obj(p, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${A} ${B}] /Resources << /XObject << /I ${p + 2} 0 R >> >> /Contents ${p + 1} 0 R >>`); obj(p + 1, `<< /Length ${d.length} >>\nstream\n${d}\nendstream`);
+    obj(p + 2, `<< /Type /XObject /Subtype /Image /Width ${f.w} /Height ${f.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${f.b.length} >>\nstream\n`, f.b, '\nendstream'); });
+  const x = n, t = pos.length; poe(`xref\n0 ${t}\n0000000000 65535 f \n${pos.slice(1).map(p => `${String(p).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<< /Size ${t} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(partes, { type: 'application/pdf' });
 }
 
 // ================== RANKING (MESA DE SOM) ==================
@@ -1087,6 +1117,7 @@ const ACT = {
   fechar: () => dlg.close(), rever: () => { sess('sonoEntrou', null); abertura(); },
   sair: () => { S.admin = false; auth?.signOut(); uiAdmin(); toast('Você saiu do modo administrador'); SO_ADMIN.includes(S.pg) ? location.hash = 'inicio' : pintar(); },
   ics, zap, png: () => png().catch(e => { console.error(e); toast('Não foi possível gerar a imagem neste navegador.'); }),
+  pdfAno: escolherPdf, pdf: d => pdf(d.k === 'claro').catch(e => { console.error(e); toast('Não foi possível gerar o PDF neste navegador.'); }),
   dia: d => verDia(d.d), trocar: d => semBanco() || trocar(d.id), tirar: d => semBanco() || tirar(d.id), tirarPessoa: d => semBanco() || tirarPessoa(d.id),
   escalarDia: d => { dlg.close(); S.aba = 'um'; S.modo = 'dia'; S.data = d.d; location.hash = 'montar'; },
   mes: d => animar(() => { S.mes = +d.n; tEscala(); }), ano: d => animar(() => { S.ano += +d.n; tEscala(); }), mesHoje: () => animar(() => { S.mes = agora.getMonth(); S.ano = agora.getFullYear(); tEscala(); }),
