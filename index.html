@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="609d8e896f6e">
+<meta name="versao" content="c8d69df9c8aa">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -399,6 +399,8 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
 }
 @media(max-height:620px) and (min-width:701px){.fader{height:44vh}.ab-titulo p{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+.cab-mes{flex-wrap:nowrap;align-items:center}.cab-mes>div{min-width:0}.baixa{flex:none}
+@media(max-width:940px){.baixa{width:54px;height:54px;padding:0;display:grid;place-items:center}.baixa span{display:none}.baixa svg.i{width:26px;height:26px}}
 </style>
 </head>
 <body>
@@ -1120,8 +1122,8 @@ function tEscala() {
       g += `<td class="${cl}">${ev.length || S.admin || nm || fora.has(s) ? `<button class="dia" data-act="dia" data-d="${s}" aria-label="${longa(s)}${ev.length ? ': ' + esc(ev.map(e => e.sonoplasta).join(', ')) : ', livre'}">${dentro}</button>` : `<div class="dia">${dentro}</div>`}</td>`; }
     if (c % 7 === 6) g += '</tr>';
   }
-  $('#pg-escala').innerHTML = `<div class="cab"><div><h2>${MES[S.mes]}<span class="h-ano"> ${S.ano}</span></h2><p>${!S.pronto ? espera() : M.length ? `${pl(M.length, 'escala', 'escalas')} em ${pl(Object.keys(porDia).length, 'dia', 'dias')}, com ${pl(Object.keys(quem).length, tx().um, tx().varios)}.` : 'Ninguém escalado neste mês ainda.'}</p></div>
-    <div class="acoes">${S.mes !== agora.getMonth() || S.ano !== agora.getFullYear() ? '<button class="bt" data-act="mesHoje">Ir para hoje</button>' : ''}<button class="bt" data-act="zap" ${M.length ? '' : 'disabled'}>${ico('zap')}Enviar no WhatsApp</button><button class="bt" data-act="png" ${M.length ? '' : 'disabled'}>${ico('img')}Gerar imagem</button><button class="bt" data-act="pdfAno" ${cont.some(Boolean) ? '' : 'disabled'}>${ico('baixar')}Ano em PDF</button></div></div>
+  $('#pg-escala').innerHTML = `<div class="cab cab-mes"><div><h2>${MES[S.mes]}<span class="h-ano"> ${S.ano}</span></h2><p>${!S.pronto ? espera() : M.length ? `${pl(M.length, 'escala', 'escalas')} em ${pl(Object.keys(porDia).length, 'dia', 'dias')}, com ${pl(Object.keys(quem).length, tx().um, tx().varios)}.` : 'Ninguém escalado neste mês ainda.'}</p></div>
+    <button class="bt baixa" data-act="png" aria-label="Gerar imagem do mês" title="Gerar imagem do mês" ${M.length ? '' : 'disabled'}>${ico('baixar')}<span>Gerar imagem</span></button></div>
   <div class="ano"><button class="bt q" data-act="ano" data-n="-1" aria-label="Ano anterior">${ico('esq')}</button><span class="anoN">${S.ano}</span><div class="eq" role="group" aria-label="Meses de ${S.ano}">${MES.map((m, i) => `<button data-act="mes" data-n="${i}" aria-pressed="${i === S.mes}" aria-label="${m}, ${pl(cont[i], 'escala', 'escalas')}"><span class="col"><i style="--h:${cont[i] / mx * 100}"></i></span>${m.slice(0, 3)}</button>`).join('')}</div><button class="bt q" data-act="ano" data-n="1" aria-label="Próximo ano">${ico('dir')}</button></div>
   <table class="cal"><colgroup>${DIA.map((_, i) => `<col class="${FORTE.includes(i) ? 'f' : ''}">`).join('')}</colgroup><thead><tr>${DIA.map((d, i) => `<th scope="col" class="${FORTE.includes(i) ? 'f' : ''}">${d}</th>`).join('')}</tr></thead><tbody>${g}</tbody></table>
   <div class="agenda painel">${M.map(linha).join('') || '<p class="vazio">Sem escalas neste mês.</p>'}</div>`;
