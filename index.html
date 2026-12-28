@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="dd8fa22a276d">
+<meta name="versao" content="8ceba8750363">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -25,7 +25,7 @@
   --mola:cubic-bezier(.2,1.25,.35,1);--suave:cubic-bezier(.2,.7,.2,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{touch-action:pan-x pan-y}
+html,body{touch-action:pan-x pan-y;overscroll-behavior-y:contain} /* o puxar para atualizar é do app, não do navegador */
 html{color-scheme:dark;-webkit-text-size-adjust:100%}
 body{font:400 15px/1.5 var(--txt);color:var(--tinta);background:var(--fundo);min-height:100dvh;overflow-x:hidden}
 button,input,select{font:inherit;color:inherit}
@@ -311,6 +311,13 @@ dialog h4{font:700 15px/1.2 var(--disp);color:var(--lampada);margin:20px 0 2px}d
 .ed button{height:46px;border-radius:9px;display:grid;place-items:center;color:var(--mudo)}.ed button:hover:not(:disabled){background:var(--painel2);color:var(--tinta)}.ed button:disabled{opacity:.25}
 textarea{width:100%;padding:12px 14px;border-radius:10px;background:var(--cabine);border:1px solid var(--linha);color:inherit;font:16px/1.45 var(--txt);resize:vertical}textarea:focus{outline:2px solid var(--violeta);border-color:transparent}textarea::placeholder{color:#8d84bf}
 
+/* ───────── Puxar para atualizar ───────── */
+@property --v{syntax:'<number>';inherits:true;initial-value:1}
+#puxa{position:fixed;z-index:40;top:calc(env(safe-area-inset-top) - 66px);left:50%;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:var(--painel2);display:grid;place-items:center;box-shadow:0 10px 30px rgba(5,2,22,.6);pointer-events:none;opacity:0;transform:translateY(var(--y,0))}
+#puxa svg{width:36px;height:35px;overflow:visible}#puxa.solto{transition:transform .28s var(--suave),opacity .28s}
+#puxa.pronto{box-shadow:0 0 0 2.5px var(--lampada),0 10px 30px rgba(5,2,22,.6)}#puxa.indo svg{animation:onda-v .75s ease-in-out infinite alternate}
+@keyframes onda-v{from{--v:.1}to{--v:1}}
+
 /* ───────── Diálogo e aviso ───────── */
 dialog{margin:auto;border:0;border-radius:18px;background:var(--painel);color:var(--tinta);padding:28px;width:min(480px,calc(100vw - 28px));max-height:86dvh;box-shadow:0 40px 100px rgba(4,1,20,.7)}
 dialog::backdrop{background:rgba(9,5,30,.74);backdrop-filter:blur(5px)}
@@ -452,6 +459,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   </div>
 </section>
 <div id="veu"></div>
+<div id="puxa" aria-hidden="true"><svg viewBox="0 0 64 62"><use href="#marca"/></svg></div>
 <section id="escolha" hidden aria-label="Escolha a escala"></section>
 
 <!-- ===== SISTEMA ===== -->
@@ -1420,6 +1428,28 @@ ab.addEventListener('click', e => { if (!e.target.closest('#abSom')) comecar(); 
 }
 $('#abEntrar').onclick = subir; $('#abAdm').onclick = () => { irAdmin = true; subir(); };
 $('#abSom').onclick = () => { Som.alternar(); uiSom(); ab.classList.remove('espera'); if (Som.ativo) { Som.iniciar(); Som.nivel(vol > .02 ? Math.max(vol, .14) : 0); } };
+
+// ================== PUXAR PARA ATUALIZAR ==================
+async function atualizarDados() {
+  if (!navigator.onLine || !banco) { toast('Sem internet. Esta é a última escala salva no aparelho.'); return; }
+  // religar a conexão obriga o Firebase a conferir tudo de novo com o servidor
+  const voltou = new Promise((ok, no) => { const r = banco.ref('.info/connected'); let caiu = false; const f = s => { if (s.val() !== true) caiu = true; else if (caiu) { r.off?.('value', f); ok(); } }; setTimeout(() => { r.off?.('value', f); no(Error('tempo')); }, 9000); r.on('value', f); });
+  banco.goOffline?.(); banco.goOnline?.();
+  try { await voltou; await new Promise(ok => setTimeout(ok, 700)); pintar(); toast('Escala atualizada'); } catch { toast('Não deu para atualizar agora. Verifique a internet e puxe de novo.'); }
+  conferirVersao(true); // aproveita e busca versão nova do app
+}
+{ const el = $('#puxa'), META = 84; let y0 = 0, x0 = 0, valendo = 0, d = 0, ocupado = false; // valendo: 0 não, 1 talvez, 2 puxando
+  const poe = (px, solto) => { el.classList.toggle('solto', !!solto); el.style.setProperty('--y', px + 'px'); el.style.opacity = Math.min(1, px / 40); };
+  const livre = () => !ocupado && !dlg.open && $('#abertura').hidden && $('#escolha').hidden && $('#porta').hidden && scrollY <= 0;
+  document.addEventListener('touchstart', e => { valendo = e.touches.length === 1 && livre() && !e.target.closest('.trilho,input,select,textarea') ? 1 : 0; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; d = 0; }, { passive: true });
+  document.addEventListener('touchmove', e => { if (!valendo || e.touches.length > 1) return; const dy = e.touches[0].clientY - y0, dx = Math.abs(e.touches[0].clientX - x0);
+    if (valendo === 1) { if (dy < 4 && dx < 4) return; if (dy <= 0 || dx > dy || scrollY > 0) { valendo = 0; return; } valendo = 2; }
+    if (e.cancelable) e.preventDefault(); const antes = d; d = Math.max(0, 128 * (1 - Math.exp(-dy / 150))); // vai ficando pesado, como um elástico
+    poe(d); el.style.setProperty('--v', Math.min(1, d / META).toFixed(3)); el.classList.toggle('pronto', d >= META); if (d >= META && antes < META) navigator.vibrate?.(10); }, { passive: false });
+  const solta = async () => { if (valendo !== 2) { valendo = 0; return; } valendo = 0; if (d < META) { poe(0, true); return; }
+    ocupado = true; el.classList.remove('pronto'); el.classList.add('indo'); poe(META, true); await atualizarDados().catch(erro); poe(0, true); setTimeout(() => { el.classList.remove('indo'); ocupado = false; }, 280); };
+  ['touchend', 'touchcancel'].forEach(t => document.addEventListener(t, t === 'touchend' ? solta : () => { valendo = 0; poe(0, true); }));
+}
 
 // ================== INÍCIO DE TUDO ==================
 uiAdmin(); uiEquipe(); uiInstalar(); if (PORTA) porta(); else conectar();
