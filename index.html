@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="8ceba8750363">
+<meta name="versao" content="07ff578d1396">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -758,7 +758,7 @@ const curta = s => { const d = D(s); return `${p2(d.getDate())}/${p2(d.getMonth(
 const longa = s => { const d = D(s); return `${DIAG[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()].toLowerCase()}`; };
 const pl = (n, s, p) => `${n} ${n === 1 ? s : p}`;
 const ico = n => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
-const segunda = s => { const w = D(s).getDay(); return mais(s, w === 0 ? -6 : 1 - w); };
+const domingo = s => mais(s, -D(s).getDay()); // a semana começa no domingo
 
 const agora = new Date();
 // As duas equipes usam as mesmas telas; muda só de onde vêm os dados e as palavras
@@ -774,9 +774,9 @@ const S = {
   rk: 'mes', ini: '', fim: '', solo: '',
   aba: 'um', modo: 'normal', data: hoje(), quem: '', evento: '',
   fotoNova: '', imp: null, impModo: 'pular',
-  rod: { ini: '', fim: '', gente: [], dias: [3, 6, 0], por: 'semana', evento: 'Culto', pular: true }
+  rod: { ini: '', fim: '', gente: [], dias: [0, 3, 6], por: 'semana', evento: 'Culto', pular: true }
 };
-{ const s = segunda(mais(hoje(), 7)); S.rod.ini = s; S.rod.fim = mais(s, 7 * 12 - 1); }
+{ const s = domingo(mais(hoje(), 7)); S.rod.ini = s; S.rod.fim = mais(s, 7 * 12 - 1); }
 
 ['escala', 'sono', 'fotos', 'pronto', 'falhou', 'eu'].forEach(c => Object.defineProperty(S, c, { get: () => S.t[S.eq][c], set: v => { S.t[S.eq][c] = v; } }));
 const tx = () => EQ[S.eq], outra = () => S.eq === 'som' ? 'reg' : 'som';
@@ -1220,14 +1220,14 @@ function tRanking(entrou) {
 document.addEventListener('change', e => { if (e.target.id === 'rIni' || e.target.id === 'rFim') { S.rk = ''; S.ini = $('#rIni').value; S.fim = $('#rFim').value; tRanking(true); } });
 
 // ================== MONTAR ==================
-const diasDe = (s, m) => m === 'dia' ? [s] : (m === 'completa' ? [0, 1, 2, 3, 4, 5, 6] : [2, 5, 6]).map(i => mais(segunda(s), i));
+const diasDe = (s, m) => m === 'dia' ? [s] : (m === 'completa' ? [0, 1, 2, 3, 4, 5, 6] : [0, 3, 6]).map(i => mais(domingo(s), i));
 function sugestoes() { const c = {}; lista().forEach(e => { if (e.evento) c[e.evento] = (c[e.evento] || 0) + 1; }); const t = Object.entries(c).sort((a, b) => b[1] - a[1]).map(x => x[0]); return [...new Set([...t, 'Culto', 'Ensaio', 'Vigília'])].slice(0, 6); }
 const ocupados = () => { const o = {}; lista().forEach(e => (o[e.data] ??= []).push(e.sonoplasta)); return o; };
 function plano() {
   const r = S.rod, o = ocupados(), P = []; if (!r.gente.length || !r.ini || !r.fim || r.fim < r.ini || !r.dias.length) return P;
   if ((D(r.fim) - D(r.ini)) / 864e5 > 740) return P;
   let vez = -1, sem = '';
-  for (let d = r.ini; d <= r.fim; d = mais(d, 1)) { if (!r.dias.includes(D(d).getDay()) || (r.pular && o[d])) continue; const k = segunda(d); if (r.por === 'dia' || k !== sem) { vez++; sem = k; } P.push({ data: d, sonoplasta: r.gente[vez % r.gente.length], evento: r.evento.trim(), sem: k }); }
+  for (let d = r.ini; d <= r.fim; d = mais(d, 1)) { if (!r.dias.includes(D(d).getDay()) || (r.pular && o[d])) continue; const k = domingo(d); if (r.por === 'dia' || k !== sem) { vez++; sem = k; } P.push({ data: d, sonoplasta: r.gente[vez % r.gente.length], evento: r.evento.trim(), sem: k }); }
   return P;
 }
 function tMontar() {
@@ -1235,13 +1235,13 @@ function tMontar() {
   const at = document.activeElement, id = at && $('#pg-montar').contains(at) ? at.id : '', pos = id && at.type === 'text' ? at.selectionStart : null;
   const N = nomes(), r = S.rod; r.gente = r.gente.filter(g => N.includes(g)); if (!N.includes(S.quem)) S.quem = '';
   const press = c => `aria-pressed="${!!c}"`, sem = '<p class="vazio">Ninguém cadastrado. Adicione as pessoas na tela Equipe.</p>';
-  const um = `<div class="painel"><div class="campo"><span class="rot">Período</span><div class="modos">${[['normal', 'Semana normal', 'Quarta, sábado e domingo'], ['completa', 'Semana completa', 'Segunda a domingo'], ['dia', 'Um dia', 'Evento em data específica']].map(([k, t, d]) => `<button data-act="modo" data-k="${k}" ${press(S.modo === k)}><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>
+  const um = `<div class="painel"><div class="campo"><span class="rot">Período</span><div class="modos">${[['normal', 'Semana normal', 'Domingo, quarta e sábado'], ['completa', 'Semana completa', 'Domingo a sábado'], ['dia', 'Um dia', 'Evento em data específica']].map(([k, t, d]) => `<button data-act="modo" data-k="${k}" ${press(S.modo === k)}><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>
     <div class="campo"><label class="c" for="mData">${S.modo === 'dia' ? 'Data do evento' : 'Qualquer dia da semana desejada'}</label><input type="date" id="mData" value="${S.data}"></div>
     <div class="campo"><span class="rot">${tx().um.replace(/^./, c => c.toUpperCase())}</span><div class="gente">${N.map(n => `<button class="chip" data-act="quem" data-q="${esc(n)}" ${press(S.quem === n)}>${av(n)}${esc(n)}</button>`).join('') || sem}</div></div>
     <div><label class="c" for="mEv">Tipo do evento</label><input type="text" id="mEv" value="${esc(S.evento)}" placeholder="Culto, ensaio, vigília…" autocomplete="off"><div class="sug">${sugestoes().map(s => `<button data-act="sug" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div></div></div>`;
   const ro = `<div class="painel"><div class="dupla"><div class="campo"><label class="c" for="rI">Começa em</label><input type="date" id="rI" value="${r.ini}"></div><div class="campo"><label class="c" for="rF">Termina em</label><input type="date" id="rF" value="${r.fim}"></div></div>
     <div class="campo"><span class="rot">Quem participa, na ordem do rodízio</span><div class="gente">${N.map(n => { const i = r.gente.indexOf(n); return `<button class="chip" data-act="rGente" data-q="${esc(n)}" ${press(i >= 0)}>${av(n)}${esc(n)}${i >= 0 ? `<span class="ord">${i + 1}</span>` : ''}</button>`; }).join('') || sem}</div>${N.length ? `<div class="sug"><button data-act="rTodos">${r.gente.length === N.length ? 'Limpar' : 'Escolher todos'}</button></div>` : ''}</div>
-    <div class="campo"><span class="rot">Dias da semana</span><div class="dias">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button data-act="rDia" data-n="${d}" ${press(r.dias.includes(d))}>${DIA[d]}</button>`).join('')}</div></div>
+    <div class="campo"><span class="rot">Dias da semana</span><div class="dias">${[0, 1, 2, 3, 4, 5, 6].map(d => `<button data-act="rDia" data-n="${d}" ${press(r.dias.includes(d))}>${DIA[d]}</button>`).join('')}</div></div>
     <div class="campo"><span class="rot">Trocar de pessoa</span><div class="dias"><button data-act="rPor" data-k="semana" ${press(r.por === 'semana')}>A cada semana</button><button data-act="rPor" data-k="dia" ${press(r.por === 'dia')}>A cada dia</button></div></div>
     <div class="campo"><label class="c" for="rEv">Tipo do evento</label><input type="text" id="rEv" value="${esc(r.evento)}" autocomplete="off"></div>
     <label class="check"><input type="checkbox" id="rPular" ${r.pular ? 'checked' : ''}>Pular dias que já têm alguém</label></div>`;
