@@ -1,1672 +1,968 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escala de Sonoplastia - Igreja Adventista Liberdade</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C0826">
+<meta name="description" content="Escala da equipe de som da Igreja Adventista Liberdade.">
+<title>Escala de Sonoplastia - Igreja Adventista Liberdade</title>
+<style>
+@font-face{font-family:Anybody;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/anybody@6.0.1/files/anybody-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/instrument-sans@6.0.0/files/instrument-sans-latin-wght-normal.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{
+  --fundo:#130E33;--cabine:#0C0826;--painel:#1C1547;--painel2:#282060;--linha:#3B317C;
+  --tinta:#F4F1FF;--mudo:#ACA4D9;--violeta:#8577FF;--lampada:#FFB44A;--verde:#45D69B;--pico:#FF7272;--fita:#EFE6CF;
+  --disp:Anybody,'Arial Black',system-ui,sans-serif;--txt:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mola:cubic-bezier(.2,1.25,.35,1);--suave:cubic-bezier(.2,.7,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{font:400 15px/1.5 var(--txt);color:var(--tinta);background:var(--fundo);min-height:100dvh;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:inherit}
+button:disabled{cursor:not-allowed;opacity:.45}
+:focus-visible{outline:2px solid var(--lampada);outline-offset:3px}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;text-wrap:balance}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-        html, body { overflow-x: hidden; max-width: 100vw; }
+/* ───────── Abertura ───────── */
+#abertura{position:fixed;inset:0;z-index:50;overflow:hidden;background:radial-gradient(90% 70% at 62% 78%,#3a2a92 0,#1d1550 45%,var(--cabine) 100%);user-select:none;-webkit-user-select:none}
+#abertura .palco{position:absolute;inset:0}
+canvas.cena{position:absolute;inset:0;width:100%;height:100%;display:block}
+#abertura::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(12,8,38,.82),transparent 46%)}
+.ab-ui{position:absolute;inset:0;z-index:2;padding:clamp(20px,3.4vw,52px);display:grid;grid-template:auto 1fr auto/1fr auto;transition:opacity .5s}
+#abertura.indo .ab-ui{opacity:0;pointer-events:none}
+.ab-topo{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-weight:600}
+.marca{height:44px;background:#fff;border-radius:8px;padding:5px;object-fit:contain}
+.ab-som{margin-left:auto;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:rgba(12,8,38,.55);font-size:14px}
+.ab-titulo{grid-row:3;align-self:end;pointer-events:none}
+.ab-titulo h1{font-size:clamp(38px,5.3vw,112px);font-weight:800;line-height:.92;font-stretch:calc(50% + var(--v)*100%);white-space:nowrap;text-shadow:0 4px 40px rgba(12,8,38,.7)}
+.ab-titulo p{margin-top:18px;max-width:38ch;color:#d5cff5;font-size:17px}
+.ab-ctrl{grid-column:2;grid-row:2/4;align-self:end;display:flex;flex-direction:column;align-items:center;gap:18px}
+.ab-dica{font-weight:600;font-size:15px}
+.fader{position:relative;width:112px;height:min(52vh,460px);touch-action:none;cursor:grab;border-radius:10px}
+.fader:active{cursor:grabbing}
+.fader .fenda{position:absolute;left:50%;top:22px;bottom:22px;width:8px;margin-left:-4px;border-radius:4px;background:#070418;box-shadow:inset 0 1px 3px #000,0 0 0 1px rgba(255,255,255,.09)}
+.fader .fenda i{position:absolute;left:1px;right:1px;bottom:0;height:calc(var(--v)*100%);border-radius:3px;background:linear-gradient(to top,var(--violeta),var(--lampada));box-shadow:0 0 22px rgba(255,180,74,calc(var(--v)*.9))}
+.fader .cabo{position:absolute;left:50%;width:62px;height:44px;margin-left:-31px;bottom:calc(var(--v)*(100% - 44px));border-radius:7px;background:linear-gradient(#f7f4ff,#c9c1ee 42%,#3b3178 47%,#3b3178 53%,#c9c1ee 58%,#8f85c4);box-shadow:0 12px 24px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4)}
+.fader.parado .cabo{animation:convite 2.4s 1.2s var(--suave) infinite}
+@keyframes convite{0%,55%,100%{transform:none}25%{transform:translateY(-26px)}}
+.fader .db{position:absolute;right:0;font-size:12px;color:#b9b1e4;transform:translateY(50%);font-variant-numeric:tabular-nums}
+.fader .db::before{content:"";position:absolute;right:100%;margin-right:5px;top:50%;width:9px;height:1px;background:#7d73b8}
+.ab-botoes{display:flex;flex-direction:column;gap:8px;align-items:center}
+.ab-adm{padding:8px;color:#cfc8f3;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#6f64b5}
+#veu{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 52%,#fffaf0 0,#ffdc9e 38%,#ffb44a 100%)}
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
-            background: #f4f3fb;
-            min-height: 100vh;
-        }
+/* ───────── Botões e campos ───────── */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 18px;border-radius:10px;font-weight:600;color:var(--tinta);white-space:nowrap;background:var(--painel2);transition:background .15s,transform .15s}
+.bt:hover:not(:disabled){background:#362c7c}.bt:active:not(:disabled){transform:translateY(1px)}
+.lin .dt small{white-space:nowrap}
+.bt.p{background:var(--lampada);color:#2a1600}.bt.p:hover:not(:disabled){background:#ffc673}
+.bt.perigo{background:#5a1f47;color:#ffd9de}.bt.perigo:hover{background:#742957}
+.bt.q{padding:0;width:44px}
+label.c,.rot{display:block;font-weight:600;margin-bottom:8px}
+input[type=text],input[type=password],input[type=date],select{width:100%;min-height:46px;padding:10px 14px;border-radius:10px;background:var(--cabine);border:1px solid var(--linha)}
+input::placeholder{color:#8d84bf}
+input:focus,select:focus{outline:2px solid var(--violeta);outline-offset:0;border-color:transparent}
+.campo{margin-bottom:24px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 
-        /* ===== TELA DE ENTRADA ===== */
-        .welcome-screen {
-            position: fixed; inset: 0;
-            background: linear-gradient(135deg, #534AB7 0%, #3C3489 100%);
-            z-index: 300;
-            display: flex; align-items: center; justify-content: center;
-            padding: 20px;
-        }
-        .welcome-screen.hidden { display: none; }
+/* ───────── Estrutura ───────── */
+#app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100dvh}
+.trilho{position:sticky;top:0;height:100dvh;background:var(--cabine);padding:26px 16px;display:flex;flex-direction:column;gap:30px;z-index:10}
+.trilho .id{display:flex;gap:12px;align-items:center;padding:0 8px;font-family:var(--disp);font-weight:750;line-height:1.1;font-size:17px;font-stretch:90%}
+.trilho .id small{display:block;font:400 13px/1.3 var(--txt);color:var(--mudo);margin-top:4px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a{display:flex;align-items:center;gap:13px;min-height:46px;padding:0 14px;border-radius:9px;color:var(--mudo);text-decoration:none;font-weight:600;position:relative}
+nav a:hover{color:var(--tinta);background:rgba(133,119,255,.1)}
+nav a[aria-current]{color:var(--tinta);background:var(--painel2)}
+nav a[aria-current]::before{content:"";position:absolute;left:-16px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--lampada);box-shadow:0 0 14px var(--lampada)}
+nav a .cad{width:15px;height:15px;margin-left:auto;opacity:.65}
+.pe{margin-top:auto;display:grid;gap:4px;font-size:14px}
+.pe button{display:flex;gap:11px;align-items:center;min-height:42px;padding:0 14px;border-radius:9px;color:var(--mudo);font-weight:500}
+.pe button:hover{color:var(--tinta);background:rgba(133,119,255,.1)}
+.lig{display:flex;align-items:center;gap:10px;padding:8px 14px;color:var(--mudo)}
+.lig i{width:9px;height:9px;border-radius:50%;background:var(--pico)}
+.on .lig i{background:var(--verde);box-shadow:0 0 10px var(--verde)}
+.barra{display:none}
+main{padding:clamp(18px,3vw,44px);max-width:1480px;width:100%;margin:0 auto}
+.pg{display:none}.pg.at{display:block}
+.cab{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.cab h2{font-size:clamp(32px,4.2vw,60px);font-weight:800;font-stretch:125%}
+.cab p{color:var(--mudo);margin-top:8px;max-width:60ch}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.painel{background:var(--painel);border-radius:14px;padding:clamp(18px,2vw,28px)}
+.painel h3{font-size:20px;font-weight:700;font-stretch:108%;margin-bottom:18px}
+.vazio{color:var(--mudo);padding:14px 0;max-width:52ch}
 
-        .welcome-box {
-            background: white;
-            border-radius: 18px;
-            padding: 40px 32px;
-            width: 100%; max-width: min(420px, calc(100vw - 32px));
-            text-align: center;
-            box-shadow: 0 30px 80px rgba(0,0,0,0.35);
-            animation: fadeIn 0.4s;
-        }
+/* pessoa */
+.av{--s:44px;position:relative;display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;background:var(--c,#5d50c9);color:#130E33;font:750 calc(var(--s)*.36)/1 var(--disp);overflow:hidden;flex:none;box-shadow:0 0 0 2px var(--painel),0 0 0 4px var(--c,#5d50c9)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-        .welcome-box .w-logo {
-            max-width: 110px; max-height: 90px;
-            object-fit: contain;
-            margin-bottom: 14px;
-        }
-        .welcome-box .w-icon { font-size: 50px; margin-bottom: 10px; }
-        .welcome-box h2 { color: #3C3489; font-size: 22px; margin-bottom: 4px; }
-        .welcome-box .w-sub { color: #888; font-size: 13px; margin-bottom: 28px; }
+/* ───────── Início ───────── */
+.heroi{position:relative;min-height:min(66vh,620px);border-radius:20px;overflow:hidden;background:radial-gradient(70% 90% at 72% 80%,#44329f 0,#231a5e 50%,#160f3d 100%);display:flex;align-items:end;padding:clamp(22px,3.4vw,50px);margin-bottom:22px}
+.heroi::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(80deg,rgba(18,12,50,.93) 8%,rgba(18,12,50,.45) 46%,transparent 66%);pointer-events:none}
+.heroi>.txt{position:relative;z-index:2;max-width:min(720px,100%)}
+.heroi .quando{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:18px;font-weight:600}
+.heroi .selo{background:var(--lampada);color:#2a1600;padding:4px 13px;border-radius:99px;font-size:15px}
+.heroi h2{font-size:clamp(40px,6.2vw,96px);font-weight:850;font-stretch:120%;line-height:.95;margin:18px 0 16px;overflow-wrap:anywhere}
+.heroi h2.longo{font-size:clamp(32px,4.4vw,68px);font-stretch:100%}
+.heroi .fotos{display:flex;gap:16px;margin-bottom:22px}
+.heroi .fotos .av{--s:clamp(76px,8vw,112px)}
+.heroi .det{font-size:18px;color:#d9d3f8}
+.duas{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
+.lin{display:grid;grid-template-columns:62px auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:13px 0;border-top:1px solid var(--linha);width:100%}
+.lin:first-of-type{border-top:0}
+.lin .dt{font-family:var(--disp);font-weight:800;font-size:27px;line-height:1;font-variant-numeric:tabular-nums}
+.lin .dt small{display:block;font:500 13px/1.3 var(--txt);color:var(--mudo);margin-top:4px}
+.lin b{display:block;font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.lin span.e{color:var(--mudo);font-size:14px}
+.lin .fal{color:var(--mudo);font-size:14px;white-space:nowrap}
+.lin .fal.ja{color:var(--lampada);font-weight:600}
 
-        .welcome-buttons { display: flex; flex-direction: column; gap: 12px; }
+/* ───────── Escala ───────── */
+.ano{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:end;margin-bottom:22px}
+.eq{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(3px,.6vw,9px)}
+.eq button{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;text-align:center;font-weight:600;font-size:14px;color:var(--mudo);height:92px;border-radius:6px}
+.eq .col{height:62px;border-radius:4px;background:repeating-linear-gradient(to top,var(--painel) 0 5px,transparent 5px 8px);position:relative}
+.eq .col i{position:absolute;inset:0;background:repeating-linear-gradient(to top,var(--violeta) 0 5px,transparent 5px 8px);clip-path:inset(calc(100% - var(--h)*1%) 0 0 0);transition:clip-path .6s var(--suave)}
+.eq button:hover{color:var(--tinta)}
+.eq [aria-pressed=true]{color:var(--lampada)}
+.eq [aria-pressed=true] .col i{background:repeating-linear-gradient(to top,var(--lampada) 0 5px,transparent 5px 8px)}
+.eq [aria-pressed=true] .col{background:repeating-linear-gradient(to top,#4a3b45 0 5px,transparent 5px 8px)}
+.focos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:11px;min-height:44px;padding:5px 16px 5px 8px;border-radius:99px;background:var(--painel);font-weight:600;font-size:14px;border:1px solid transparent}
+.chip .av{--s:28px;box-shadow:none}.chip.s{padding-left:16px}
+.chip:hover{background:var(--painel2)}
+.chip[aria-pressed=true]{background:var(--painel2);border-color:var(--lampada)}
+.chip em{font-style:normal;color:var(--mudo);font-variant-numeric:tabular-nums}
+table.cal{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fixed;margin:0 -5px;width:calc(100% + 10px)}
+.cal col.f{width:18.5%}
+.cal th{font-weight:600;color:var(--mudo);padding:4px 6px 8px;text-align:left;font-size:14px}
+.cal th.f{color:var(--tinta)}
+.cal td{height:128px;vertical-align:top;border-radius:9px;background:#181240;position:relative;transition:opacity .25s}
+.cal td.f{background:var(--painel)}
+.cal td.fora{background:none}
+.cal td.hoje{box-shadow:0 0 0 2px var(--lampada),0 0 30px rgba(255,180,74,.22)}
+.cal td.apaga .ev{opacity:.16;filter:grayscale(1)}
+.cal td button.dia{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;height:100%;min-height:128px;padding:10px;border-radius:9px}
+.cal td button.dia:hover{background:rgba(133,119,255,.14)}
+.cal td>.dia{padding:10px}
+.cal .n{font-weight:600;color:var(--mudo);font-variant-numeric:tabular-nums;font-size:14px}
+.cal .tem .n{color:var(--tinta)}.cal .hoje .n{color:var(--lampada)}
+.ev{display:flex;gap:11px;align-items:center;margin-top:10px;transition:opacity .25s}
+.ev .av{--s:38px;box-shadow:none;outline:2px solid var(--c);outline-offset:1px}
+.ev div{min-width:0;line-height:1.25}
+.ev b{display:block;font-weight:600;font-size:14px;overflow-wrap:break-word}
+.ev small{color:var(--mudo);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal td:not(.f) .ev{flex-direction:column;align-items:flex-start;gap:7px}
+.cal td:not(.f) .ev div{width:100%}
+.agenda{display:none}
 
-        .w-btn {
-            display: flex; align-items: center; gap: 14px;
-            padding: 16px 18px;
-            border: 2px solid #e4e2f2;
-            border-radius: 12px;
-            background: white;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: left;
-            font-family: inherit;
-        }
-        .w-btn:hover { border-color: #534AB7; background: #FBFAFF; transform: translateY(-2px); }
-        .w-btn .w-btn-icon {
-            width: 46px; height: 46px; min-width: 46px;
-            border-radius: 12px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 20px;
-        }
-        .w-btn.visitor .w-btn-icon { background: #EEEDFE; color: #534AB7; }
-        .w-btn.adm .w-btn-icon { background: #FFF3DC; color: #C98A00; }
-        .w-btn .w-btn-title { font-weight: 700; font-size: 15px; color: #333; }
-        .w-btn .w-btn-desc { font-size: 12px; color: #999; margin-top: 2px; }
+/* ───────── Mesa (ranking) ───────── */
+.periodo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.periodo input{width:auto}
+.mesa{background:linear-gradient(#2b2266,#1f184e);border-radius:14px;padding:22px 22px 26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 26px 60px rgba(5,2,22,.5);overflow-x:auto;display:flex;justify-content:safe center;gap:8px;scroll-snap-type:x proximity}
+.canal{--cap:38px;flex:1 0 112px;max-width:172px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 10px 14px;border-radius:8px;background:rgba(12,8,38,.42);transition:opacity .25s,background .2s}
+.canal:hover{background:rgba(12,8,38,.7)}
+.mesa.solo .canal:not([aria-pressed=true]){opacity:.34}
+.canal .pos{font-family:var(--disp);font-weight:750;font-size:18px}
+.canal .solo{font-size:13px;font-weight:600;padding:4px 14px;border-radius:5px;background:#130E33;color:var(--mudo)}
+.canal[aria-pressed=true] .solo{background:var(--lampada);color:#2a1600;box-shadow:0 0 22px rgba(255,180,74,.6)}
+.canal .corpo{display:flex;gap:16px;height:clamp(200px,34vh,320px)}
+.canal .vu{width:15px;border-radius:3px;position:relative;background:repeating-linear-gradient(to top,#0c0826 0 6px,transparent 6px 9px)}
+.canal .vu i{position:absolute;inset:0;background:linear-gradient(to top,var(--verde) 0 58%,var(--lampada) 58% 85%,var(--pico) 85%);-webkit-mask:repeating-linear-gradient(to top,#000 0 6px,transparent 6px 9px);mask:repeating-linear-gradient(to top,#000 0 6px,transparent 6px 9px);clip-path:inset(calc((1 - var(--r))*100%) 0 0 0);transition:clip-path 1.1s var(--suave);transition-delay:var(--d)}
+.canal .via{position:relative;width:46px}
+.canal .via::before{content:"";position:absolute;left:50%;margin-left:-3px;width:6px;top:0;bottom:0;border-radius:3px;background:#070418}
+.canal .via i{position:absolute;left:3px;right:3px;height:var(--cap);bottom:calc(var(--r)*(100% - var(--cap)));border-radius:6px;background:linear-gradient(#efeaff,#b4abdf 42%,#2a2163 46%,#2a2163 54%,#b4abdf 58%,#7d73b4);box-shadow:0 9px 16px rgba(0,0,0,.5);transition:bottom 1.1s var(--mola);transition-delay:var(--d)}
+.canal.m1 .via i{background:linear-gradient(#fff1cf,#ffb44a 42%,#5a3200 46%,#5a3200 54%,#ffb44a 58%,#c97a10)}
+.canal.m2 .via i{background:linear-gradient(#fff,#d5d9e4 42%,#333a4c 46%,#333a4c 54%,#d5d9e4 58%,#959cad)}
+.canal.m3 .via i{background:linear-gradient(#ffe0c4,#dc935c 42%,#4b2408 46%,#4b2408 54%,#dc935c 58%,#a05e2d)}
+.canal .tot{font-family:var(--disp);font-weight:850;font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
+.canal .av{--s:52px}
+.fita{width:100%;background:var(--fita);color:#2a2140;font-weight:700;font-size:14px;line-height:1.2;text-align:center;padding:9px 6px;min-height:52px;display:grid;place-items:center;overflow-wrap:anywhere;clip-path:polygon(0 0,100% 0,98% 12%,100% 25%,98% 38%,100% 50%,98% 62%,100% 75%,98% 88%,100% 100%,0 100%,2% 88%,0 75%,2% 62%,0 50%,2% 38%,0 25%,2% 12%)}
+.detalhe{margin-top:20px;display:flex;flex-wrap:wrap;gap:16px 44px;align-items:center}
+.detalhe .quem{display:flex;gap:18px;align-items:center;font:750 24px/1.1 var(--disp)}
+.detalhe dl{display:contents}.detalhe div.k dt{color:var(--mudo);font-size:14px}.detalhe div.k dd{font-weight:600;font-size:17px}
 
-        .welcome-senha { display: none; margin-top: 20px; text-align: left; }
-        .welcome-senha.show { display: block; animation: fadeIn 0.3s; }
-        .welcome-senha .msg { margin-bottom: 12px; }
-        .w-voltar {
-            background: transparent; border: none;
-            color: #888; font-size: 13px;
-            cursor: pointer; margin-top: 14px;
-            font-family: inherit;
-        }
-        .w-voltar:hover { color: #534AB7; }
+/* ───────── Montar ───────── */
+.abas{display:inline-flex;background:var(--cabine);border-radius:12px;padding:5px;margin-bottom:22px;max-width:100%}
+.abas button{min-height:44px;padding:0 20px;border-radius:8px;font-weight:600;color:var(--mudo)}
+.abas [aria-pressed=true]{background:var(--painel2);color:var(--tinta)}
+.montar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:22px;align-items:start}
+.montar .prev{position:sticky;top:24px}
+.modos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.anoN{display:none}
+.modos button{display:flex;flex-direction:column;justify-content:flex-start;padding:14px 16px;border-radius:10px;background:var(--cabine);border:1px solid var(--linha)}
+.modos b{display:block}.modos small{color:var(--mudo);font-size:14px}
+.modos [aria-pressed=true]{border-color:var(--lampada);background:var(--painel2)}
+.gente{display:flex;flex-wrap:wrap;gap:8px}
+.gente .chip{background:var(--cabine);position:relative}
+.gente .chip[aria-pressed=true]{background:var(--painel2)}
+.gente .ord{background:var(--lampada);color:#2a1600;border-radius:99px;min-width:24px;padding:0 7px;text-align:center;font-size:13px}
+.sug{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sug button,.dias button{min-height:40px;padding:0 14px;border-radius:8px;background:var(--painel2);font-weight:600;font-size:14px}
+.sug button:hover{background:#362c7c}
+.dias{display:flex;gap:6px;flex-wrap:wrap}.dias button{background:var(--cabine);border:1px solid var(--linha);color:var(--mudo);min-height:44px}
+.dias [aria-pressed=true]{border-color:var(--lampada);color:var(--tinta);background:var(--painel2)}
+.check{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--lampada)}
+.aviso{background:#4a3410;color:#ffe2b0;border-radius:9px;padding:11px 14px;font-size:14px;margin:14px 0}
+.rolagem{max-height:46vh;overflow:auto;margin:0 -8px 18px;padding:0 8px}
+.rolagem .lin{grid-template-columns:auto minmax(0,1fr)}
+.prev .bt{width:100%}
 
-        .layout { display: flex; min-height: 100vh; }
+/* ───────── Equipe ───────── */
+.novo{display:flex;gap:10px;margin-bottom:12px;max-width:620px}
+.equipe{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-top:26px}
+.membro{display:flex;align-items:center;gap:18px;background:var(--painel);border-radius:12px;padding:18px}
+.membro .av{--s:58px}.membro div{flex:1;min-width:0}
+.membro b{display:block;font:700 17px/1.2 var(--disp);overflow-wrap:anywhere}
+.membro small{color:var(--mudo);font-size:14px;display:block;margin-top:4px}
 
-        /* ===== SIDEBAR ===== */
-        .sidebar {
-            width: 260px;
-            background: linear-gradient(180deg, #534AB7 0%, #3C3489 100%);
-            color: white;
-            display: flex;
-            flex-direction: column;
-            position: fixed;
-            top: 0; left: 0; bottom: 0;
-            z-index: 100;
-            transition: transform 0.3s;
-        }
+/* ───────── Diálogo e aviso ───────── */
+dialog{margin:auto;border:0;border-radius:18px;background:var(--painel);color:var(--tinta);padding:28px;width:min(480px,calc(100vw - 28px));max-height:86dvh;box-shadow:0 40px 100px rgba(4,1,20,.7)}
+dialog::backdrop{background:rgba(9,5,30,.74);backdrop-filter:blur(5px)}
+dialog[open]{animation:sobe .32s var(--suave)}
+@keyframes sobe{from{transform:translateY(26px);opacity:0}}
+dialog h3{font-size:25px;font-weight:800;font-stretch:112%;margin-bottom:8px;padding-right:44px}
+dialog .sub{color:var(--mudo);margin-bottom:20px}
+dialog .x{position:absolute;right:16px;top:16px}
+dialog .rod{display:flex;gap:10px;margin-top:22px}dialog .rod .bt{flex:1}
+dialog .item{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--linha)}
+dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600;font-size:17px}dialog .item small{color:var(--mudo);font-size:14px}
+.erro{color:#ffb3b3;margin-top:10px;font-weight:600;font-size:14px;min-height:21px}
+.treme{animation:treme .36s}@keyframes treme{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+#toast{position:fixed;left:50%;bottom:30px;z-index:70;transform:translate(-50%,160%);background:var(--tinta);color:#1b1446;font-weight:600;border-radius:12px;padding:8px 10px 8px 20px;min-height:52px;display:flex;align-items:center;gap:16px;transition:transform .4s var(--suave),visibility .4s;visibility:hidden;box-shadow:0 18px 50px rgba(4,1,20,.6);width:max-content;max-width:calc(100vw - 24px)}
+#toast.v{transform:translate(-50%,0);visibility:visible}
+#toast button{color:#4a35c9;min-height:40px;padding:0 12px;border-radius:8px;font-weight:700}#toast button:hover{background:#ddd6fb}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
 
-        .sidebar-header {
-            padding: 28px 20px;
-            text-align: center;
-            border-bottom: 1px solid rgba(255,255,255,0.15);
-        }
+/* ───────── Telas menores ───────── */
+@media(max-width:1180px){.montar,.duas{grid-template-columns:1fr}.montar .prev{position:static}}
+@media(max-width:940px){
+  #app{display:block;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .trilho{position:fixed;inset:auto 0 0;height:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(5,2,22,.6)}
+  .trilho .id,.trilho .pe{display:none}
+  nav{flex-direction:row}
+  nav a{flex:1;flex-direction:column;gap:3px;justify-content:center;font-size:12px;min-height:58px;padding:0 2px}
+  nav a[aria-current]::before{left:28%;right:28%;top:-6px;bottom:auto;width:auto;height:3px;border-radius:0 0 4px 4px}
+  nav a .cad{position:absolute;top:8px;left:calc(50% + 11px);width:12px;height:12px}
+  .barra{display:flex;align-items:center;gap:6px;padding:12px 16px 0;font-family:var(--disp);font-weight:750;font-size:16px}
+  .barra .marca{height:36px;margin-right:6px}
+  .barra .lig{padding:0 6px;margin-left:auto}.barra .lig span{display:none}
+  .barra button{width:44px;height:44px;display:grid;place-items:center;color:var(--mudo)}
+  .cal td,.cal td button.dia{height:112px;min-height:112px}
+  #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media(max-width:700px){
+  /* abertura: fader deitado, no alcance do polegar */
+  .ab-ui{grid-template:auto auto 1fr auto/minmax(0,1fr)}
+  .ab-titulo{grid-row:2;align-self:start;margin-top:26px}
+  .ab-titulo h1{font-size:9.1vw}
+  .ab-titulo p{font-size:16px;margin-top:12px;opacity:calc(1 - var(--v)*1.7)}
+  .anoN{display:block!important;text-align:center;font:800 22px/1 var(--disp)}.focos .s{display:none}
+  .abas button{white-space:nowrap}
+  .ab-ctrl{grid-column:1;grid-row:4;width:100%;gap:12px}
+  .fader{width:100%;height:84px}
+  .fader .fenda{top:26px;bottom:auto;left:20px;right:20px;width:auto;height:8px;margin:0}
+  .fader .fenda i{top:1px;bottom:1px;right:auto;left:0;height:auto;width:calc(var(--v)*100%);background:linear-gradient(to right,var(--violeta),var(--lampada))}
+  .fader .cabo{width:46px;height:60px;margin:0;top:0;bottom:auto;left:calc(var(--v)*(100% - 46px));background:linear-gradient(to right,#f7f4ff,#c9c1ee 42%,#3b3178 47%,#3b3178 53%,#c9c1ee 58%,#8f85c4)}
+  .fader .db{right:auto;left:var(--p);bottom:0!important;transform:translateX(-50%)}
+  .fader .db::before{display:none}
+  @keyframes convite{0%,55%,100%{transform:none}25%{transform:translateX(26px)}}
+  .ab-botoes{flex-direction:row;width:100%;justify-content:space-between}
 
-        .sidebar-header .icon { font-size: 36px; margin-bottom: 8px; }
-
-        .logo-img {
-            max-width: 140px;
-            max-height: 80px;
-            object-fit: contain;
-            margin-bottom: 10px;
-            background: white;
-            border-radius: 10px;
-            padding: 8px;
-        }
-        .sidebar-header h1 { font-size: 18px; font-weight: 700; }
-        .sidebar-header p { font-size: 12px; opacity: 0.8; margin-top: 4px; }
-
-        .sync-status {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 5px 12px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 600;
-        }
-        .sync-status.connected { background: rgba(76, 175, 80, 0.35); color: #C8E6C9; }
-        .sync-status.disconnected { background: rgba(244, 67, 54, 0.35); color: #FFCDD2; }
-
-        .sync-indicator {
-            display: inline-block; width: 8px; height: 8px;
-            border-radius: 50%; background: currentColor;
-            margin-right: 6px; animation: pulse 2s infinite;
-        }
-        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
-
-        .menu { flex: 1; padding: 16px 12px; }
-
-        .menu-label {
-            font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
-            opacity: 0.6; padding: 12px 12px 6px;
-        }
-
-        .menu-item {
-            display: flex; align-items: center; gap: 12px;
-            width: 100%;
-            padding: 12px 14px;
-            border: none;
-            background: transparent;
-            color: rgba(255,255,255,0.85);
-            font-size: 14px;
-            font-weight: 500;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: left;
-            margin-bottom: 4px;
-        }
-
-        .menu-item:hover { background: rgba(255,255,255,0.12); color: white; }
-        .menu-item.active { background: rgba(255,255,255,0.22); color: white; }
-        .menu-item i { width: 18px; text-align: center; }
-        .menu-item .lock { margin-left: auto; font-size: 11px; opacity: 0.7; }
-
-        .sidebar-footer {
-            padding: 16px;
-            border-top: 1px solid rgba(255,255,255,0.15);
-            font-size: 12px;
-        }
-
-        .btn-logout {
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            width: 100%;
-            padding: 10px;
-            background: rgba(255,255,255,0.12);
-            border: none;
-            color: white;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 600;
-        }
-        .btn-logout:hover { background: rgba(255,255,255,0.22); }
-
-        .admin-badge {
-            text-align: center; margin-bottom: 10px;
-            font-size: 12px; opacity: 0.9;
-        }
-
-        /* ===== MOBILE TOGGLE ===== */
-        .mobile-topbar {
-            display: none;
-            position: fixed; top: 0; left: 0; right: 0;
-            background: #534AB7; color: white;
-            padding: 14px 16px;
-            z-index: 99;
-            align-items: center; gap: 12px;
-        }
-        .mobile-topbar button {
-            background: transparent; border: none; color: white;
-            font-size: 20px; cursor: pointer;
-        }
-        .mobile-topbar span { font-weight: 700; font-size: 15px; }
-
-        /* ===== CONTENT ===== */
-        .content {
-            flex: 1;
-            margin-left: 260px;
-            padding: 32px;
-            max-width: 1200px;
-        }
-
-        .page { display: none; animation: fadeIn 0.3s; }
-        .page.active { display: block; }
-        @keyframes fadeIn { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
-
-        .page-title {
-            font-size: 24px; color: #3C3489; font-weight: 700;
-            margin-bottom: 6px;
-        }
-        .page-subtitle { color: #888; font-size: 14px; margin-bottom: 24px; }
-
-        .card {
-            background: white;
-            border-radius: 14px;
-            padding: 24px;
-            box-shadow: 0 2px 12px rgba(83, 74, 183, 0.08);
-            margin-bottom: 20px;
-        }
-
-        /* ===== FORMS ===== */
-        .form-group { margin-bottom: 18px; }
-        .form-group label {
-            display: block; margin-bottom: 6px;
-            font-weight: 600; color: #333; font-size: 13px;
-        }
-        .form-group input, .form-group select {
-            width: 100%; padding: 11px 12px;
-            border: 2px solid #e4e2f2; border-radius: 8px;
-            font-size: 14px; font-family: inherit;
-            background: white;
-            transition: border-color 0.2s;
-        }
-        .form-group input:focus, .form-group select:focus {
-            outline: none; border-color: #534AB7;
-        }
-
-        .form-row { display: flex; gap: 14px; flex-wrap: wrap; }
-        .form-row .form-group { flex: 1; min-width: 180px; }
-
-        .radio-cards { display: flex; gap: 10px; flex-wrap: wrap; }
-        .radio-card {
-            flex: 1; min-width: 150px;
-            border: 2px solid #e4e2f2;
-            border-radius: 10px;
-            padding: 14px;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: center;
-        }
-        .radio-card:hover { border-color: #AFA9EC; }
-        .radio-card.selected {
-            border-color: #534AB7;
-            background: #EEEDFE;
-        }
-        .radio-card .rc-icon { font-size: 20px; color: #534AB7; margin-bottom: 6px; }
-        .radio-card .rc-title { font-weight: 700; font-size: 13px; color: #333; }
-        .radio-card .rc-desc { font-size: 11px; color: #888; margin-top: 4px; }
-        .radio-card input { display: none; }
-
-        .btn {
-            padding: 12px 22px;
-            border: none; border-radius: 8px;
-            font-size: 14px; font-weight: 600;
-            cursor: pointer;
-            display: inline-flex; align-items: center; gap: 8px;
-            transition: all 0.2s;
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #534AB7 0%, #3C3489 100%);
-            color: white;
-        }
-        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 16px rgba(83,74,183,0.3); }
-        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-        .btn-block { width: 100%; justify-content: center; }
-        .btn-danger-sm {
-            background: #ffecec; color: #d64545;
-            padding: 7px 10px; font-size: 12px;
-        }
-        .btn-danger-sm:hover { background: #ffd6d6; }
-
-        .msg {
-            padding: 12px; border-radius: 8px;
-            margin-bottom: 16px; font-size: 13px;
-            display: none;
-        }
-        .msg.show { display: block; }
-        .msg.success { background: #E3F6E5; color: #2E7D32; }
-        .msg.error { background: #FDE8E8; color: #C62828; }
-
-        /* ===== LISTA SONOPLASTAS ===== */
-        .sono-list { display: flex; flex-direction: column; gap: 8px; }
-        .sono-item {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 12px 16px;
-            background: #f8f7fd;
-            border: 1px solid #e9e7f5;
-            border-radius: 10px;
-        }
-        .sono-item .name {
-            font-weight: 600; color: #333; font-size: 14px;
-            display: flex; align-items: center; gap: 10px;
-        }
-
-        .avatar {
-            width: 36px; height: 36px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid #CECBF6;
-            background: #EEEDFE;
-        }
-        .avatar-initials {
-            width: 36px; height: 36px;
-            border-radius: 50%;
-            background: #534AB7;
-            color: white;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 13px; font-weight: 700;
-            border: 2px solid #CECBF6;
-        }
-
-        /* ===== CALENDÁRIO EM GRADE ===== */
-        .filter-bar {
-            display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-        .filter-bar .form-group { margin-bottom: 0; min-width: 140px; }
-
-        .cal-scroll { overflow-x: auto; }
-
-        .calendar {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-            min-width: 720px;
-        }
-
-        .calendar th {
-            background: #534AB7;
-            color: white;
-            padding: 10px 6px;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border: 1px solid #4a41a5;
-        }
-        .calendar th.weekend { background: #3C3489; }
-
-        .calendar td {
-            border: 1px solid #e4e2f2;
-            vertical-align: top;
-            padding: 6px;
-            height: 110px;
-            background: white;
-        }
-        .calendar td.outside { background: #f7f6fc; }
-        .calendar td.weekend-cell { background: #FCFBF6; }
-        .calendar td.today {
-            outline: 3px solid #534AB7;
-            outline-offset: -3px;
-        }
-        .calendar td.has-event { background: #FBFAFF; }
-
-        .cell-daynum {
-            font-size: 13px;
-            font-weight: 700;
-            color: #999;
-            text-align: right;
-            margin-bottom: 4px;
-        }
-        .calendar td.today .cell-daynum { color: #534AB7; }
-        .calendar td.has-event .cell-daynum { color: #3C3489; }
-
-        .cal-event {
-            background: #EEEDFE;
-            border: 1px solid #DBD8F5;
-            border-radius: 8px;
-            padding: 6px;
-            margin-bottom: 5px;
-            text-align: center;
-            position: relative;
-        }
-
-        .cal-event .foto-wrap { display: flex; justify-content: center; margin-bottom: 4px; }
-        .cal-event .avatar, .cal-event .avatar-initials {
-            width: 42px; height: 42px; font-size: 14px;
-        }
-
-        .cal-event .ev-nome {
-            font-size: 11px;
-            font-weight: 700;
-            color: #3C3489;
-            line-height: 1.2;
-            word-break: break-word;
-        }
-
-        .cal-event .ev-tipo {
-            display: inline-block;
-            margin-top: 3px;
-            background: #534AB7;
-            color: white;
-            font-size: 10px;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: 12px;
-            max-width: 100%;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .cal-event .del {
-            position: absolute;
-            top: 2px; right: 4px;
-            background: transparent; border: none;
-            color: #b8aede; cursor: pointer;
-            font-size: 11px;
-            padding: 2px;
-        }
-        .cal-event .del:hover { color: #d64545; }
-
-        .cal-event .swap {
-            position: absolute;
-            top: 2px; left: 4px;
-            background: transparent; border: none;
-            color: #b8aede; cursor: pointer;
-            font-size: 11px;
-            padding: 2px;
-        }
-        .cal-event .swap:hover { color: #534AB7; }
-
-        /* ===== MODAL DE TROCA ===== */
-        .modal-overlay {
-            display: none;
-            position: fixed; inset: 0;
-            background: rgba(30, 25, 70, 0.55);
-            z-index: 200;
-            align-items: center; justify-content: center;
-            padding: 20px;
-        }
-        .modal-overlay.show { display: flex; }
-
-        .modal {
-            background: white;
-            border-radius: 14px;
-            padding: 24px;
-            width: 100%; max-width: 420px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            animation: fadeIn 0.2s;
-        }
-        .modal h3 {
-            color: #3C3489; font-size: 18px;
-            margin-bottom: 4px;
-            display: flex; align-items: center; gap: 8px;
-        }
-        .modal .modal-sub { font-size: 13px; color: #888; margin-bottom: 18px; }
-
-        .troca-atual {
-            display: flex; align-items: center; gap: 12px;
-            background: #f8f7fd;
-            border: 1px solid #e9e7f5;
-            border-radius: 10px;
-            padding: 12px;
-            margin-bottom: 16px;
-        }
-        .troca-atual .ta-info { font-size: 13px; }
-        .troca-atual .ta-nome { font-weight: 700; color: #3C3489; font-size: 14px; }
-        .troca-atual .ta-det { color: #888; }
-
-        .modal-buttons { display: flex; gap: 10px; margin-top: 18px; }
-        .modal-buttons .btn { flex: 1; justify-content: center; }
-        .btn-cancel {
-            background: #f0f0f0; color: #555;
-        }
-        .btn-cancel:hover { background: #e2e2e2; }
-
-        .month-stats {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 12px; margin-bottom: 20px;
-        }
-
-        /* ===== RANKING ===== */
-        .rank-atalho {
-            background: #EEEDFE; color: #3C3489;
-            padding: 11px 16px; font-size: 13px;
-        }
-        .rank-atalho:hover { background: #DBD8F5; }
-
-        .podium {
-            display: flex; align-items: flex-end; justify-content: center;
-            gap: 14px; margin: 24px 0 30px;
-        }
-        .podium-col {
-            display: flex; flex-direction: column; align-items: center;
-            flex: 1;
-            max-width: 130px;
-            min-width: 0;
-        }
-        .podium-col .avatar, .podium-col .avatar-initials {
-            width: 64px; height: 64px; font-size: 20px;
-            margin-bottom: 8px;
-            border-width: 3px;
-        }
-        .podium-col.p1 .avatar, .podium-col.p1 .avatar-initials { width: 80px; height: 80px; border-color: #F5C518; }
-        .podium-col.p2 .avatar, .podium-col.p2 .avatar-initials { border-color: #B8B8B8; }
-        .podium-col.p3 .avatar, .podium-col.p3 .avatar-initials { border-color: #CD7F32; }
-
-        .podium-col .medal { font-size: 22px; margin-bottom: 4px; }
-        .podium-col .p-nome {
-            font-size: 13px; font-weight: 700; color: #3C3489;
-            text-align: center; line-height: 1.2; margin-bottom: 6px;
-            word-break: break-word;
-        }
-        .podium-col .p-base {
-            width: 100%;
-            border-radius: 10px 10px 0 0;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            color: white; font-weight: 700;
-        }
-        .podium-col.p1 .p-base { height: 110px; background: linear-gradient(180deg, #F5C518, #D9A400); }
-        .podium-col.p2 .p-base { height: 80px; background: linear-gradient(180deg, #C4C4C4, #9E9E9E); }
-        .podium-col.p3 .p-base { height: 60px; background: linear-gradient(180deg, #D89B5A, #B06F2E); }
-        .podium-col .p-count { font-size: 22px; }
-        .podium-col .p-label { font-size: 10px; opacity: 0.9; font-weight: 600; }
-
-        .rank-list { display: flex; flex-direction: column; gap: 8px; }
-        .rank-item {
-            display: flex; align-items: center; gap: 14px;
-            padding: 12px 16px;
-            background: #f8f7fd;
-            border: 1px solid #e9e7f5;
-            border-radius: 10px;
-        }
-        .rank-item .pos {
-            width: 34px; height: 34px; min-width: 34px;
-            border-radius: 50%;
-            background: #534AB7; color: white;
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 14px;
-        }
-        .rank-item .r-info { flex: 1; min-width: 0; }
-        .rank-item .r-nome { font-weight: 700; color: #333; font-size: 14px; }
-        .rank-item .r-bar-bg {
-            height: 8px; background: #e9e7f5;
-            border-radius: 6px; margin-top: 6px; overflow: hidden;
-        }
-        .rank-item .r-bar {
-            height: 100%;
-            background: linear-gradient(90deg, #534AB7, #7F77DD);
-            border-radius: 6px;
-        }
-        .rank-item .r-count {
-            font-weight: 700; color: #534AB7; font-size: 18px;
-            min-width: 60px; text-align: right;
-        }
-        .rank-item .r-count small { font-size: 11px; color: #999; font-weight: 600; display: block; }
-
-        @media (max-width: 520px) {
-            .podium { gap: 8px; }
-            .podium-col .avatar, .podium-col .avatar-initials {
-                width: 52px; height: 52px; font-size: 16px;
-            }
-            .podium-col.p1 .avatar, .podium-col.p1 .avatar-initials {
-                width: 62px; height: 62px;
-            }
-            .podium-col .medal { font-size: 18px; }
-            .podium-col .p-nome { font-size: 11px; }
-            .podium-col.p1 .p-base { height: 90px; }
-            .podium-col.p2 .p-base { height: 66px; }
-            .podium-col.p3 .p-base { height: 50px; }
-            .podium-col .p-count { font-size: 18px; }
-            .podium-col .p-label { font-size: 9px; }
-            .rank-item { gap: 10px; padding: 10px 12px; }
-            .rank-item .r-count { min-width: 48px; font-size: 16px; }
-        }
-
-        .stat-card {
-            background: linear-gradient(135deg, #534AB7 0%, #7F77DD 100%);
-            color: white; padding: 16px; border-radius: 10px; text-align: center;
-        }
-        .stat-card .label { font-size: 11px; opacity: 0.9; margin-bottom: 4px; }
-        .stat-card .value { font-size: 26px; font-weight: 700; }
-
-        /* ===== LOGIN ===== */
-        .login-box { max-width: 400px; margin: 0 auto; }
-        .login-box .icon-big {
-            text-align: center; font-size: 44px; color: #534AB7; margin-bottom: 16px;
-        }
-
-        .info-box {
-            background: #EEEDFE; border: 2px solid #CECBF6;
-            border-radius: 8px; padding: 14px;
-            font-size: 13px; color: #3C3489; margin-top: 16px;
-        }
-        .info-box i { margin-right: 6px; }
-
-        .empty-state { text-align: center; padding: 40px 16px; color: #aaa; }
-        .empty-state i { font-size: 40px; color: #ddd; margin-bottom: 12px; display: block; }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 860px) {
-            .sidebar { transform: translateX(-100%); }
-            .sidebar.open { transform: translateX(0); }
-            .mobile-topbar { display: flex; }
-            .content { margin-left: 0; padding: 76px 12px 24px; }
-            .overlay {
-                display: none;
-                position: fixed; inset: 0;
-                background: rgba(0,0,0,0.4);
-                z-index: 90;
-            }
-            .overlay.show { display: block; }
-
-            /* Calendário compacto que cabe na tela */
-            .card { padding: 14px 10px; }
-            .calendar { min-width: 100%; }
-            .calendar th {
-                font-size: 9px;
-                padding: 6px 1px;
-                letter-spacing: 0;
-            }
-            .calendar td {
-                height: auto;
-                min-height: 62px;
-                padding: 2px;
-            }
-            .cell-daynum { font-size: 10px; margin-bottom: 2px; }
-            .cal-event {
-                padding: 3px 2px;
-                border-radius: 6px;
-                margin-bottom: 3px;
-            }
-            .cal-event .avatar, .cal-event .avatar-initials {
-                width: 24px; height: 24px;
-                font-size: 9px;
-                border-width: 1px;
-            }
-            .cal-event .foto-wrap { margin-bottom: 2px; }
-            .cal-event .ev-nome { font-size: 8px; }
-            .cal-event .ev-tipo {
-                font-size: 7px;
-                padding: 1px 5px;
-                margin-top: 2px;
-            }
-            .cal-event .del, .cal-event .swap {
-                font-size: 9px;
-                top: 0;
-            }
-            .cal-event .del { right: 1px; }
-            .cal-event .swap { left: 1px; }
-        }
-    </style>
+  .heroi{min-height:560px;margin-inline:-4px}
+  .heroi::before{background:linear-gradient(to top,rgba(18,12,50,.96) 24%,rgba(18,12,50,.5) 52%,transparent 74%)}
+  .heroi h2{font-size:12vw;font-stretch:100%}.heroi h2.longo{font-size:9vw}
+  .lin{grid-template-columns:54px auto minmax(0,1fr);gap:14px}.lin .fal{grid-column:3;margin-top:-10px}
+  .ano{grid-template-columns:44px 1fr 44px;gap:8px 10px;align-items:center}
+  .eq{grid-column:1/-1;grid-row:2}.eq button{font-size:12px;height:74px}.eq .col{height:48px}
+  table.cal{border-spacing:3px;margin:0 -3px;width:calc(100% + 6px)}
+  .cal col.f{width:17%}
+  .cal th{text-align:center;font-size:12px;padding:2px 0 6px}
+  .cal td,.cal td button.dia{height:70px;min-height:70px}.cal td>.dia,.cal td button.dia{padding:5px 2px;text-align:center}
+  .cal .n{font-size:12px;display:block;line-height:1.2}
+  .ev{justify-content:center;margin-top:5px}.cal td:not(.f) .ev{align-items:center}
+  .ev .av{--s:31px}.ev div{display:none}.ev~.ev{margin-top:7px}
+  .agenda{display:block;margin-top:26px}
+  .mesa{margin-inline:-8px;padding:14px}.canal{flex-basis:104px}
+  .modos{grid-template-columns:1fr}.dupla{grid-template-columns:1fr;gap:0}.dupla .campo{margin-bottom:20px}
+  .abas{display:flex}.abas button{flex:1;text-align:center;padding:0 8px}
+  .periodo label{flex:1 1 42%}.periodo input{width:100%}
+}
+@media(max-height:620px) and (min-width:701px){.fader{height:44vh}.ab-titulo p{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="casa" viewBox="0 0 24 24"><path d="M12 2v5M10 4h4M5 21V12l7-5 7 5v9M10 21v-5a2 2 0 0 1 4 0v5M3 21h18"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="mesa" viewBox="0 0 24 24"><path d="M5 3v18M12 3v18M19 3v18"/><path d="M2.5 15h5M9.5 7h5M16.5 12h5" stroke-width="3.4"/></symbol>
+<symbol id="mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="montar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M12 10v7M8.5 13.5h7"/></symbol>
+<symbol id="gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6c2.200.8 3.500 2.600 3.500 5.400"/></symbol>
+<symbol id="cad" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="esq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="dir" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="troca" viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol>
+<symbol id="lixo" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="zap" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3z"/><path d="M8.500 10h7M8.500 13.500h4.500"/></symbol>
+<symbol id="img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.600"/><path d="m4 18 5-4 3 2 4-5 5 6"/></symbol>
+<symbol id="som" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></symbol>
+<symbol id="mudo" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol>
+<symbol id="sair" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+</defs></svg>
 
-    <!-- ===== TELA DE ENTRADA ===== -->
-    <div class="welcome-screen" id="welcomeScreen">
-        <div class="welcome-box">
-            <img src="logo.png" alt="Logo IASD" class="w-logo"
-                 onerror="this.style.display='none'; document.getElementById('wIconFallback').style.display='block';">
-            <div class="w-icon" id="wIconFallback" style="display:none;">🎵</div>
-            <h2>Escala de Sonoplastia</h2>
-            <div class="w-sub">Igreja Adventista Liberdade</div>
-
-            <div class="welcome-buttons" id="welcomeButtons">
-                <button class="w-btn visitor" onclick="entrarVisitante()">
-                    <div class="w-btn-icon"><i class="fas fa-calendar-days"></i></div>
-                    <div>
-                        <div class="w-btn-title">Visualizar</div>
-                        <div class="w-btn-desc">Ver a escala e o ranking</div>
-                    </div>
-                </button>
-                <button class="w-btn adm" onclick="mostrarSenhaWelcome()">
-                    <div class="w-btn-icon"><i class="fas fa-user-shield"></i></div>
-                    <div>
-                        <div class="w-btn-title">Administrador</div>
-                        <div class="w-btn-desc">Montar escala, cadastrar e trocar</div>
-                    </div>
-                </button>
-            </div>
-
-            <div class="welcome-senha" id="welcomeSenha">
-                <div class="msg error" id="wLoginErro">Senha incorreta. Tente novamente.</div>
-                <div class="form-group">
-                    <label>Senha de administrador</label>
-                    <input type="password" id="wSenhaAdmin" placeholder="Digite a senha"
-                           onkeydown="if(event.key==='Enter')entrarAdminWelcome()">
-                </div>
-                <button class="btn btn-primary btn-block" onclick="entrarAdminWelcome()">
-                    <i class="fas fa-right-to-bracket"></i> Entrar como administrador
-                </button>
-                <button class="w-voltar" onclick="voltarWelcome()">
-                    <i class="fas fa-arrow-left"></i> Voltar
-                </button>
-            </div>
-        </div>
+<!-- ===== ABERTURA ===== -->
+<section id="abertura" style="--v:0" aria-label="Abertura">
+  <div class="palco" id="palco"></div>
+  <div class="ab-ui">
+    <div class="ab-topo">
+      <img src="logo.png" alt="" class="marca" onerror="this.remove()">
+      <span>Igreja Adventista Liberdade</span>
+      <button class="ab-som" id="abSom"></button>
     </div>
-
-    <div class="mobile-topbar">
-        <button onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
-        <img src="logo.png" alt="" style="height:28px; background:white; border-radius:6px; padding:3px;" onerror="this.style.display='none';">
-        <span>Escala de Sonoplastia</span>
+    <div class="ab-titulo"><h1>Escala de<br>Sonoplastia</h1><p>Quem cuida do som em cada culto, ensaio e programação da nossa igreja.</p></div>
+    <div class="ab-ctrl">
+      <div class="ab-dica" id="abDica">Suba o fader para entrar</div>
+      <div class="fader parado" id="fader" role="slider" tabindex="0" aria-label="Volume. Suba até o máximo para entrar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="fenda"><i></i></div><div class="cabo"></div>
+      </div>
+      <div class="ab-botoes"><button class="bt p" id="abEntrar">Entrar</button><button class="ab-adm" id="abAdm">Sou administrador</button></div>
     </div>
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  </div>
+</section>
+<div id="veu"></div>
 
-    <div class="layout">
-        <!-- ===== SIDEBAR ===== -->
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <img src="logo.png" alt="Logo IASD" class="logo-img" id="logoImg"
-                     onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';">
-                <div class="icon" id="logoFallback" style="display:none;">🎵</div>
-                <h1>Escala de Sonoplastia</h1>
-                <p>Igreja Adventista Liberdade</p>
-                <div class="sync-status" id="syncStatus">
-                    <span class="sync-indicator"></span>
-                    <span id="syncText">Conectando...</span>
-                </div>
-            </div>
-
-            <nav class="menu">
-                <div class="menu-label">Menu</div>
-                <button class="menu-item active" id="mi-ver" onclick="irPara('ver')">
-                    <i class="fas fa-calendar-days"></i> Visualizar Escala
-                </button>
-                <button class="menu-item" id="mi-ranking" onclick="irPara('ranking')">
-                    <i class="fas fa-trophy"></i> Ranking
-                </button>
-
-                <div class="menu-label">Administração</div>
-                <button class="menu-item" id="mi-montar" onclick="irPara('montar')">
-                    <i class="fas fa-calendar-plus"></i> Montar Escala
-                    <i class="fas fa-lock lock" id="lock-montar"></i>
-                </button>
-                <button class="menu-item" id="mi-sonoplastas" onclick="irPara('sonoplastas')">
-                    <i class="fas fa-users"></i> Sonoplastas
-                    <i class="fas fa-lock lock" id="lock-sonoplastas"></i>
-                </button>
-            </nav>
-
-            <div class="sidebar-footer" id="sidebarFooter" style="display:none;">
-                <div class="admin-badge"><i class="fas fa-user-shield"></i> Modo administrador</div>
-                <button class="btn-logout" onclick="sairAdmin()">
-                    <i class="fas fa-right-from-bracket"></i> Sair do modo admin
-                </button>
-            </div>
-        </aside>
-
-        <!-- ===== CONTEÚDO ===== -->
-        <main class="content">
-
-            <!-- ===== PÁGINA: VISUALIZAR ===== -->
-            <section class="page active" id="page-ver">
-                <div class="page-title">Visualizar Escala</div>
-                <div class="page-subtitle">Filtre por mês e ano para ver a escala completa</div>
-
-                <div class="card">
-                    <div class="filter-bar">
-                        <div class="form-group">
-                            <label>Mês</label>
-                            <select id="filtroMes" onchange="renderizarMes()"></select>
-                        </div>
-                        <div class="form-group">
-                            <label>Ano</label>
-                            <select id="filtroAno" onchange="renderizarMes()"></select>
-                        </div>
-                    </div>
-
-                    <div class="month-stats" id="monthStats"></div>
-
-                    <div class="cal-scroll">
-                        <table class="calendar">
-                            <thead>
-                                <tr>
-                                    <th class="weekend">Dom</th>
-                                    <th>Seg</th>
-                                    <th>Ter</th>
-                                    <th>Qua</th>
-                                    <th>Qui</th>
-                                    <th>Sex</th>
-                                    <th class="weekend">Sáb</th>
-                                </tr>
-                            </thead>
-                            <tbody id="calBody"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===== PÁGINA: RANKING ===== -->
-            <section class="page" id="page-ranking">
-                <div class="page-title">Ranking da Sonoplastia</div>
-                <div class="page-subtitle">Veja quem mais foi escalado no período escolhido</div>
-
-                <div class="card">
-                    <div class="filter-bar">
-                        <div class="form-group">
-                            <label>De</label>
-                            <input type="date" id="rankInicio" onchange="renderizarRanking()">
-                        </div>
-                        <div class="form-group">
-                            <label>Até</label>
-                            <input type="date" id="rankFim" onchange="renderizarRanking()">
-                        </div>
-                        <div class="form-group" style="min-width:auto;">
-                            <label>&nbsp;</label>
-                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                <button class="btn rank-atalho" onclick="atalhoRanking('mes')">Este mês</button>
-                                <button class="btn rank-atalho" onclick="atalhoRanking('ano')">Este ano</button>
-                                <button class="btn rank-atalho" onclick="atalhoRanking('tudo')">Tudo</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="podium" id="podium"></div>
-                    <div class="rank-list" id="rankList"></div>
-                </div>
-            </section>
-
-            <!-- ===== PÁGINA: LOGIN ADMIN ===== -->
-            <section class="page" id="page-login">
-                <div class="page-title">Área do Administrador</div>
-                <div class="page-subtitle">Digite a senha para acessar</div>
-
-                <div class="card login-box">
-                    <div class="icon-big"><i class="fas fa-lock"></i></div>
-                    <div class="msg error" id="loginErro">Senha incorreta. Tente novamente.</div>
-                    <div class="form-group">
-                        <label>Senha de administrador</label>
-                        <input type="password" id="senhaAdmin" placeholder="Digite a senha" onkeydown="if(event.key==='Enter')entrarAdmin()">
-                    </div>
-                    <button class="btn btn-primary btn-block" onclick="entrarAdmin()">
-                        <i class="fas fa-right-to-bracket"></i> Entrar
-                    </button>
-                </div>
-            </section>
-
-            <!-- ===== PÁGINA: MONTAR ESCALA ===== -->
-            <section class="page" id="page-montar">
-                <div class="page-title">Montar Escala</div>
-                <div class="page-subtitle">Escolha o sonoplasta, o período e o tipo de evento</div>
-
-                <div class="card">
-                    <div class="msg success" id="msgEscalaOk"></div>
-                    <div class="msg error" id="msgEscalaErro"></div>
-
-                    <div class="form-group">
-                        <label>Período da escala</label>
-                        <div class="radio-cards">
-                            <label class="radio-card selected" id="rc-normal" onclick="selecionarModo('normal')">
-                                <input type="radio" name="modo" value="normal" checked>
-                                <div class="rc-icon"><i class="fas fa-church"></i></div>
-                                <div class="rc-title">Semana normal</div>
-                                <div class="rc-desc">Quarta, sábado e domingo</div>
-                            </label>
-                            <label class="radio-card" id="rc-completa" onclick="selecionarModo('completa')">
-                                <input type="radio" name="modo" value="completa">
-                                <div class="rc-icon"><i class="fas fa-calendar-week"></i></div>
-                                <div class="rc-title">Semana completa</div>
-                                <div class="rc-desc">Segunda a domingo (7 dias)</div>
-                            </label>
-                            <label class="radio-card" id="rc-dia" onclick="selecionarModo('dia')">
-                                <input type="radio" name="modo" value="dia">
-                                <div class="rc-icon"><i class="fas fa-calendar-day"></i></div>
-                                <div class="rc-title">Um dia</div>
-                                <div class="rc-desc">Evento em dia específico</div>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label id="labelData">Escolha qualquer dia da semana desejada</label>
-                            <input type="date" id="dataEscala">
-                        </div>
-                        <div class="form-group">
-                            <label>Sonoplasta</label>
-                            <select id="selectSonoplasta">
-                                <option value="">Carregando...</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Tipo do evento</label>
-                            <input type="text" id="tipoEvento" placeholder="Ex: Culto, Ensaio, Vigília...">
-                        </div>
-                    </div>
-
-                    <div id="previewDias" style="font-size:13px; color:#534AB7; margin-bottom:16px; font-weight:600;"></div>
-
-                    <button class="btn btn-primary" id="btnSalvarEscala" onclick="salvarEscala()">
-                        <i class="fas fa-check"></i> Salvar na escala
-                    </button>
-
-                    <div class="info-box">
-                        <i class="fas fa-lightbulb"></i>
-                        <strong>Dica:</strong> Na semana normal, basta escolher qualquer dia da semana desejada — o sistema encontra automaticamente a quarta, o sábado e o domingo daquela semana.
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===== PÁGINA: SONOPLASTAS ===== -->
-            <section class="page" id="page-sonoplastas">
-                <div class="page-title">Sonoplastas</div>
-                <div class="page-subtitle">Cadastre os nomes para usar na montagem da escala</div>
-
-                <div class="card">
-                    <div class="msg success" id="msgSonoOk"></div>
-                    <div class="form-row" style="align-items: flex-end;">
-                        <div class="form-group" style="flex: 3;">
-                            <label>Nome do sonoplasta</label>
-                            <input type="text" id="novoSonoplasta" placeholder="Digite o nome" onkeydown="if(event.key==='Enter')cadastrarSonoplasta()">
-                        </div>
-                        <div class="form-group" style="flex: 1;">
-                            <button class="btn btn-primary btn-block" onclick="cadastrarSonoplasta()">
-                                <i class="fas fa-plus"></i> Cadastrar
-                            </button>
-                        </div>
-                    </div>
-                    <div class="info-box">
-                        <i class="fas fa-image"></i>
-                        As <strong>fotos</strong> são carregadas automaticamente da planilha do Google (colunas NOME e FOTO). Para um sonoplasta aparecer com foto, o nome cadastrado aqui deve ser igual ao nome na planilha.
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div style="font-weight:700; color:#3C3489; margin-bottom:14px;">
-                        <i class="fas fa-users"></i> Sonoplastas cadastrados
-                    </div>
-                    <div class="sono-list" id="sonoList"></div>
-                </div>
-            </section>
-
-        </main>
+<!-- ===== SISTEMA ===== -->
+<div id="app">
+  <header class="barra"><img src="logo.png" alt="" class="marca" onerror="this.remove()">Sonoplastia
+    <div class="lig"><i></i><span>Conectando…</span></div>
+    <button data-act="rever" aria-label="Rever a abertura"><svg class="i"><use href="#play"/></svg></button>
+    <button data-act="sair" class="so-adm" aria-label="Sair do modo administrador"><svg class="i"><use href="#sair"/></svg></button>
+  </header>
+  <aside class="trilho">
+    <div class="id"><img src="logo.png" alt="" class="marca" onerror="this.remove()"><div>Sonoplastia<small>Igreja Adventista Liberdade</small></div></div>
+    <nav aria-label="Principal">
+      <a href="#inicio"><svg class="i"><use href="#casa"/></svg>Início</a>
+      <a href="#escala"><svg class="i"><use href="#cal"/></svg>Escala</a>
+      <a href="#ranking"><svg class="i"><use href="#mesa"/></svg>Ranking</a>
+      <a href="#montar"><svg class="i"><use href="#montar"/></svg>Montar<svg class="i cad"><use href="#cad"/></svg></a>
+      <a href="#equipe"><svg class="i"><use href="#gente"/></svg>Equipe<svg class="i cad"><use href="#cad"/></svg></a>
+    </nav>
+    <div class="pe">
+      <div class="lig"><i></i><span>Conectando…</span></div>
+      <button data-act="rever"><svg class="i"><use href="#play"/></svg>Rever a abertura</button>
+      <button data-act="sair" class="so-adm"><svg class="i"><use href="#sair"/></svg>Sair do modo admin</button>
     </div>
-
-    <!-- ===== MODAL DE TROCA ===== -->
-    <div class="modal-overlay" id="modalTroca" onclick="if(event.target===this)fecharTroca()">
-        <div class="modal">
-            <h3><i class="fas fa-right-left"></i> Trocar sonoplasta</h3>
-            <div class="modal-sub">A data e o tipo do evento serão mantidos</div>
-
-            <div class="troca-atual" id="trocaAtual"></div>
-
-            <div class="form-group">
-                <label>Novo sonoplasta</label>
-                <select id="selectTroca"></select>
-            </div>
-
-            <div class="modal-buttons">
-                <button class="btn btn-cancel" onclick="fecharTroca()">Cancelar</button>
-                <button class="btn btn-primary" onclick="confirmarTroca()">
-                    <i class="fas fa-check"></i> Confirmar troca
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Firebase (Versão Compat) -->
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-
-    <script>
-        // ================== CONFIGURAÇÕES ==================
-        const SENHA_ADMIN = "liberdade2026"; // <<< TROQUE A SENHA AQUI
-
-        // Link CSV da planilha publicada (colunas NOME e FOTO)
-        const PLANILHA_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTl1OYbuv6NtiWvmOPRj26QT8Y5RpMQeaFq6B2YzIgV70GnIAxkLeCGJJnFtERO6l0vRsKtk_jGH2Rx/pub?gid=115075574&single=true&output=csv";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyAMYMp2Vn9ZI98ypQbi1KyoHWc4J4xrgn4",
-            authDomain: "sonoplastia-escala.firebaseapp.com",
-            databaseURL: "https://sonoplastia-escala-default-rtdb.firebaseio.com",
-            projectId: "sonoplastia-escala",
-            storageBucket: "sonoplastia-escala.firebasestorage.app",
-            messagingSenderId: "33184332982",
-            appId: "1:33184332982:web:2c86445488eff96209fa17",
-            measurementId: "G-2P231T12HM"
-        };
-
-        firebase.initializeApp(firebaseConfig);
-        const database = firebase.database();
-        const escalaRef = database.ref('escala');
-        const sonoplastasRef = database.ref('sonoplastas');
-
-        // ================== ESTADO ==================
-        let escala = {};       // { pushKey: {data:'YYYY-MM-DD', sonoplasta, evento} }
-        let sonoplastas = {};  // { pushKey: {nome} }
-        let fotos = {};        // { nomeNormalizado: urlFoto } - vindo da planilha
-        let modoEscala = 'normal';
-        let ehAdmin = sessionStorage.getItem('sonoAdmin') === '1';
-        let paginaDestino = null;
-
-        const nomesDiasCurto = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-        const nomesMeses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-
-        // ================== FOTOS DA PLANILHA ==================
-        function normalizarNome(n) {
-            return String(n || '').trim().toLowerCase()
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-        }
-
-        function converterUrlFoto(url) {
-            url = String(url || '').trim();
-            if (!url) return '';
-            // Links do Google Drive precisam ser convertidos para exibição direta
-            let m = url.match(/drive\.google\.com\/file\/d\/([^\/\?]+)/);
-            if (!m) m = url.match(/drive\.google\.com\/(?:open|uc)\?.*id=([^&]+)/);
-            if (m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w200';
-            return url;
-        }
-
-        function parseCSV(text) {
-            const rows = [];
-            let row = [], campo = '', dentroAspas = false;
-            for (let i = 0; i < text.length; i++) {
-                const c = text[i];
-                if (dentroAspas) {
-                    if (c === '"') {
-                        if (text[i+1] === '"') { campo += '"'; i++; }
-                        else dentroAspas = false;
-                    } else campo += c;
-                } else {
-                    if (c === '"') dentroAspas = true;
-                    else if (c === ',') { row.push(campo); campo = ''; }
-                    else if (c === '\n') { row.push(campo); rows.push(row); row = []; campo = ''; }
-                    else if (c !== '\r') campo += c;
-                }
-            }
-            if (campo !== '' || row.length) { row.push(campo); rows.push(row); }
-            return rows;
-        }
-
-        function carregarFotos() {
-            fetch(PLANILHA_CSV)
-                .then(r => r.text())
-                .then(text => {
-                    const rows = parseCSV(text);
-                    if (rows.length < 2) return;
-
-                    const header = rows[0].map(h => normalizarNome(h));
-                    const idxNome = header.findIndex(h => h.includes('nome'));
-                    const idxFoto = header.findIndex(h => h.includes('foto'));
-                    if (idxNome === -1 || idxFoto === -1) return;
-
-                    fotos = {};
-                    for (let i = 1; i < rows.length; i++) {
-                        const nome = rows[i][idxNome];
-                        const foto = rows[i][idxFoto];
-                        if (nome && nome.trim()) {
-                            fotos[normalizarNome(nome)] = converterUrlFoto(foto);
-                        }
-                    }
-                    renderizarMes();
-                    renderizarSonoplastas();
-                    renderizarRanking();
-                })
-                .catch(err => console.warn('Não foi possível carregar as fotos da planilha:', err));
-        }
-
-        function avatarHtml(nome, tamanhoClasse) {
-            const url = fotos[normalizarNome(nome)];
-            const iniciais = String(nome || '?').trim().split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase();
-            if (url) {
-                return `<img class="avatar" src="${escapeHtml(url)}" alt="${escapeHtml(nome)}" loading="lazy"
-                            onerror="this.outerHTML='<div class=&quot;avatar-initials&quot;>${escapeHtml(iniciais)}</div>'">`;
-            }
-            return `<div class="avatar-initials">${escapeHtml(iniciais)}</div>`;
-        }
-
-        // ================== CONEXÃO ==================
-        database.ref('.info/connected').on('value', (snap) => {
-            const el = document.getElementById('syncStatus');
-            if (snap.val() === true) {
-                el.classList.add('connected'); el.classList.remove('disconnected');
-                document.getElementById('syncText').textContent = 'Sincronizado';
-            } else {
-                el.classList.remove('connected'); el.classList.add('disconnected');
-                document.getElementById('syncText').textContent = 'Desconectado';
-            }
-        });
-
-        // ================== DADOS EM TEMPO REAL ==================
-        escalaRef.on('value', (snapshot) => {
-            escala = snapshot.val() || {};
-            renderizarMes();
-            renderizarRanking();
-        });
-
-        sonoplastasRef.on('value', (snapshot) => {
-            sonoplastas = snapshot.val() || {};
-            renderizarSonoplastas();
-            preencherSelectSonoplastas();
-        });
-
-        // ================== TELA DE ENTRADA ==================
-        function entrarVisitante() {
-            sessionStorage.setItem('sonoEntrou', '1');
-            document.getElementById('welcomeScreen').classList.add('hidden');
-            irPara('ver');
-        }
-
-        function mostrarSenhaWelcome() {
-            document.getElementById('welcomeButtons').style.display = 'none';
-            document.getElementById('welcomeSenha').classList.add('show');
-            setTimeout(() => document.getElementById('wSenhaAdmin').focus(), 100);
-        }
-
-        function voltarWelcome() {
-            document.getElementById('welcomeSenha').classList.remove('show');
-            document.getElementById('wLoginErro').classList.remove('show');
-            document.getElementById('wSenhaAdmin').value = '';
-            document.getElementById('welcomeButtons').style.display = 'flex';
-        }
-
-        function entrarAdminWelcome() {
-            const senha = document.getElementById('wSenhaAdmin').value;
-            if (senha === SENHA_ADMIN) {
-                ehAdmin = true;
-                sessionStorage.setItem('sonoAdmin', '1');
-                sessionStorage.setItem('sonoEntrou', '1');
-                document.getElementById('wSenhaAdmin').value = '';
-                document.getElementById('wLoginErro').classList.remove('show');
-                document.getElementById('welcomeScreen').classList.add('hidden');
-                atualizarUIAdmin();
-                irPara('ver');
-            } else {
-                document.getElementById('wLoginErro').classList.add('show');
-            }
-        }
-
-        function verificarEntrada() {
-            // Se já entrou nesta sessão (como visitante ou admin), pula a tela de entrada
-            if (sessionStorage.getItem('sonoEntrou') === '1' || ehAdmin) {
-                document.getElementById('welcomeScreen').classList.add('hidden');
-            }
-        }
-
-        // ================== NAVEGAÇÃO / ADMIN ==================
-        function irPara(pagina) {
-            const precisaAdmin = (pagina === 'montar' || pagina === 'sonoplastas');
-            if (precisaAdmin && !ehAdmin) {
-                paginaDestino = pagina;
-                mostrarPagina('login');
-                marcarMenu(pagina);
-                setTimeout(() => document.getElementById('senhaAdmin').focus(), 100);
-            } else {
-                mostrarPagina(pagina);
-                marcarMenu(pagina);
-            }
-            fecharSidebarMobile();
-        }
-
-        function mostrarPagina(pagina) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById('page-' + pagina).classList.add('active');
-        }
-
-        function marcarMenu(pagina) {
-            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
-            const mi = document.getElementById('mi-' + pagina);
-            if (mi) mi.classList.add('active');
-        }
-
-        function entrarAdmin() {
-            const senha = document.getElementById('senhaAdmin').value;
-            if (senha === SENHA_ADMIN) {
-                ehAdmin = true;
-                sessionStorage.setItem('sonoAdmin', '1');
-                document.getElementById('senhaAdmin').value = '';
-                document.getElementById('loginErro').classList.remove('show');
-                atualizarUIAdmin();
-                mostrarPagina(paginaDestino || 'montar');
-                marcarMenu(paginaDestino || 'montar');
-            } else {
-                document.getElementById('loginErro').classList.add('show');
-            }
-        }
-
-        function sairAdmin() {
-            ehAdmin = false;
-            sessionStorage.removeItem('sonoAdmin');
-            sessionStorage.removeItem('sonoEntrou');
-            atualizarUIAdmin();
-            irPara('ver');
-            // Volta para a tela de entrada
-            voltarWelcome();
-            document.getElementById('welcomeScreen').classList.remove('hidden');
-        }
-
-        function atualizarUIAdmin() {
-            document.getElementById('sidebarFooter').style.display = ehAdmin ? 'block' : 'none';
-            document.getElementById('lock-montar').style.display = ehAdmin ? 'none' : 'inline';
-            document.getElementById('lock-sonoplastas').style.display = ehAdmin ? 'none' : 'inline';
-            renderizarMes();
-            renderizarSonoplastas();
-        }
-
-        function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('open');
-            document.getElementById('overlay').classList.toggle('show');
-        }
-        function fecharSidebarMobile() {
-            document.getElementById('sidebar').classList.remove('open');
-            document.getElementById('overlay').classList.remove('show');
-        }
-
-        // ================== SONOPLASTAS ==================
-        function cadastrarSonoplasta() {
-            const input = document.getElementById('novoSonoplasta');
-            const nome = input.value.trim();
-            if (!nome) { alert('Digite um nome!'); return; }
-
-            const existe = Object.values(sonoplastas).some(s => normalizarNome(s.nome) === normalizarNome(nome));
-            if (existe) { alert('Esse sonoplasta já está cadastrado!'); return; }
-
-            sonoplastasRef.push({ nome: nome }).then(() => {
-                input.value = '';
-                const msg = document.getElementById('msgSonoOk');
-                msg.textContent = '✓ ' + nome + ' cadastrado com sucesso!';
-                msg.classList.add('show');
-                setTimeout(() => msg.classList.remove('show'), 3000);
-            }).catch(err => alert('Erro: ' + err.message));
-        }
-
-        function removerSonoplasta(id, nome) {
-            if (confirm('Remover "' + nome + '" da lista de sonoplastas?')) {
-                sonoplastasRef.child(id).remove();
-            }
-        }
-
-        function renderizarSonoplastas() {
-            const container = document.getElementById('sonoList');
-            if (!container) return;
-            const ids = Object.keys(sonoplastas);
-
-            if (ids.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fas fa-user-plus"></i>
-                        Nenhum sonoplasta cadastrado ainda
-                    </div>`;
-                return;
-            }
-
-            const ordenados = ids.sort((a, b) => sonoplastas[a].nome.localeCompare(sonoplastas[b].nome, 'pt-BR'));
-
-            container.innerHTML = ordenados.map(id => `
-                <div class="sono-item">
-                    <div class="name">
-                        ${avatarHtml(sonoplastas[id].nome)}
-                        ${escapeHtml(sonoplastas[id].nome)}
-                    </div>
-                    <button class="btn btn-danger-sm" onclick="removerSonoplasta('${id}', '${escapeHtml(sonoplastas[id].nome)}')">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </div>
-            `).join('');
-        }
-
-        function preencherSelectSonoplastas() {
-            const select = document.getElementById('selectSonoplasta');
-            const ids = Object.keys(sonoplastas);
-            if (ids.length === 0) {
-                select.innerHTML = '<option value="">Cadastre um sonoplasta primeiro</option>';
-                return;
-            }
-            const ordenados = ids.sort((a, b) => sonoplastas[a].nome.localeCompare(sonoplastas[b].nome, 'pt-BR'));
-            select.innerHTML = '<option value="">Selecione...</option>' +
-                ordenados.map(id => `<option value="${escapeHtml(sonoplastas[id].nome)}">${escapeHtml(sonoplastas[id].nome)}</option>`).join('');
-        }
-
-        // ================== MONTAR ESCALA ==================
-        function selecionarModo(modo) {
-            modoEscala = modo;
-            document.querySelectorAll('.radio-card').forEach(rc => rc.classList.remove('selected'));
-            document.getElementById('rc-' + modo).classList.add('selected');
-
-            const label = document.getElementById('labelData');
-            if (modo === 'dia') label.textContent = 'Data do evento';
-            else label.textContent = 'Escolha qualquer dia da semana desejada';
-
-            atualizarPreview();
-        }
-
-        document.getElementById('dataEscala').addEventListener('change', atualizarPreview);
-
-        function calcularDias(dataStr, modo) {
-            const base = new Date(dataStr + 'T00:00:00');
-            const diaSemana = base.getDay();
-
-            const segunda = new Date(base);
-            const offset = (diaSemana === 0) ? -6 : (1 - diaSemana);
-            segunda.setDate(base.getDate() + offset);
-
-            const fmt = (d) => {
-                const y = d.getFullYear();
-                const m = String(d.getMonth() + 1).padStart(2, '0');
-                const dd = String(d.getDate()).padStart(2, '0');
-                return `${y}-${m}-${dd}`;
-            };
-
-            if (modo === 'dia') return [dataStr];
-
-            if (modo === 'completa') {
-                const dias = [];
-                for (let i = 0; i < 7; i++) {
-                    const d = new Date(segunda);
-                    d.setDate(segunda.getDate() + i);
-                    dias.push(fmt(d));
-                }
-                return dias;
-            }
-
-            return [2, 5, 6].map(i => {
-                const d = new Date(segunda);
-                d.setDate(segunda.getDate() + i);
-                return fmt(d);
-            });
-        }
-
-        function atualizarPreview() {
-            const dataStr = document.getElementById('dataEscala').value;
-            const preview = document.getElementById('previewDias');
-            if (!dataStr) { preview.textContent = ''; return; }
-
-            const dias = calcularDias(dataStr, modoEscala);
-            const textos = dias.map(d => {
-                const dt = new Date(d + 'T00:00:00');
-                return nomesDiasCurto[dt.getDay()] + ' ' + String(dt.getDate()).padStart(2,'0') + '/' + String(dt.getMonth()+1).padStart(2,'0');
-            });
-            preview.innerHTML = '<i class="fas fa-calendar-check"></i> Será escalado em: ' + textos.join(' • ');
-        }
-
-        function salvarEscala() {
-            const dataStr = document.getElementById('dataEscala').value;
-            const sonoplasta = document.getElementById('selectSonoplasta').value;
-            const evento = document.getElementById('tipoEvento').value.trim();
-            const btn = document.getElementById('btnSalvarEscala');
-            const msgOk = document.getElementById('msgEscalaOk');
-            const msgErro = document.getElementById('msgEscalaErro');
-
-            msgOk.classList.remove('show');
-            msgErro.classList.remove('show');
-
-            if (!dataStr) { msgErro.textContent = 'Escolha uma data!'; msgErro.classList.add('show'); return; }
-            if (!sonoplasta) { msgErro.textContent = 'Selecione um sonoplasta!'; msgErro.classList.add('show'); return; }
-            if (!evento) { msgErro.textContent = 'Digite o tipo do evento!'; msgErro.classList.add('show'); return; }
-
-            const dias = calcularDias(dataStr, modoEscala);
-            btn.disabled = true;
-
-            const updates = {};
-            dias.forEach(dia => {
-                const key = escalaRef.push().key;
-                updates[key] = {
-                    data: dia,
-                    sonoplasta: sonoplasta,
-                    evento: evento,
-                    timestamp: new Date().toISOString()
-                };
-            });
-
-            escalaRef.update(updates).then(() => {
-                btn.disabled = false;
-                document.getElementById('tipoEvento').value = '';
-                msgOk.textContent = '✓ ' + sonoplasta + ' escalado(a) em ' + dias.length + ' dia(s)!';
-                msgOk.classList.add('show');
-                setTimeout(() => msgOk.classList.remove('show'), 4000);
-
-                const dt = new Date(dias[0] + 'T00:00:00');
-                document.getElementById('filtroMes').value = dt.getMonth();
-                document.getElementById('filtroAno').value = dt.getFullYear();
-                renderizarMes();
-            }).catch(err => {
-                btn.disabled = false;
-                msgErro.textContent = 'Erro: ' + err.message;
-                msgErro.classList.add('show');
-            });
-        }
-
-        function removerEvento(id) {
-            if (confirm('Remover este item da escala?')) {
-                escalaRef.child(id).remove();
-            }
-        }
-
-        // ================== TROCA DE SONOPLASTA ==================
-        let trocaEventoId = null;
-
-        function abrirTroca(id) {
-            const ev = escala[id];
-            if (!ev) return;
-            trocaEventoId = id;
-
-            const dt = new Date(ev.data + 'T00:00:00');
-            const dataFmt = nomesDiasCurto[dt.getDay()] + ', ' +
-                String(dt.getDate()).padStart(2,'0') + '/' + String(dt.getMonth()+1).padStart(2,'0') + '/' + dt.getFullYear();
-
-            document.getElementById('trocaAtual').innerHTML = `
-                ${avatarHtml(ev.sonoplasta)}
-                <div class="ta-info">
-                    <div class="ta-nome">${escapeHtml(ev.sonoplasta)}</div>
-                    <div class="ta-det">${dataFmt} • ${escapeHtml(ev.evento || 'Evento')}</div>
-                </div>
-            `;
-
-            // Preencher select sem o sonoplasta atual
-            const ids = Object.keys(sonoplastas);
-            const ordenados = ids.sort((a, b) => sonoplastas[a].nome.localeCompare(sonoplastas[b].nome, 'pt-BR'));
-            const opcoes = ordenados
-                .filter(sid => normalizarNome(sonoplastas[sid].nome) !== normalizarNome(ev.sonoplasta))
-                .map(sid => `<option value="${escapeHtml(sonoplastas[sid].nome)}">${escapeHtml(sonoplastas[sid].nome)}</option>`)
-                .join('');
-
-            document.getElementById('selectTroca').innerHTML =
-                '<option value="">Selecione...</option>' + opcoes;
-
-            document.getElementById('modalTroca').classList.add('show');
-        }
-
-        function fecharTroca() {
-            trocaEventoId = null;
-            document.getElementById('modalTroca').classList.remove('show');
-        }
-
-        function confirmarTroca() {
-            const novoNome = document.getElementById('selectTroca').value;
-            if (!novoNome) { alert('Selecione o novo sonoplasta!'); return; }
-            if (!trocaEventoId || !escala[trocaEventoId]) { fecharTroca(); return; }
-
-            const antigo = escala[trocaEventoId].sonoplasta;
-
-            escalaRef.child(trocaEventoId).update({
-                sonoplasta: novoNome,
-                trocaDe: antigo,
-                trocaEm: new Date().toISOString()
-            }).then(() => {
-                fecharTroca();
-            }).catch(err => alert('Erro ao trocar: ' + err.message));
-        }
-
-        // ================== CALENDÁRIO EM GRADE ==================
-        function montarFiltros() {
-            const selMes = document.getElementById('filtroMes');
-            const selAno = document.getElementById('filtroAno');
-            const hoje = new Date();
-
-            selMes.innerHTML = nomesMeses.map((m, i) => `<option value="${i}">${m}</option>`).join('');
-            selMes.value = hoje.getMonth();
-
-            const anoAtual = hoje.getFullYear();
-            let anosHtml = '';
-            for (let a = anoAtual - 1; a <= anoAtual + 2; a++) {
-                anosHtml += `<option value="${a}">${a}</option>`;
-            }
-            selAno.innerHTML = anosHtml;
-            selAno.value = anoAtual;
-        }
-
-        function renderizarMes() {
-            const tbody = document.getElementById('calBody');
-            const statsEl = document.getElementById('monthStats');
-            if (!tbody) return;
-
-            const mes = parseInt(document.getElementById('filtroMes').value);
-            const ano = parseInt(document.getElementById('filtroAno').value);
-
-            const diasNoMes = new Date(ano, mes + 1, 0).getDate();
-            const primeiroDW = new Date(ano, mes, 1).getDay(); // 0=Dom
-            const hoje = new Date();
-            const hojeStr = `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}-${String(hoje.getDate()).padStart(2,'0')}`;
-
-            // Agrupar eventos por data
-            const porData = {};
-            Object.keys(escala).forEach(id => {
-                const ev = escala[id];
-                if (!porData[ev.data]) porData[ev.data] = [];
-                porData[ev.data].push({ id, ...ev });
-            });
-
-            let totalEventos = 0;
-            let diasComEscala = 0;
-            const sonosDoMes = new Set();
-
-            let html = '';
-            let dia = 1;
-            const totalCelulas = Math.ceil((primeiroDW + diasNoMes) / 7) * 7;
-
-            for (let c = 0; c < totalCelulas; c++) {
-                if (c % 7 === 0) html += '<tr>';
-
-                const dw = c % 7;
-                const ehFimDeSemana = (dw === 0 || dw === 6);
-
-                if (c < primeiroDW || dia > diasNoMes) {
-                    html += `<td class="outside"></td>`;
-                } else {
-                    const dataStr = `${ano}-${String(mes+1).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
-                    const eventos = (porData[dataStr] || []).sort((a,b) => (a.evento||'').localeCompare(b.evento||''));
-                    const ehHoje = (dataStr === hojeStr);
-
-                    if (eventos.length) {
-                        diasComEscala++;
-                        totalEventos += eventos.length;
-                        eventos.forEach(e => sonosDoMes.add(e.sonoplasta));
-                    }
-
-                    const eventosHtml = eventos.map(ev => `
-                        <div class="cal-event">
-                            ${ehAdmin ? `
-                                <button class="del" title="Remover" onclick="removerEvento('${ev.id}')"><i class="fas fa-times"></i></button>
-                                <button class="swap" title="Trocar sonoplasta" onclick="abrirTroca('${ev.id}')"><i class="fas fa-right-left"></i></button>
-                            ` : ''}
-                            <div class="foto-wrap">${avatarHtml(ev.sonoplasta)}</div>
-                            <div class="ev-nome">${escapeHtml(ev.sonoplasta)}</div>
-                            <div class="ev-tipo">${escapeHtml(ev.evento || 'Evento')}</div>
-                        </div>
-                    `).join('');
-
-                    const classes = [
-                        eventos.length ? 'has-event' : '',
-                        ehFimDeSemana ? 'weekend-cell' : '',
-                        ehHoje ? 'today' : ''
-                    ].filter(Boolean).join(' ');
-
-                    html += `
-                        <td class="${classes}">
-                            <div class="cell-daynum">${dia}</div>
-                            ${eventosHtml}
-                        </td>
-                    `;
-                    dia++;
-                }
-
-                if (c % 7 === 6) html += '</tr>';
-            }
-
-            tbody.innerHTML = html;
-
-            statsEl.innerHTML = `
-                <div class="stat-card">
-                    <div class="label">Dias com escala</div>
-                    <div class="value">${diasComEscala}</div>
-                </div>
-                <div class="stat-card">
-                    <div class="label">Total de eventos</div>
-                    <div class="value">${totalEventos}</div>
-                </div>
-                <div class="stat-card">
-                    <div class="label">Sonoplastas no mês</div>
-                    <div class="value">${sonosDoMes.size}</div>
-                </div>
-            `;
-        }
-
-        // ================== RANKING ==================
-        function atalhoRanking(tipo) {
-            const hoje = new Date();
-            const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-
-            if (tipo === 'mes') {
-                document.getElementById('rankInicio').value = fmt(new Date(hoje.getFullYear(), hoje.getMonth(), 1));
-                document.getElementById('rankFim').value = fmt(new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0));
-            } else if (tipo === 'ano') {
-                document.getElementById('rankInicio').value = `${hoje.getFullYear()}-01-01`;
-                document.getElementById('rankFim').value = `${hoje.getFullYear()}-12-31`;
-            } else {
-                document.getElementById('rankInicio').value = '';
-                document.getElementById('rankFim').value = '';
-            }
-            renderizarRanking();
-        }
-
-        function renderizarRanking() {
-            const podiumEl = document.getElementById('podium');
-            const listEl = document.getElementById('rankList');
-            if (!podiumEl) return;
-
-            const inicio = document.getElementById('rankInicio').value;
-            const fim = document.getElementById('rankFim').value;
-
-            // Contar escalações por sonoplasta dentro do período
-            const contagem = {};
-            Object.values(escala).forEach(ev => {
-                if (!ev.data || !ev.sonoplasta) return;
-                if (inicio && ev.data < inicio) return;
-                if (fim && ev.data > fim) return;
-                contagem[ev.sonoplasta] = (contagem[ev.sonoplasta] || 0) + 1;
-            });
-
-            const ranking = Object.keys(contagem)
-                .map(nome => ({ nome, total: contagem[nome] }))
-                .sort((a, b) => b.total - a.total || a.nome.localeCompare(b.nome, 'pt-BR'));
-
-            if (ranking.length === 0) {
-                podiumEl.innerHTML = '';
-                listEl.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fas fa-trophy"></i>
-                        Nenhuma escalação encontrada nesse período
-                    </div>`;
-                return;
-            }
-
-            // Pódio (top 3) — ordem visual: 2º, 1º, 3º
-            const medalhas = ['🥇', '🥈', '🥉'];
-            const top3 = ranking.slice(0, 3);
-            const ordemVisual = [];
-            if (top3[1]) ordemVisual.push({ ...top3[1], pos: 2 });
-            if (top3[0]) ordemVisual.push({ ...top3[0], pos: 1 });
-            if (top3[2]) ordemVisual.push({ ...top3[2], pos: 3 });
-
-            podiumEl.innerHTML = ordemVisual.map(p => `
-                <div class="podium-col p${p.pos}">
-                    <div class="medal">${medalhas[p.pos - 1]}</div>
-                    ${avatarHtml(p.nome)}
-                    <div class="p-nome">${escapeHtml(p.nome)}</div>
-                    <div class="p-base">
-                        <div class="p-count">${p.total}</div>
-                        <div class="p-label">${p.total === 1 ? 'escalação' : 'escalações'}</div>
-                    </div>
-                </div>
-            `).join('');
-
-            // Lista completa
-            const max = ranking[0].total;
-            listEl.innerHTML = ranking.map((r, i) => `
-                <div class="rank-item">
-                    <div class="pos">${i + 1}º</div>
-                    ${avatarHtml(r.nome)}
-                    <div class="r-info">
-                        <div class="r-nome">${escapeHtml(r.nome)}</div>
-                        <div class="r-bar-bg"><div class="r-bar" style="width:${Math.round(r.total / max * 100)}%"></div></div>
-                    </div>
-                    <div class="r-count">${r.total}<small>${r.total === 1 ? 'escalação' : 'escalações'}</small></div>
-                </div>
-            `).join('');
-        }
-
-        // ================== UTIL ==================
-        function escapeHtml(str) {
-            return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-        }
-
-        // ================== INIT ==================
-        montarFiltros();
-        renderizarMes();
-        atualizarUIAdmin();
-        carregarFotos();
-        verificarEntrada();
-
-        const hj = new Date();
-        document.getElementById('dataEscala').value =
-            `${hj.getFullYear()}-${String(hj.getMonth()+1).padStart(2,'0')}-${String(hj.getDate()).padStart(2,'0')}`;
-        atualizarPreview();
-        atalhoRanking('mes');
-    </script>
+  </aside>
+  <main>
+    <section class="pg" id="pg-inicio"><div class="heroi" id="heroi"><div class="txt" id="heroiTxt"></div></div>
+      <div class="duas"><div class="painel"><h3>Próximas escalas</h3><div id="proximas"></div></div>
+      <div class="painel"><h3>Minha escala</h3><div id="minha"></div></div></div></section>
+    <section class="pg" id="pg-escala"></section>
+    <section class="pg" id="pg-ranking"></section>
+    <section class="pg" id="pg-montar"></section>
+    <section class="pg" id="pg-equipe"></section>
+  </main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+// ================== CONFIGURAÇÕES ==================
+const SENHA_ADMIN = "liberdade2026"; // <<< TROQUE A SENHA AQUI
+
+// Planilha publicada em CSV (colunas NOME e FOTO)
+const PLANILHA_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTl1OYbuv6NtiWvmOPRj26QT8Y5RpMQeaFq6B2YzIgV70GnIAxkLeCGJJnFtERO6l0vRsKtk_jGH2Rx/pub?gid=115075574&single=true&output=csv";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyAMYMp2Vn9ZI98ypQbi1KyoHWc4J4xrgn4",
+    authDomain: "sonoplastia-escala.firebaseapp.com",
+    databaseURL: "https://sonoplastia-escala-default-rtdb.firebaseio.com",
+    projectId: "sonoplastia-escala",
+    storageBucket: "sonoplastia-escala.firebasestorage.app",
+    messagingSenderId: "33184332982",
+    appId: "1:33184332982:web:2c86445488eff96209fa17",
+    measurementId: "G-2P231T12HM"
+};
+
+// ================== CENA 3D: o som ergue a igreja ==================
+// WebGL puro, sem biblioteca. Cada coluna é uma barra de equalizador.
+const CALMO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const Cena = (() => {
+  const cv = document.createElement('canvas'); cv.className = 'cena'; cv.setAttribute('aria-hidden', 'true');
+  const gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+  const api = { ok: !!gl, alvo: 0, amp: 0, entrar: 0, modo: 'abertura', montar, ligar, desligar, desenhar: () => {} };
+  let casa = null, raf = 0, ultimo = 0, t = 0, escalaRes = 1, lentos = 0;
+
+  function montar(el, modo) { casa = el; api.modo = modo; el.prepend(cv); medir(); }
+  function medir() {
+    if (!casa) return;
+    const r = casa.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.75) * escalaRes;
+    const w = Math.max(2, Math.round(r.width * d)), h = Math.max(2, Math.round(r.height * d));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  }
+  function ligar() { if (!raf && gl) { ultimo = performance.now(); raf = requestAnimationFrame(laco); } }
+  function desligar() { cancelAnimationFrame(raf); raf = 0; }
+  function laco(agora) {
+    raf = requestAnimationFrame(laco);
+    if (document.hidden) { ultimo = agora; return; }
+    const bruto = agora - ultimo;
+    if (api.modo === 'heroi' && bruto < 30) return;          // 30 qps no painel poupa bateria
+    ultimo = agora;
+    const dt = Math.min(bruto, 60) / 1000;
+    if (!CALMO) t += dt;
+    api.amp += (api.alvo - api.amp) * (1 - Math.exp(-dt * 5));
+    // aparelho lento: reduz a resolução em vez de engasgar
+    lentos = bruto > 40 ? lentos + 1 : Math.max(0, lentos - 1);
+    if (lentos > 20 && escalaRes > .5) { escalaRes *= .75; lentos = 0; }
+    medir(); api.desenhar();
+  }
+  if (!gl) return api;
+
+  const VS = `#version 300 es
+  layout(location=0) in vec3 aP; layout(location=1) in vec3 aN;
+  layout(location=2) in vec4 aI;   // x, z, base, altura
+  layout(location=3) in vec3 aK;   // tipo, sorteio, largura
+  uniform mat4 uVP; uniform float uT,uA; uniform vec3 uCam;
+  out vec3 vW; out vec3 vN; out vec4 vD;
+  void main(){
+    float d=length(aI.xy-vec2(0.,-2.));
+    float onda=pow(.5+.5*sin(d*.40-uT*2.3),4.)*exp(-d*.021);
+    float ruido=.5+.5*sin(aI.x*.7+uT*1.9)*sin(aI.y*.6-uT*1.4+aK.y*3.);
+    float a=.34+uA*.66;
+    float chao=.35+a*(onda*6.2+ruido*.9*exp(-d*.03));
+    float k=smoothstep(aK.y*.34,aK.y*.34+.62,uA);
+    float pulo=sin(uT*7.+aK.y*40.)*(1.-k)*uA*3.;
+    float base=0.,h=chao;
+    if(aK.x>.5){h=mix(chao,aI.w,k)+max(0.,pulo);}
+    if(aK.x>1.5){base=aI.z*k;h=aI.w*k;}
+    vec3 p=vec3(aI.x+aP.x*aK.z,base+aP.y*h,aI.y+aP.z*aK.z);
+    vW=p;vN=aN;vD=vec4(aK.x,onda*a,k,h+base);
+    gl_Position=uVP*vec4(p,1.);
+  }`;
+  const FS = `#version 300 es
+  precision highp float; in vec3 vW; in vec3 vN; in vec4 vD; uniform float uT,uA; uniform vec3 uCam; out vec4 o;
+  float arco(vec2 q,float w,float h){ // janela em arco
+    float r=step(abs(q.x),w)*step(0.,q.y)*step(q.y,h);
+    return max(r,step(length(q-vec2(0.,h)),w));
+  }
+  void main(){
+    vec3 violeta=vec3(.42,.35,1.),lamp=vec3(1.,.66,.25),fundo=vec3(.10,.07,.26);
+    float topo=step(.5,vN.y), dist=length(vW-uCam);
+    float seg=mix(smoothstep(.10,.2,fract(vW.y*1.15)),1.,topo);
+    float luz=.34+.66*max(0.,dot(vN,normalize(vec3(.55,.55,.62))));
+    vec3 c;
+    float b=clamp(vD.y*1.7,0.,1.);
+    vec3 solo=mix(vec3(.13,.095,.34),violeta*.95,b)*luz;
+    solo+=lamp*pow(b,3.)*(topo*.8+.35);
+    if(vD.x<.5){
+      c=solo;//mix(vec3(.13,.095,.34),violeta*.95,b)*luz;
+      // luz que sai pela porta e se espalha no chão
+      float frente=exp(-length((vW.xz-vec2(0.,23.))*vec2(.22,.10)));
+      c+=lamp*frente*1.1*vD.z*uA;
+      c*=mix(.45,1.,seg);
+    }else{
+      float y=clamp(vW.y/50.,0.,1.);
+      c=mix(vec3(.24,.18,.62),vec3(.72,.62,1.),y)*luz;
+      c+=vec3(.35,.25,.9)*topo*.22;
+      c*=mix(.5,1.,seg);
+      float j=0.;
+      if(abs(vN.x)>.5){
+        float z=mod(vW.z+22.,5.)-2.5;
+        if(abs(vW.x)<10.&&vW.z<7.) j=arco(vec2(z,vW.y-9.),.8,1.6);
+        if(abs(vW.x)>=10.&&vW.z<7.) j=arco(vec2(z,vW.y-2.),.9,2.4);
+        if(vW.z>8.) j=max(j,arco(vec2(vW.z-12.,vW.y-22.),1.1,3.6));
+      }
+      if(vN.z>.5){
+        if(vW.z>15.){ j=arco(vec2(vW.x,vW.y),2.,5.);
+          j=max(j,step(length(vec2(vW.x,vW.y-14.)),2.4)*step(.28,length(vec2(vW.x,vW.y-14.)))*step(.13,abs(sin(atan(vW.y-14.,vW.x)*4.))));
+          j=max(j,arco(vec2(vW.x,vW.y-22.),1.1,3.6)); }
+        else j=arco(vec2(abs(vW.x)-7.,vW.y-3.),.9,4.);
+      }
+      float pisca=.93+.07*sin(uT*3.+vW.z);
+      c=mix(c,vec3(1.35,.86,.38)*pisca*mix(.82,1.,seg),j*smoothstep(.45,1.,vD.z));
+      if(vD.x>1.5) c=vec3(1.5,1.1,.6)*vD.z+.1;                    // cruz acesa
+      c=mix(c,violeta*1.1+lamp*.35,(1.-vD.z)*uA*.55);
+      c=mix(solo*mix(.45,1.,seg),c,smoothstep(0.,.3,vD.z));              // brilha enquanto sobe
+    }
+    float f=1.-exp(-pow(dist*.0070,3.4)); float a=1.-f;
+    a*=1.-smoothstep(44.,56.,length(vW.xz));
+    o=vec4(c*a,a);
+  }`;
+  const PV = `#version 300 es
+  layout(location=0) in vec4 aQ; uniform mat4 uVP; uniform float uT,uA,uPx; out float vB; out float vS;
+  void main(){ vec3 p; float s;
+    if(aQ.w<0.){ p=aQ.xyz; p.y*=smoothstep(.3,1.,uA); s=-aQ.w; vB=.34*smoothstep(.55,1.,uA); vS=1.; }
+    else { float v=fract(aQ.w+uT*.035*(1.+aQ.x*.5)); float an=aQ.y*6.283+uT*.08; float r=8.+aQ.z*38.;
+      p=vec3(cos(an)*r,v*56.,sin(an)*r); s=.42+aQ.x*.5; vB=sin(v*3.1416)*uA*.75; vS=0.; }
+    gl_Position=uVP*vec4(p,1.); gl_PointSize=min(uPx*s/gl_Position.w,640.); }`;
+  const PF = `#version 300 es
+  precision highp float; in float vB; in float vS; out vec4 o;
+  void main(){ float d=length(gl_PointCoord-.5)*2.; float g=pow(max(0.,1.-d),mix(1.6,2.6,vS));
+    o=vec4(vec3(1.,.70,.34)*g*vB,0.); }`;
+  const prog = (v, f) => { const p = gl.createProgram();
+    for (const [tp, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(tp); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); }
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p) || 'shader');
+    return { p, u: n => gl.getUniformLocation(p, n) }; };
+  let A, B;
+  try { A = prog(VS, FS); B = prog(PV, PF); } catch (e) { console.warn('Cena 3D indisponível:', e); api.ok = false; cv.hidden = true; ligar = () => {}; api.ligar = () => {}; return api; }
+
+  // cubo (sem a face de baixo)
+  const V = []; const face = (n, q) => [0, 1, 2, 0, 2, 3].forEach(i => V.push(...q[i], ...n));
+  face([0,1,0], [[-.5,1,.5],[.5,1,.5],[.5,1,-.5],[-.5,1,-.5]]);
+  face([0,0,1], [[-.5,0,.5],[.5,0,.5],[.5,1,.5],[-.5,1,.5]]);
+  face([0,0,-1],[[.5,0,-.5],[-.5,0,-.5],[-.5,1,-.5],[.5,1,-.5]]);
+  face([1,0,0], [[.5,0,.5],[.5,0,-.5],[.5,1,-.5],[.5,1,.5]]);
+  face([-1,0,0],[[-.5,0,-.5],[-.5,0,.5],[-.5,1,.5],[-.5,1,-.5]]);
+
+  // planta da igreja: altura de cada ponto (0 = fora)
+  const planta = (x, z) => {
+    const ax = Math.abs(x), tz = Math.abs(z - 12); let h = 0;
+    if (ax < 9 && z > -22 && z < 9) h = 13 + (1 - ax / 9) * 9;                       // nave
+    else if (ax < 13 && z > -20 && z < 6) h = 6.5 + (13 - ax) * .55;                 // laterais
+    if (ax >= 9 && ax < 14 && z > -21 && z < 7 && ((z + 22) % 5) < .8) h = Math.max(h, 9.4 - (ax - 9) * .7); // contrafortes
+    if (ax < 4 && tz < 4) { const m = Math.max(ax, tz);                              // torre e agulha
+      h = 30; if (m < 3.4) h = 30.5 + (1 - m / 3.4) * 20; if (ax > 3.2 && tz > 3.2) h = 34; }
+    return h; };
+  const I = [], inst = (x, z, b, h, k, l) => I.push(x, z, b, h, k, Math.random(), l);
+  const R = innerWidth < 700 ? 46 : 56;
+  for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) if (x*x + z*z < R*R && !planta(x, z)) inst(x, z, 0, 0, 0, .8);
+  for (let x = -14.25; x < 14.5; x += .5) for (let z = -22.25; z < 16.5; z += .5) { const h = planta(x, z); if (h) inst(x, z, 0, h, 1, .5); }
+  inst(0, 12, 49, 8, 2, .75); inst(-1.15, 12, 53.6, .85, 2, .8); inst(1.15, 12, 53.6, .85, 2, .8); inst(-1.9, 12, 53.6, .85, 2, .75); inst(1.9, 12, 53.6, .85, 2, .75);
+  const nI = I.length / 7, nV = V.length / 6;
+  const buf = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW); };
+  const va = gl.createVertexArray(); gl.bindVertexArray(va); buf(V);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+  buf(I);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 28, 0); gl.vertexAttribDivisor(2, 1);
+  gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 3, gl.FLOAT, false, 28, 16); gl.vertexAttribDivisor(3, 1);
+  const Q = [0, 54, 12, -26, 0, 5, 18, -24, 0, 24, 16, -13]; for (let i = 0; i < 260; i++) Q.push(Math.random(), Math.random(), Math.random(), Math.random());
+  const vb = gl.createVertexArray(); gl.bindVertexArray(vb); buf(Q); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
+
+  const mul = (a, b) => { const r = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) r[j*4+i] += a[k*4+i] * b[j*4+k]; return r; };
+  const mix = (a, b, k) => a + (b - a) * k, sm = x => (x = Math.max(0, Math.min(1, x))) * x * (3 - 2 * x);
+  function camera() {
+    const as = cv.width / cv.height, a = sm(api.amp), e = api.entrar, heroi = api.modo === 'heroi', pe = as < .9;
+    let ang = mix(.12, .62, a) + Math.sin(t * .16) * .22, raio = mix(54, heroi ? 104 : 106, a) * (pe ? 1.3 : 1), alt = mix(17, 25, a), ty = mix(3, 28.5, a);
+    const ex = e * e * (3 - 2 * e); ang = mix(ang, 0, sm(e * 1.7));
+    let cx = Math.sin(ang) * raio, cz = Math.cos(ang) * raio;
+    const zf = Math.pow(e, 2.2); cx = mix(cx, 0, ex); cz = mix(cz, 15, zf); alt = mix(alt, 3.4, ex); ty = mix(ty, 3.4, ex);
+    const sx = (heroi ? (pe ? 0 : .42) : (pe ? 0 : .27)) * (1 - ex), sy = (heroi ? (pe ? .38 : 0) : (pe ? -.1 : 0)) * a * (1 - ex);
+    const f = 1 / Math.tan(.335), n = .5, l = 260, P = new Float32Array([f/as,0,0,0, 0,f,0,0, -sx,-sy,(l+n)/(n-l),-1, 0,0,2*l*n/(n-l),0]);
+    const C = [cx, alt, cz]; let F = [-cx, ty - alt, -cz - e * 8]; const m = Math.hypot(...F); F = F.map(v => v / m);
+    let S = [-F[2], 0, F[0]]; const q = Math.hypot(...S); S = S.map(v => v / q);
+    const U = [S[1]*F[2]-S[2]*F[1], S[2]*F[0]-S[0]*F[2], S[0]*F[1]-S[1]*F[0]], d = (v) => -(v[0]*C[0]+v[1]*C[1]+v[2]*C[2]);
+    return { vp: mul(P, new Float32Array([S[0],U[0],-F[0],0, S[1],U[1],-F[1],0, S[2],U[2],-F[2],0, d(S),d(U),-d(F),1])), C, f };
+  }
+  api.desenhar = () => {
+    const { vp, C, f } = camera(), a = api.amp;
+    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.enable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    gl.useProgram(A.p); gl.uniformMatrix4fv(A.u('uVP'), false, vp); gl.uniform1f(A.u('uT'), t); gl.uniform1f(A.u('uA'), a); gl.uniform3fv(A.u('uCam'), C);
+    gl.bindVertexArray(va); gl.drawArraysInstanced(gl.TRIANGLES, 0, nV, nI);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
+    gl.useProgram(B.p); gl.uniformMatrix4fv(B.u('uVP'), false, vp); gl.uniform1f(B.u('uT'), t); gl.uniform1f(B.u('uA'), a); gl.uniform1f(B.u('uPx'), cv.height * f * .5);
+    gl.bindVertexArray(vb); gl.drawArrays(gl.POINTS, 0, Q.length / 4); gl.depthMask(true);
+  };
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); desligar(); cv.hidden = true; });
+  addEventListener('resize', medir);
+  return api;
+})();
+
+// ================== SOM DA ABERTURA (sintetizado, sem arquivo) ==================
+const Som = (() => {
+  let c, mestre, filtro, ativo = true; try { ativo = localStorage.getItem('sonoSom') !== '0'; } catch {}
+  const api = {
+    get ativo() { return ativo; },
+    alternar() { ativo = !ativo; try { localStorage.setItem('sonoSom', ativo ? '1' : '0'); } catch {} if (!ativo) api.fim(.2); return ativo; },
+    iniciar() {
+      if (c || !ativo) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      c = new AC(); c.resume(); mestre = c.createGain(); mestre.gain.value = 0; filtro = c.createBiquadFilter(); filtro.type = 'lowpass'; filtro.frequency.value = 180;
+      const n = c.sampleRate * 3, ir = c.createBuffer(2, n, c.sampleRate);
+      for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); }
+      const rev = c.createConvolver(); rev.buffer = ir; const seco = c.createGain(); seco.gain.value = .5; const comp = c.createDynamicsCompressor();
+      filtro.connect(seco).connect(mestre); filtro.connect(rev).connect(mestre); mestre.connect(comp).connect(c.destination);
+      [73.42, 110, 146.83, 220, 293.66, 369.99, 440].forEach((f, i) => [-5, 6].forEach(det => { const o = c.createOscillator(), g = c.createGain(); o.type = i < 2 ? 'triangle' : 'sawtooth'; o.frequency.value = f; o.detune.value = det; g.gain.value = .13 / (1 + i * .45); o.connect(g).connect(filtro); o.start(); }));
+    },
+    nivel(v) { if (!c || !ativo) return; mestre.gain.setTargetAtTime(v * .3, c.currentTime, .12); filtro.frequency.setTargetAtTime(180 + v * v * 3600, c.currentTime, .12); },
+    fim(s = 2.6) { if (!c) return; const x = c; c = null; mestre.gain.cancelScheduledValues(x.currentTime); mestre.gain.setTargetAtTime(0, x.currentTime, s / 4); setTimeout(() => x.close(), s * 1500); }
+  };
+  return api;
+})();
+
+// ================== ESTADO E UTILITÁRIOS ==================
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const guarda = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
+const le = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+const sess = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch { return null; } };
+const DIA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], DIAG = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+const MES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const FORTE = [0, 3, 6]; // dias de culto: domingo, quarta e sábado
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = n => String(n || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const p2 = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const D = s => new Date(s + 'T00:00:00');
+const mais = (s, n) => { const d = D(s); d.setDate(d.getDate() + n); return iso(d); };
+const hoje = () => iso(new Date());
+const falta = s => Math.round((D(s) - D(hoje())) / 864e5);
+const faltaTxt = s => { const n = falta(s); return n === 0 ? 'hoje' : n === 1 ? 'amanhã' : `em ${n} dias`; };
+const curta = s => { const d = D(s); return `${p2(d.getDate())}/${p2(d.getMonth() + 1)}`; };
+const longa = s => { const d = D(s); return `${DIAG[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()].toLowerCase()}`; };
+const pl = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+const ico = n => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+const segunda = s => { const w = D(s).getDay(); return mais(s, w === 0 ? -6 : 1 - w); };
+
+const agora = new Date();
+const S = {
+  escala: {}, sono: {}, fotos: {}, pronto: false, falhou: false,
+  admin: sess('sonoAdmin') === '1', pg: '', destino: '',
+  mes: agora.getMonth(), ano: agora.getFullYear(), foco: '', eu: le('sonoEu'),
+  rk: 'mes', ini: '', fim: '', solo: '',
+  aba: 'um', modo: 'normal', data: hoje(), quem: '', evento: '',
+  rod: { ini: '', fim: '', gente: [], dias: [3, 6, 0], por: 'semana', evento: 'Culto', pular: true }
+};
+{ const s = segunda(mais(hoje(), 7)); S.rod.ini = s; S.rod.fim = mais(s, 7 * 12 - 1); }
+
+const lista = () => Object.entries(S.escala).filter(([, e]) => e && e.data && e.sonoplasta).map(([id, e]) => ({ id, ...e }))
+  .sort((a, b) => a.data.localeCompare(b.data) || (a.evento || '').localeCompare(b.evento || ''));
+const nomes = () => Object.values(S.sono).filter(s => s && s.nome).map(s => s.nome).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+// cada pessoa tem sempre a mesma cor
+const CORES = ['#A79BFF', '#FFB44A', '#5BE0AE', '#FF9AA8', '#6CC8FF', '#F2D45C', '#E79BFF', '#9BD86B', '#FF9E6B', '#8FB4FF'];
+const cor = n => { const t = nomes().map(norm), i = t.indexOf(norm(n)); if (i >= 0) return CORES[i % CORES.length]; let h = 0; for (const c of norm(n)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return CORES[h % CORES.length]; };
+const iniciais = n => String(n || '?').trim().split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase();
+const av = n => { const u = S.fotos[norm(n)]; return `<span class="av" style="--c:${cor(n)}" aria-hidden="true">${esc(iniciais(n))}${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span>`; };
+document.addEventListener('error', e => { if (e.target.matches?.('.av img')) e.target.remove(); }, true); // foto quebrada: ficam as iniciais
+
+// ================== AVISOS E DIÁLOGO ==================
+let tT;
+function toast(msg, desfazer) {
+  const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span>`; t.style.paddingRight = desfazer ? '' : '20px';
+  if (desfazer) { const b = document.createElement('button'); b.textContent = 'Desfazer'; b.onclick = () => { t.classList.remove('v'); desfazer(); }; t.append(b); }
+  t.classList.add('v'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('v'), desfazer ? 8000 : 4000);
+}
+const erro = e => toast('Não foi salvo: ' + (e?.message || 'verifique a internet') + '. Tente de novo.');
+const dlg = $('#dlg');
+function abrir(html) { dlg.innerHTML = `<button class="bt q x" data-act="fechar" aria-label="Fechar">${ico('x')}</button>${html}`; if (!dlg.open) dlg.showModal(); }
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => { S.dia = ''; });
+function confirmar(titulo, texto, botao, fn) {
+  abrir(`<h3>${esc(titulo)}</h3><p class="sub">${esc(texto)}</p><div class="rod"><button class="bt" data-act="fechar">Cancelar</button><button class="bt perigo" id="ok">${esc(botao)}</button></div>`);
+  $('#ok').onclick = () => { dlg.close(); fn(); };
+}
+
+// ================== FIREBASE ==================
+let refE, refS;
+function conectar() {
+  try {
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database(); refE = db.ref('escala'); refS = db.ref('sonoplastas');
+    db.ref('.info/connected').on('value', s => { const on = s.val() === true; document.body.classList.toggle('on', on); $$('.lig span').forEach(x => x.textContent = on ? 'Sincronizado' : 'Sem conexão'); });
+    const falha = e => { S.falhou = true; console.error(e); pintar(); };
+    refE.on('value', s => { S.escala = s.val() || {}; S.pronto = true; S.falhou = false; pintar(); }, falha);
+    refS.on('value', s => { S.sono = s.val() || {}; pintar(); }, falha);
+  } catch (e) { S.falhou = true; $$('.lig span').forEach(x => x.textContent = 'Sem conexão'); console.error(e); }
+  setTimeout(() => { if (!S.pronto) { S.falhou = true; pintar(); } }, 9000);
+}
+const semBanco = () => { if (refE) return false; toast('Sem conexão com o banco de dados. Verifique a internet e recarregue.'); return true; };
+const espera = () => S.falhou && !S.pronto ? 'Não foi possível carregar a escala. Verifique a internet e recarregue a página.' : 'Carregando a escala…';
+function gravar(itens) { // [{data, sonoplasta, evento}] → chaves criadas
+  const up = {}; itens.forEach(i => { up[refE.push().key] = { ...i, timestamp: new Date().toISOString() }; });
+  return refE.update(up).then(() => Object.keys(up));
+}
+const apagar = ks => refE.update(Object.fromEntries(ks.map(k => [k, null]))).then(() => toast('Desfeito'), erro);
+
+// ================== FOTOS DA PLANILHA ==================
+function urlFoto(u) {
+  u = String(u || '').trim(); const m = u.match(/drive\.google\.com\/file\/d\/([^\/?]+)/) || u.match(/drive\.google\.com\/(?:open|uc)\?.*id=([^&]+)/);
+  if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w400`;
+  return /^https?:\/\//i.test(u) ? u : '';
+}
+function csv(t) {
+  const R = []; let r = [], c = '', q = false;
+  for (let i = 0; i < t.length; i++) { const x = t[i];
+    if (q) { if (x === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += x; }
+    else if (x === '"') q = true; else if (x === ',') { r.push(c); c = ''; } else if (x === '\n') { r.push(c); R.push(r); r = []; c = ''; } else if (x !== '\r') c += x; }
+  if (c || r.length) { r.push(c); R.push(r); } return R;
+}
+const carregarFotos = () => fetch(PLANILHA_CSV).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => {
+  const R = csv(t); if (R.length < 2) return; const h = R[0].map(norm), a = h.findIndex(x => x.includes('nome')), b = h.findIndex(x => x.includes('foto')); if (a < 0 || b < 0) return;
+  S.fotos = {}; R.slice(1).forEach(r => { if (norm(r[a])) S.fotos[norm(r[a])] = urlFoto(r[b]); }); pintar();
+}).catch(e => console.warn('Fotos da planilha indisponíveis:', e));
+
+// ================== NAVEGAÇÃO ==================
+const TELAS = { inicio: tInicio, escala: tEscala, ranking: tRanking, montar: tMontar, equipe: tEquipe };
+const SO_ADMIN = ['montar', 'equipe'];
+function rota() {
+  let p = location.hash.slice(1); if (!TELAS[p]) p = 'inicio';
+  if (SO_ADMIN.includes(p) && !S.admin) { S.destino = p; history.replaceState(null, '', '#' + (S.pg || 'inicio')); if (!S.pg) mostrar('inicio'); login(); return; }
+  if (p !== S.pg) mostrar(p);
+}
+function animar(fn) { document.startViewTransition && !CALMO && $('#abertura').hidden ? document.startViewTransition(fn) : fn(); }
+function mostrar(p) {
+  const troca = () => {
+    S.pg = p; $$('.pg').forEach(x => x.classList.toggle('at', x.id === 'pg-' + p));
+    $$('nav a').forEach(a => a.hash === '#' + p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    scrollTo(0, 0); TELAS[p](true); cenaNoPainel();
+  };
+  S.pg ? animar(troca) : troca();
+}
+function pintar() { uiAdmin(); if (S.pg) TELAS[S.pg](false); if (S.dia && dlg.open) verDia(S.dia); }
+function uiAdmin() { $$('.so-adm').forEach(b => b.hidden = !S.admin); $$('nav .cad').forEach(c => c.style.display = S.admin ? 'none' : ''); }
+function cenaNoPainel() { if (!$('#abertura').hidden) return; if (S.pg === 'inicio') { Cena.montar($('#heroi'), 'heroi'); Cena.entrar = 0; Cena.alvo = 1; if (CALMO) Cena.amp = 1; Cena.ligar(); } else Cena.desligar(); }
+function login() {
+  abrir(`<h3>Área do administrador</h3><p class="sub">Para montar a escala, trocar pessoas e cadastrar a equipe.</p>
+  <form id="fL"><label class="c" for="senha">Senha</label><input type="password" id="senha" autocomplete="current-password"><p class="erro" id="eL" role="alert"></p><div class="rod"><button class="bt p">Entrar como administrador</button></div></form>`);
+  $('#senha').focus();
+  $('#fL').onsubmit = e => { e.preventDefault();
+    if ($('#senha').value === SENHA_ADMIN) { S.admin = true; sess('sonoAdmin', '1'); dlg.close(); uiAdmin(); toast('Modo administrador ligado'); const d = S.destino || 'montar'; S.destino = ''; location.hash === '#' + d ? rota() : location.hash = d; }
+    else { $('#eL').textContent = 'Senha incorreta. Confira e digite de novo.'; $('#fL').classList.remove('treme'); void $('#fL').offsetWidth; $('#fL').classList.add('treme'); $('#senha').select(); } };
+}
+
+// ================== INÍCIO ==================
+function linha(e) {
+  const d = D(e.data), n = falta(e.data);
+  return `<div class="lin"><div class="dt">${p2(d.getDate())}<small>${DIA[d.getDay()]}, ${MES[d.getMonth()].slice(0, 3).toLowerCase()}</small></div>${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><span class="e">${esc(e.evento || 'Evento')}</span></div><span class="fal ${n < 2 ? 'ja' : ''}">${n < 0 ? '' : faltaTxt(e.data)}</span></div>`;
+}
+function tInicio() {
+  const fut = lista().filter(e => e.data >= hoje()), h = $('#heroiTxt');
+  if (!S.pronto) h.innerHTML = `<h2 class="longo">${S.falhou ? 'Sem conexão' : 'Passagem de som'}</h2><p class="det">${espera()}</p>`;
+  else if (!fut.length) h.innerHTML = `<h2 class="longo">Mesa livre</h2><p class="det">Ninguém está escalado daqui para frente.</p><p style="margin-top:20px"><a class="bt p" style="text-decoration:none" href="#montar">Montar a escala</a></p>`;
+  else {
+    const dia = fut[0].data, ev = fut.filter(e => e.data === dia), g = [...new Set(ev.map(e => e.sonoplasta))], nome = g.join(' e ');
+    h.innerHTML = `<div class="fotos">${g.slice(0, 4).map(av).join('')}</div><div class="quando">${falta(dia) === 0 ? 'Hoje na mesa de som' : g.length > 1 ? 'Próximos na mesa de som' : 'Próximo na mesa de som'}<span class="selo">${faltaTxt(dia)}</span></div>
+    <h2 class="${nome.length > 12 ? 'longo' : ''}">${esc(nome)}</h2><p class="det">${longa(dia)}<br>${esc([...new Set(ev.map(e => e.evento || 'Evento'))].join(', '))}</p>`;
+  }
+  const dia0 = fut[0]?.data, prox = fut.filter(e => e.data !== dia0).slice(0, 7);
+  $('#proximas').innerHTML = prox.length ? prox.map(linha).join('') + `<p style="margin-top:16px"><a class="bt" style="text-decoration:none" href="#escala">Ver o mês inteiro</a></p>` : `<p class="vazio">${S.pronto ? 'Nenhuma outra escala marcada.' : espera()}</p>`;
+  const todos = nomes(), eu = todos.find(n => norm(n) === norm(S.eu)) || '', meus = eu ? fut.filter(e => norm(e.sonoplasta) === norm(eu)) : [];
+  $('#minha').innerHTML = `<label class="c" for="eu">Quem é você?</label><select id="eu"><option value="">Escolha seu nome</option>${todos.map(n => `<option ${n === eu ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>` +
+    (!eu ? `<p class="vazio">Escolha seu nome uma vez. Este aparelho lembra e mostra só os seus dias.</p>` : !meus.length ? `<p class="vazio">Você não está escalado nos próximos dias.</p>` :
+      `<div style="margin-top:12px">${meus.slice(0, 5).map(linha).join('')}</div>${meus.length > 5 ? `<p class="vazio">E mais ${meus.length - 5} depois.</p>` : ''}<button class="bt p" style="width:100%;margin-top:14px" data-act="ics">${ico('cal')}Pôr na agenda do celular</button>`);
+}
+document.addEventListener('change', e => { if (e.target.id === 'eu') { S.eu = e.target.value; guarda('sonoEu', S.eu || undefined); tInicio(); } });
+function baixar(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+function ics() {
+  const x = s => String(s).replace(/[\\;,]/g, '\\$&').replace(/\n/g, ' '), c = s => s.replace(/-/g, ''), ag = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+  const ev = lista().filter(e => e.data >= hoje() && norm(e.sonoplasta) === norm(S.eu));
+  baixar(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sonoplastia Liberdade//PT', ...ev.flatMap(e => ['BEGIN:VEVENT', `UID:${e.id}@sonoplastia`, `DTSTAMP:${ag}`, `DTSTART;VALUE=DATE:${c(e.data)}`, `DTEND;VALUE=DATE:${c(mais(e.data, 1))}`, `SUMMARY:${x('Sonoplastia: ' + (e.evento || 'Evento'))}`, 'LOCATION:Igreja Adventista Liberdade', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Sonoplastia amanhã', 'TRIGGER:-PT6H', 'END:VALARM', 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n')], { type: 'text/calendar' }), 'minha-escala-sonoplastia.ics');
+  toast('Arquivo pronto. Abra para adicionar à agenda.');
+}
+
+// ================== ESCALA (CALENDÁRIO) ==================
+const doMes = () => lista().filter(e => e.data.startsWith(`${S.ano}-${p2(S.mes + 1)}`));
+function tEscala() {
+  const L = lista(), M = doMes(), cont = MES.map((_, i) => L.filter(e => e.data.startsWith(`${S.ano}-${p2(i + 1)}`)).length), mx = Math.max(12, ...cont);
+  const quem = {}; M.forEach(e => quem[e.sonoplasta] = (quem[e.sonoplasta] || 0) + 1);
+  if (S.foco && !quem[S.foco]) S.foco = '';
+  const porDia = {}; M.forEach(e => (porDia[e.data] ??= []).push(e));
+  const n = new Date(S.ano, S.mes + 1, 0).getDate(), w0 = new Date(S.ano, S.mes, 1).getDay(), H = hoje(); let g = '';
+  for (let c = 0; c < Math.ceil((w0 + n) / 7) * 7; c++) {
+    if (c % 7 === 0) g += '<tr>'; const d = c - w0 + 1, f = FORTE.includes(c % 7) ? 'f' : '';
+    if (d < 1 || d > n) g += '<td class="fora"></td>';
+    else { const s = `${S.ano}-${p2(S.mes + 1)}-${p2(d)}`, ev = porDia[s] || [], cl = [f, ev.length ? 'tem' : '', s === H ? 'hoje' : '', S.foco && !ev.some(e => e.sonoplasta === S.foco) ? 'apaga' : ''].join(' ');
+      const dentro = `<span class="n">${d}</span>${ev.map(e => `<div class="ev" style="--c:${cor(e.sonoplasta)}">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><small>${esc(e.evento || 'Evento')}</small></div></div>`).join('')}`;
+      g += `<td class="${cl}">${ev.length || S.admin ? `<button class="dia" data-act="dia" data-d="${s}" aria-label="${longa(s)}${ev.length ? ': ' + esc(ev.map(e => e.sonoplasta).join(', ')) : ', livre'}">${dentro}</button>` : `<div class="dia">${dentro}</div>`}</td>`; }
+    if (c % 7 === 6) g += '</tr>';
+  }
+  $('#pg-escala').innerHTML = `<div class="cab"><div><h2>${MES[S.mes]}</h2><p>${!S.pronto ? espera() : M.length ? `${pl(M.length, 'escala', 'escalas')} em ${pl(Object.keys(porDia).length, 'dia', 'dias')}, com ${pl(Object.keys(quem).length, 'sonoplasta', 'sonoplastas')}.` : 'Ninguém escalado neste mês ainda.'}</p></div>
+    <div class="acoes">${S.mes !== agora.getMonth() || S.ano !== agora.getFullYear() ? '<button class="bt" data-act="mesHoje">Ir para hoje</button>' : ''}<button class="bt" data-act="zap" ${M.length ? '' : 'disabled'}>${ico('zap')}Enviar no WhatsApp</button><button class="bt" data-act="png" ${M.length ? '' : 'disabled'}>${ico('img')}Gerar imagem</button></div></div>
+  <div class="ano"><button class="bt q" data-act="ano" data-n="-1" aria-label="Ano anterior">${ico('esq')}</button><span class="anoN">${S.ano}</span><div class="eq" role="group" aria-label="Meses de ${S.ano}">${MES.map((m, i) => `<button data-act="mes" data-n="${i}" aria-pressed="${i === S.mes}" aria-label="${m}, ${pl(cont[i], 'escala', 'escalas')}"><span class="col"><i style="--h:${cont[i] / mx * 100}"></i></span>${m.slice(0, 3)}</button>`).join('')}</div><button class="bt q" data-act="ano" data-n="1" aria-label="Próximo ano">${ico('dir')}</button></div>
+  <div class="focos"><span class="chip s" style="font-family:var(--disp)">${S.ano}</span>${Object.entries(quem).sort((a, b) => b[1] - a[1]).map(([q, t]) => `<button class="chip" data-act="foco" data-q="${esc(q)}" aria-pressed="${S.foco === q}">${av(q)}${esc(q)}<em>${t}</em></button>`).join('')}</div>
+  <table class="cal"><colgroup>${DIA.map((_, i) => `<col class="${FORTE.includes(i) ? 'f' : ''}">`).join('')}</colgroup><thead><tr>${DIA.map((d, i) => `<th scope="col" class="${FORTE.includes(i) ? 'f' : ''}">${d}</th>`).join('')}</tr></thead><tbody>${g}</tbody></table>
+  <div class="agenda painel">${M.filter(e => !S.foco || e.sonoplasta === S.foco).map(linha).join('') || '<p class="vazio">Sem escalas neste mês.</p>'}</div>`;
+}
+function verDia(s) {
+  S.dia = s; const ev = lista().filter(e => e.data === s);
+  abrir(`<h3>${longa(s)}</h3><p class="sub">${ev.length ? (falta(s) >= 0 ? 'A escala é ' + faltaTxt(s) + '.' : 'Já aconteceu.') : 'Ninguém escalado neste dia.'}</p>
+  ${ev.map(e => `<div class="item">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><small>${esc(e.evento || 'Evento')}${e.trocaDe ? `, no lugar de ${esc(e.trocaDe)}` : ''}</small></div>${S.admin ? `<button class="bt q" data-act="trocar" data-id="${esc(e.id)}" aria-label="Trocar ${esc(e.sonoplasta)}">${ico('troca')}</button><button class="bt q" data-act="tirar" data-id="${esc(e.id)}" aria-label="Remover ${esc(e.sonoplasta)}">${ico('lixo')}</button>` : ''}</div>`).join('')}
+  ${S.admin ? `<div class="rod"><button class="bt p" data-act="escalarDia" data-d="${s}">Escalar alguém neste dia</button></div>` : ''}`);
+}
+function trocar(id) {
+  const e = S.escala[id]; if (!e) return; S.dia = '';
+  abrir(`<h3>Quem entra no lugar?</h3><p class="sub">${esc(e.sonoplasta)} sai de ${longa(e.data).toLowerCase()}. O evento continua o mesmo.</p><div class="gente">${nomes().filter(n => norm(n) !== norm(e.sonoplasta)).map(n => `<button class="chip" data-novo="${esc(n)}">${av(n)}${esc(n)}</button>`).join('') || '<p class="vazio">Cadastre outra pessoa na Equipe primeiro.</p>'}</div>`);
+  dlg.querySelectorAll('[data-novo]').forEach(b => b.onclick = () => { const antes = { sonoplasta: e.sonoplasta, trocaDe: e.trocaDe ?? null, trocaEm: e.trocaEm ?? null }; dlg.close();
+    refE.child(id).update({ sonoplasta: b.dataset.novo, trocaDe: e.sonoplasta, trocaEm: new Date().toISOString() }).then(() => toast(`${b.dataset.novo} entra no lugar de ${e.sonoplasta}`, () => refE.child(id).update(antes).catch(erro)), erro); });
+}
+function tirar(id) { const e = S.escala[id]; if (!e) return; dlg.close(); refE.child(id).remove().then(() => toast(`${e.sonoplasta} saiu de ${curta(e.data)}`, () => refE.child(id).set(e).catch(erro)), erro); }
+function zap() {
+  const t = `*Escala de Sonoplastia*\n*${MES[S.mes]} de ${S.ano}*\n\n` + doMes().map(e => `${DIA[D(e.data).getDay()]} ${curta(e.data)}: *${e.sonoplasta}* (${e.evento || 'Evento'})`).join('\n') + '\n\nNão vai poder em algum dia? Avise com antecedência.';
+  open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
+}
+async function png() {
+  const M = doMes(), C2 = M.length > 11, nl = C2 ? Math.ceil(M.length / 2) : M.length, W = 1080, lh = C2 ? 104 : 116, y0 = 330, Hh = y0 + nl * lh + 100;
+  await document.fonts.load('800 90px Anybody').catch(() => {});
+  const c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(850, 100, 40, 700, 200, Hh); gr.addColorStop(0, '#4d3ab5'); gr.addColorStop(.5, '#231a5e'); gr.addColorStop(1, '#130E33'); g.fillStyle = gr; g.fillRect(0, 0, W, Hh);
+  for (let i = 0; i < 40; i++) { const h = 24 + Math.pow(Math.sin(i / 39 * Math.PI), 2) * 130 * (.55 + .45 * Math.abs(Math.sin(i * 1.7))); for (let y = 0; y < h; y += 11) { g.fillStyle = y > 95 ? '#FFB44A' : 'rgba(133,119,255,.55)'; g.fillRect(620 + i * 10.2, 235 - y, 7, 7); } }
+  const cabe = (t, f, s, m) => { do g.font = `${f} ${s}px Anybody, sans-serif`; while (g.measureText(t).width > m && --s > 14); };
+  g.fillStyle = '#F4F1FF'; cabe(MES[S.mes], 850, 104, 540); g.fillText(MES[S.mes], 60, 165); g.font = '600 34px "Instrument Sans", sans-serif'; g.fillStyle = '#c9c1f2'; g.fillText(`Escala de Sonoplastia ${S.ano}`, 62, 226);
+  M.forEach((e, i) => { const col = C2 && i >= nl ? 1 : 0, x = 60 + col * 490, y = y0 + (i - col * nl) * lh, w = C2 ? 470 : 960, d = D(e.data);
+    g.fillStyle = 'rgba(12,8,38,.5)'; g.beginPath(); g.roundRect(x, y, w, lh - 12, 14); g.fill(); g.fillStyle = cor(e.sonoplasta); g.fillRect(x, y + 18, 6, lh - 48);
+    g.fillStyle = '#F4F1FF'; g.font = '800 38px Anybody, sans-serif'; g.fillText(p2(d.getDate()), x + 26, y + 50); g.font = '500 23px "Instrument Sans", sans-serif'; g.fillStyle = '#ACA4D9'; g.fillText(DIA[d.getDay()], x + 28, y + 79);
+    g.fillStyle = '#F4F1FF'; cabe(e.sonoplasta, 700, C2 ? 30 : 36, w - 150); g.fillText(e.sonoplasta, x + 126, y + 46); g.font = '500 23px "Instrument Sans", sans-serif'; g.fillStyle = '#ACA4D9'; g.fillText(e.evento || 'Evento', x + 126, y + 78, w - 150); });
+  g.fillStyle = '#ACA4D9'; g.font = '500 25px "Instrument Sans", sans-serif'; g.fillText('Igreja Adventista Liberdade', 60, Hh - 42);
+  const b = await new Promise(r => c.toBlob(r, 'image/png')), nome = `escala-${norm(MES[S.mes])}-${S.ano}.png`, arq = new File([b], nome, { type: 'image/png' });
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [arq] })) navigator.share({ files: [arq] }).catch(e => { if (e.name !== 'AbortError') baixar(b, nome); });
+  else { baixar(b, nome); toast('Imagem baixada'); }
+}
+
+// ================== RANKING (MESA DE SOM) ==================
+function periodo(t) { const h = new Date(), a = h.getFullYear(); S.rk = t;
+  if (t === 'mes') { S.ini = iso(new Date(a, h.getMonth(), 1)); S.fim = iso(new Date(a, h.getMonth() + 1, 0)); } else if (t === 'ano') { S.ini = `${a}-01-01`; S.fim = `${a}-12-31`; } else if (t === 'tudo') S.ini = S.fim = ''; }
+periodo('mes');
+function tRanking(entrou) {
+  const L = lista().filter(e => (!S.ini || e.data >= S.ini) && (!S.fim || e.data <= S.fim)), q = {}; L.forEach(e => (q[e.sonoplasta] ??= []).push(e));
+  const R = Object.entries(q).map(([n, v]) => ({ n, v, t: v.length })).sort((a, b) => b.t - a.t || a.n.localeCompare(b.n, 'pt-BR')), mx = R[0]?.t || 1;
+  R.forEach((r, i) => r.p = i && R[i - 1].t === r.t ? R[i - 1].p : i + 1); if (S.solo && !q[S.solo]) S.solo = '';
+  const s = R.find(r => r.n === S.solo), dias = s && [0, 1, 2, 3, 4, 5, 6].map(d => [d, s.v.filter(e => D(e.data).getDay() === d).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  const prox = s && lista().find(e => e.sonoplasta === s.n && e.data >= hoje());
+  $('#pg-ranking').innerHTML = `<div class="cab"><div><h2>Ranking</h2><p>Cada canal é uma pessoa. Quanto mais alto o fader, mais vezes ela foi escalada no período.</p></div></div>
+  <div class="periodo"><div class="abas" style="margin:0">${[['mes', 'Este mês'], ['ano', 'Este ano'], ['tudo', 'Tudo']].map(([k, t]) => `<button data-act="periodo" data-k="${k}" aria-pressed="${S.rk === k}">${t}</button>`).join('')}</div>
+  <label><span class="sr">De</span><input type="date" id="rIni" value="${S.ini}"></label><label><span class="sr">Até</span><input type="date" id="rFim" value="${S.fim}"></label></div>
+  ${R.length ? `<div class="mesa ${S.solo ? 'solo' : ''}">${R.map((r, i) => `<button class="canal m${r.p}" data-act="solo" data-q="${esc(r.n)}" aria-pressed="${S.solo === r.n}" style="--r:${entrou ? 0 : r.t / mx * .95};--d:${entrou ? i * 60 : 0}ms" data-r="${r.t / mx * .95}" aria-label="${r.p}º lugar, ${esc(r.n)}, ${pl(r.t, 'escala', 'escalas')}"><span class="pos">${r.p}º</span><span class="solo">Solo</span><span class="corpo"><span class="vu"><i></i></span><span class="via"><i></i></span></span><span class="tot">${r.t}</span>${av(r.n)}<span class="fita">${esc(r.n)}</span></button>`).join('')}</div>
+  <div class="painel detalhe">${s ? `<div class="quem">${av(s.n)}${esc(s.n)}</div><div class="k"><dt>Mais escalado em</dt><dd>${dias.slice(0, 3).map(([d, n]) => `${DIAG[d].toLowerCase()} (${n})`).join(', ')}</dd></div><div class="k"><dt>Parte do total</dt><dd>${Math.round(s.t / L.length * 100)}%</dd></div><div class="k"><dt>Próxima escala</dt><dd>${prox ? `${longa(prox.data)}` : 'Nenhuma marcada'}</dd></div>` : `<p style="color:var(--mudo)">Toque em Solo para ouvir um canal: os dias em que a pessoa mais serve e a próxima escala dela.</p>`}</div>`
+  : `<div class="painel"><p class="vazio">${S.pronto ? 'Nenhuma escala neste período. Escolha outras datas ou toque em Tudo.' : espera()}</p></div>`}`;
+  if (entrou) { void $('#pg-ranking').offsetHeight; requestAnimationFrame(() => $$('.canal').forEach(c => c.style.setProperty('--r', c.dataset.r))); }
+}
+document.addEventListener('change', e => { if (e.target.id === 'rIni' || e.target.id === 'rFim') { S.rk = ''; S.ini = $('#rIni').value; S.fim = $('#rFim').value; tRanking(true); } });
+
+// ================== MONTAR ==================
+const diasDe = (s, m) => m === 'dia' ? [s] : (m === 'completa' ? [0, 1, 2, 3, 4, 5, 6] : [2, 5, 6]).map(i => mais(segunda(s), i));
+function sugestoes() { const c = {}; lista().forEach(e => { if (e.evento) c[e.evento] = (c[e.evento] || 0) + 1; }); const t = Object.entries(c).sort((a, b) => b[1] - a[1]).map(x => x[0]); return [...new Set([...t, 'Culto', 'Ensaio', 'Vigília'])].slice(0, 6); }
+const ocupados = () => { const o = {}; lista().forEach(e => (o[e.data] ??= []).push(e.sonoplasta)); return o; };
+function plano() {
+  const r = S.rod, o = ocupados(), P = []; if (!r.gente.length || !r.ini || !r.fim || r.fim < r.ini || !r.dias.length) return P;
+  if ((D(r.fim) - D(r.ini)) / 864e5 > 740) return P;
+  let vez = -1, sem = '';
+  for (let d = r.ini; d <= r.fim; d = mais(d, 1)) { if (!r.dias.includes(D(d).getDay()) || (r.pular && o[d])) continue; const k = segunda(d); if (r.por === 'dia' || k !== sem) { vez++; sem = k; } P.push({ data: d, sonoplasta: r.gente[vez % r.gente.length], evento: r.evento.trim(), sem: k }); }
+  return P;
+}
+function tMontar() {
+  // não atrapalha quem está digitando quando chega atualização em tempo real
+  const at = document.activeElement, id = at && $('#pg-montar').contains(at) ? at.id : '', pos = id && at.type === 'text' ? at.selectionStart : null;
+  const N = nomes(), r = S.rod; r.gente = r.gente.filter(g => N.includes(g)); if (!N.includes(S.quem)) S.quem = '';
+  const press = c => `aria-pressed="${!!c}"`, sem = '<p class="vazio">Ninguém cadastrado. Adicione as pessoas na tela Equipe.</p>';
+  const um = `<div class="painel"><div class="campo"><span class="rot">Período</span><div class="modos">${[['normal', 'Semana normal', 'Quarta, sábado e domingo'], ['completa', 'Semana completa', 'Segunda a domingo'], ['dia', 'Um dia', 'Evento em data específica']].map(([k, t, d]) => `<button data-act="modo" data-k="${k}" ${press(S.modo === k)}><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>
+    <div class="campo"><label class="c" for="mData">${S.modo === 'dia' ? 'Data do evento' : 'Qualquer dia da semana desejada'}</label><input type="date" id="mData" value="${S.data}"></div>
+    <div class="campo"><span class="rot">Sonoplasta</span><div class="gente">${N.map(n => `<button class="chip" data-act="quem" data-q="${esc(n)}" ${press(S.quem === n)}>${av(n)}${esc(n)}</button>`).join('') || sem}</div></div>
+    <div><label class="c" for="mEv">Tipo do evento</label><input type="text" id="mEv" value="${esc(S.evento)}" placeholder="Culto, ensaio, vigília…" autocomplete="off"><div class="sug">${sugestoes().map(s => `<button data-act="sug" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div></div></div>`;
+  const ro = `<div class="painel"><div class="dupla"><div class="campo"><label class="c" for="rI">Começa em</label><input type="date" id="rI" value="${r.ini}"></div><div class="campo"><label class="c" for="rF">Termina em</label><input type="date" id="rF" value="${r.fim}"></div></div>
+    <div class="campo"><span class="rot">Quem participa, na ordem do rodízio</span><div class="gente">${N.map(n => { const i = r.gente.indexOf(n); return `<button class="chip" data-act="rGente" data-q="${esc(n)}" ${press(i >= 0)}>${av(n)}${esc(n)}${i >= 0 ? `<span class="ord">${i + 1}</span>` : ''}</button>`; }).join('') || sem}</div>${N.length ? `<div class="sug"><button data-act="rTodos">${r.gente.length === N.length ? 'Limpar' : 'Escolher todos'}</button></div>` : ''}</div>
+    <div class="campo"><span class="rot">Dias da semana</span><div class="dias">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button data-act="rDia" data-n="${d}" ${press(r.dias.includes(d))}>${DIA[d]}</button>`).join('')}</div></div>
+    <div class="campo"><span class="rot">Trocar de pessoa</span><div class="dias"><button data-act="rPor" data-k="semana" ${press(r.por === 'semana')}>A cada semana</button><button data-act="rPor" data-k="dia" ${press(r.por === 'dia')}>A cada dia</button></div></div>
+    <div class="campo"><label class="c" for="rEv">Tipo do evento</label><input type="text" id="rEv" value="${esc(r.evento)}" autocomplete="off"></div>
+    <label class="check"><input type="checkbox" id="rPular" ${r.pular ? 'checked' : ''}>Pular dias que já têm alguém</label></div>`;
+  $('#pg-montar').innerHTML = `<div class="cab"><div><h2>Montar escala</h2><p>Escale uma pessoa por vez ou gere o rodízio de vários meses de uma vez só.</p></div></div>
+  <div class="abas"><button data-act="aba" data-k="um" ${press(S.aba === 'um')}>Escalar uma pessoa</button><button data-act="aba" data-k="rod" ${press(S.aba === 'rod')}>Rodízio automático</button></div>
+  <div class="montar">${S.aba === 'um' ? um : ro}<div class="painel prev" id="previa"></div></div>`;
+  previa(); if (id && $('#' + id)) { $('#' + id).focus(); if (pos !== null) $('#' + id).setSelectionRange(pos, pos); }
+}
+function previa() {
+  const el = $('#previa'); if (!el) return;
+  if (S.aba === 'um') {
+    const ds = S.data ? diasDe(S.data, S.modo) : [], o = ocupados(), ch = ds.filter(d => o[d]), ok = ds.length && S.quem && S.evento.trim();
+    el.innerHTML = `<h3>Como vai ficar</h3>${ds.length ? ds.map(d => { const x = D(d); return `<div class="lin" style="grid-template-columns:62px auto minmax(0,1fr)"><div class="dt">${p2(x.getDate())}<small>${DIA[x.getDay()]}, ${MES[x.getMonth()].slice(0, 3).toLowerCase()}</small></div>${S.quem ? av(S.quem) : '<span></span>'}<div><b>${esc(S.quem || 'Escolha a pessoa')}</b><span class="e">${esc(S.evento || 'Escolha o evento')}</span></div></div>`; }).join('') : '<p class="vazio">Escolha uma data.</p>'}
+    ${ch.length ? `<p class="aviso">${ch.map(d => `${curta(d)} já tem ${esc(o[d].join(' e '))}`).join('. ')}. Se salvar, ficam juntos no mesmo dia.</p>` : ''}<button class="bt p" style="margin-top:14px" data-act="salvar" ${ok ? '' : 'disabled'}>Salvar na escala</button>`;
+  } else {
+    const P = plano(), sm = {}, tot = {}; P.forEach(p => { (sm[p.sem + p.sonoplasta] ??= []).push(p); tot[p.sonoplasta] = (tot[p.sonoplasta] || 0) + 1; });
+    const r = S.rod, porque = !r.gente.length ? 'Escolha quem participa para ver o rodízio aqui.' : r.fim < r.ini ? 'A data final está antes da inicial.' : (D(r.fim) - D(r.ini)) / 864e5 > 740 ? 'Escolha um período de até dois anos.' : !r.dias.length ? 'Escolha pelo menos um dia da semana.' : 'Todos os dias desse período já têm alguém.';
+    el.innerHTML = `<h3>${P.length ? pl(P.length, 'escala nova', 'escalas novas') : 'Prévia do rodízio'}</h3>${P.length ? `<p class="vazio" style="padding-top:0">${Object.entries(tot).map(([n, t]) => `${esc(n)}: ${t}`).join(', ')}</p><div class="rolagem">${Object.values(sm).map(v => `<div class="lin">${av(v[0].sonoplasta)}<div><b>${esc(v[0].sonoplasta)}</b><span class="e">${v.map(p => `${DIA[D(p.data).getDay()].toLowerCase()} ${curta(p.data)}`).join(', ')}</span></div></div>`).join('')}</div>` : `<p class="vazio">${porque}</p>`}<button class="bt p" data-act="salvarRod" ${P.length && r.evento.trim() ? '' : 'disabled'}>Salvar rodízio</button>`;
+  }
+}
+document.addEventListener('input', e => { const v = e.target.value, r = S.rod;
+  switch (e.target.id) { case 'mData': S.data = v; break; case 'mEv': S.evento = v; break; case 'rI': r.ini = v; break; case 'rF': r.fim = v; break; case 'rEv': r.evento = v; break; case 'rPular': r.pular = e.target.checked; break; default: return; } previa(); });
+let salvando = false;
+function salvarItens(it, msg) {
+  if (semBanco() || salvando || !it.length) return; salvando = true;
+  gravar(it.map(({ data, sonoplasta, evento }) => ({ data, sonoplasta, evento }))).then(ks => { const d = D(it[0].data); S.mes = d.getMonth(); S.ano = d.getFullYear(); toast(msg, () => apagar(ks)); return true; }, e => { erro(e); return false; }).then(ok => { salvando = false; if (ok) { S.evento = ''; S.quem = ''; if (S.aba === 'rod') location.hash = 'escala'; else if (S.pg === 'montar') tMontar(); } });
+}
+
+// ================== EQUIPE ==================
+function tEquipe() {
+  const at = document.activeElement?.id === 'novo', val = $('#novo')?.value || '', L = lista(), a = String(new Date().getFullYear());
+  const it = Object.entries(S.sono).filter(([, s]) => s?.nome).sort((x, y) => x[1].nome.localeCompare(y[1].nome, 'pt-BR'));
+  $('#pg-equipe').innerHTML = `<div class="cab"><div><h2>Equipe</h2><p>As fotos vêm da planilha do Google. O nome aqui precisa ser igual ao da planilha.</p></div></div>
+  <form class="novo" id="fN"><label class="sr" for="novo">Nome do sonoplasta</label><input type="text" id="novo" placeholder="Nome do sonoplasta" autocomplete="off" value="${esc(val)}"><button class="bt p">${ico('mais')}Cadastrar</button></form><p class="erro" id="eN" role="alert"></p>
+  <div class="equipe">${it.map(([id, s]) => { const m = L.filter(e => norm(e.sonoplasta) === norm(s.nome)), p = m.find(e => e.data >= hoje()); return `<div class="membro">${av(s.nome)}<div><b>${esc(s.nome)}</b><small>${pl(m.filter(e => e.data.startsWith(a)).length, 'escala', 'escalas')} em ${a}</small><small>${p ? 'Próxima: ' + DIA[D(p.data).getDay()].toLowerCase() + ' ' + curta(p.data) : 'Sem escala marcada'}</small></div><button class="bt q" data-act="tirarPessoa" data-id="${esc(id)}" aria-label="Remover ${esc(s.nome)}">${ico('lixo')}</button></div>`; }).join('') || '<p class="vazio">Ninguém cadastrado ainda. Digite o primeiro nome acima.</p>'}</div>`;
+  if (at) { const i = $('#novo'); i.focus(); i.setSelectionRange(val.length, val.length); }
+  $('#fN').onsubmit = e => { e.preventDefault(); const i = $('#novo'), n = i.value.trim().replace(/\s+/g, ' ');
+    if (!n) { $('#eN').textContent = 'Digite o nome da pessoa.'; return i.focus(); }
+    if (nomes().some(x => norm(x) === norm(n))) { $('#eN').textContent = `${n} já está na equipe.`; return i.select(); }
+    if (semBanco()) return; i.value = ''; refS.push({ nome: n }).then(() => toast(`${n} entrou na equipe`), err => { erro(err); $('#novo').value = n; }); };
+}
+function tirarPessoa(id) { const s = S.sono[id]; if (!s) return; const n = lista().filter(e => norm(e.sonoplasta) === norm(s.nome) && e.data >= hoje()).length;
+  confirmar(`Remover ${s.nome}?`, n ? `Ainda há ${pl(n, 'escala futura', 'escalas futuras')} com esse nome. Elas continuam no calendário até você trocar.` : 'O histórico de escalas dessa pessoa continua guardado.', 'Remover da equipe', () => refS.child(id).remove().then(() => toast(`${s.nome} saiu da equipe`, () => refS.child(id).set(s).catch(erro)), erro)); }
+
+// ================== CLIQUES ==================
+const ACT = {
+  fechar: () => dlg.close(), rever: () => { sess('sonoEntrou', null); abertura(); },
+  sair: () => { S.admin = false; sess('sonoAdmin', null); uiAdmin(); toast('Você saiu do modo administrador'); SO_ADMIN.includes(S.pg) ? location.hash = 'inicio' : pintar(); },
+  ics, zap, png: () => png().catch(e => { console.error(e); toast('Não foi possível gerar a imagem neste navegador.'); }),
+  dia: d => verDia(d.d), trocar: d => semBanco() || trocar(d.id), tirar: d => semBanco() || tirar(d.id), tirarPessoa: d => semBanco() || tirarPessoa(d.id),
+  escalarDia: d => { dlg.close(); S.aba = 'um'; S.modo = 'dia'; S.data = d.d; location.hash = 'montar'; },
+  mes: d => animar(() => { S.mes = +d.n; tEscala(); }), ano: d => animar(() => { S.ano += +d.n; tEscala(); }), mesHoje: () => animar(() => { S.mes = agora.getMonth(); S.ano = agora.getFullYear(); tEscala(); }),
+  foco: d => { S.foco = S.foco === d.q ? '' : d.q; tEscala(); }, periodo: d => { periodo(d.k); tRanking(true); },
+  solo: d => { const x = $('.mesa').scrollLeft; S.solo = S.solo === d.q ? '' : d.q; tRanking(false); $('.mesa').scrollLeft = x; },
+  aba: d => { S.aba = d.k; tMontar(); }, modo: d => { S.modo = d.k; tMontar(); }, quem: d => { S.quem = d.q; tMontar(); }, sug: d => { S.evento = d.q; tMontar(); },
+  rGente: d => { const g = S.rod.gente, i = g.indexOf(d.q); i < 0 ? g.push(d.q) : g.splice(i, 1); tMontar(); }, rTodos: () => { const n = nomes(); S.rod.gente = S.rod.gente.length === n.length ? [] : [...S.rod.gente, ...n.filter(x => !S.rod.gente.includes(x))]; tMontar(); },
+  rDia: d => { const g = S.rod.dias, i = g.indexOf(+d.n); i < 0 ? g.push(+d.n) : g.splice(i, 1); tMontar(); }, rPor: d => { S.rod.por = d.k; tMontar(); },
+  salvar: () => { const ds = diasDe(S.data, S.modo); salvarItens(ds.map(data => ({ data, sonoplasta: S.quem, evento: S.evento.trim() })), `${S.quem} escalado em ${pl(ds.length, 'dia', 'dias')}`); },
+  salvarRod: () => { const P = plano(); salvarItens(P, `Rodízio salvo: ${pl(P.length, 'escala', 'escalas')}`); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const foco = b.closest('.pg') && b.dataset; ACT[b.dataset.act]?.(b.dataset);
+  // devolve o foco do teclado ao mesmo botão depois de redesenhar a tela
+  if (foco && !b.isConnected && !dlg.open) $$('.pg.at [data-act]').find(x => ['act', 'q', 'k', 'n', 'd', 'id'].every(k => x.dataset[k] === foco[k]))?.focus({ preventScroll: true }); });
+
+// ================== ABERTURA ==================
+const ab = $('#abertura'), fader = $('#fader');
+let vol = 0, indo = false, subindo = 0, irAdmin = false;
+[['∞', 0], ['30', .22], ['20', .42], ['10', .62], ['5', .8], ['0', 1]].forEach(([t, p]) => { const s = document.createElement('span'); s.className = 'db'; s.textContent = t; s.style.cssText = `bottom:calc(22px + ${p}*(100% - 44px));--p:calc(23px + ${p}*(100% - 46px))`; fader.append(s); });
+const uiSom = () => $('#abSom').innerHTML = ico(Som.ativo ? 'som' : 'mudo') + (Som.ativo ? 'Som ligado' : 'Som desligado');
+function volume(v) {
+  if (indo) return; vol = Math.max(0, Math.min(1, v)); ab.style.setProperty('--v', vol.toFixed(4)); fader.setAttribute('aria-valuenow', Math.round(vol * 100)); Cena.alvo = vol; Som.nivel(vol);
+  $('#abDica').textContent = vol < .04 ? 'Suba o fader para entrar' : vol < .5 ? 'Continue subindo' : vol < .97 ? 'Mais um pouco' : 'No ar';
+  if (vol > .985) passar();
+}
+function subir() { if (indo || subindo) return; fader.classList.remove('parado'); Som.iniciar(); if (CALMO) return volume(1); const v0 = vol, t0 = performance.now(); const f = n => { const k = Math.min(1, (n - t0) / 2300); volume(v0 + (1 - v0) * (k * k * (3 - 2 * k))); subindo = k < 1 && !indo ? requestAnimationFrame(f) : 0; }; subindo = requestAnimationFrame(f); }
+function passar() {
+  indo = true; subindo = 0; const v = $('#veu'), fim = () => { sess('sonoEntrou', '1'); ab.hidden = true; $('#app').inert = false; Som.fim(); cenaNoPainel(); if (irAdmin) { irAdmin = false; if (S.admin) location.hash = 'montar'; else { S.destino = 'montar'; login(); } } };
+  if (CALMO || !Cena.ok) { Cena.amp = 1; setTimeout(fim, 500); return; }
+  setTimeout(() => { ab.classList.add('indo'); const t0 = performance.now();
+    const f = n => { const k = Math.min(1, (n - t0) / 1900); Cena.entrar = k; v.style.opacity = Math.max(0, (k - .62) / .38);
+      if (k < 1) return requestAnimationFrame(f); fim(); v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1100, easing: 'ease-out' }); v.style.opacity = 0; };
+    requestAnimationFrame(f); }, 1300);
+}
+function abertura() {
+  indo = false; vol = 0; ab.hidden = false; ab.classList.remove('indo'); $('#app').inert = true; Cena.montar($('#palco'), 'abertura'); Cena.entrar = 0; Cena.amp = 0; fader.classList.add('parado'); volume(0); uiSom(); Cena.ligar();
+}
+{ let ativo = false, dx = 0; const deitado = () => fader.clientWidth > fader.clientHeight;
+  const ler = e => { const r = fader.getBoundingClientRect(); return deitado() ? (e.clientX - r.left - 23) / (r.width - 46) : 1 - (e.clientY - r.top - 22) / (r.height - 44); };
+  fader.addEventListener('pointerdown', e => { if (indo) return; cancelAnimationFrame(subindo); subindo = 0; ativo = true; fader.setPointerCapture(e.pointerId); fader.classList.remove('parado'); Som.iniciar(); const v = ler(e); dx = Math.abs(v - vol) < .14 ? v - vol : 0; volume(v - dx); });
+  fader.addEventListener('pointermove', e => { if (ativo) volume(ler(e) - dx); });
+  ['pointerup', 'pointercancel'].forEach(t => fader.addEventListener(t, () => ativo = false));
+  fader.addEventListener('keydown', e => { const p = { ArrowUp: .06, ArrowRight: .06, ArrowDown: -.06, ArrowLeft: -.06, PageUp: .2, PageDown: -.2 }[e.key]; if (p) { e.preventDefault(); fader.classList.remove('parado'); Som.iniciar(); volume(vol + p); } else if (['Enter', ' ', 'End'].includes(e.key)) { e.preventDefault(); subir(); } });
+}
+$('#abEntrar').onclick = subir; $('#abAdm').onclick = () => { irAdmin = true; subir(); };
+$('#abSom').onclick = () => { Som.alternar(); uiSom(); if (Som.ativo && vol > .03) { Som.iniciar(); Som.nivel(vol); } };
+
+// ================== INÍCIO DE TUDO ==================
+uiAdmin(); conectar(); carregarFotos();
+if (sess('sonoEntrou') === '1') { ab.hidden = true; rota(); } else { rota(); if (dlg.open) dlg.close(); abertura(); }
+addEventListener('hashchange', rota);
+</script>
 </body>
 </html>
