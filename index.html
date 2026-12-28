@@ -881,21 +881,33 @@ function zap() {
 // foto pronta para desenhar na imagem; sem foto (ou bloqueada pelo Google), devolve null e entram as iniciais
 const fotoImg = n => new Promise(ok => { const u = S.fotos[norm(n)]; if (!u) return ok(null); const i = new Image(), t = setTimeout(() => ok(null), 6000), fim = v => { clearTimeout(t); ok(v); }; if (!u.startsWith('data:')) i.crossOrigin = 'anonymous'; i.onload = () => fim(i); i.onerror = () => fim(null); i.src = u; });
 async function png() {
-  const M = doMes(), C2 = M.length > 11, nl = C2 ? Math.ceil(M.length / 2) : M.length, W = 1080, lh = C2 ? 104 : 116, y0 = 330, Hh = y0 + nl * lh + 100;
-  await document.fonts.load('800 90px Anybody').catch(() => {}); const gente = [...new Set(M.map(e => e.sonoplasta))], retrato = Object.fromEntries(await Promise.all(gente.map(async n => [n, await fotoImg(n)])));
-  const c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d');
+  const M = doMes(), W = 1080, mg = 32, vao = 8, y0 = 318;
+  await Promise.all([document.fonts.load('800 90px Anybody'), document.fonts.load('600 30px "Instrument Sans"')]).catch(() => {});
+  const gente = [...new Set(M.map(e => e.sonoplasta))], retrato = Object.fromEntries(await Promise.all(gente.map(async n => [n, await fotoImg(n)])));
+  const porDia = {}; M.forEach(e => (porDia[D(e.data).getDate()] ??= []).push(e));
+  // colunas com escala ficam largas; as vazias, estreitas
+  const w0 = new Date(S.ano, S.mes, 1).getDay(), nd = new Date(S.ano, S.mes + 1, 0).getDate(), sem = Math.ceil((w0 + nd) / 7), usa = [0, 1, 2, 3, 4, 5, 6].map(i => M.some(e => D(e.data).getDay() === i)), peso = usa.map(u => u ? 1 : .3), un = (W - mg * 2 - vao * 6) / peso.reduce((a, x) => a + x, 0), lar = peso.map(p => p * un), xs = lar.map((_, i) => mg + lar.slice(0, i).reduce((a, x) => a + x + vao, 0));
+  const lado = Math.min(...lar.filter((_, i) => usa[i])) >= 180, mede = document.createElement('canvas').getContext('2d'), larEv = e => lar[D(e.data).getDay()] - (lado ? 87 : 14);
+  mede.font = `500 ${lado ? 20 : 18}px "Instrument Sans", sans-serif`;
+  const linhasEv = e => { const m = larEv(e), L = ['']; (e.evento || 'Evento').split(/\s+/).forEach(p => { const u = L.length - 1, j = L[u] ? L[u] + ' ' + p : p; mede.measureText(j).width <= m || !L[u] ? L[u] = j : L.push(p); }); if (L.length > 2) L.splice(1, L.length - 1, L.slice(1).join(' ')); return L.map(t => { if (mede.measureText(t).width <= m) return t; while (t.length > 1 && mede.measureText(t + '…').width > m) t = t.slice(0, -1); return t.trimEnd() + '…'; }); };
+  const hEv = (lado ? 92 : 146) + (M.some(e => linhasEv(e).length > 1) ? 22 : 0), alt = Array.from({ length: sem }, (_, r) => 50 + hEv * Math.max(1, ...[0, 1, 2, 3, 4, 5, 6].map(i => (porDia[r * 7 + i - w0 + 1] || []).length))), Hh = y0 + alt.reduce((a, x) => a + x + vao, 0) + 82;
+  const c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d'), T = '"Instrument Sans", sans-serif';
   const gr = g.createRadialGradient(850, 100, 40, 700, 200, Hh); gr.addColorStop(0, '#4d3ab5'); gr.addColorStop(.5, '#231a5e'); gr.addColorStop(1, '#130E33'); g.fillStyle = gr; g.fillRect(0, 0, W, Hh);
-  for (let i = 0; i < 40; i++) { const h = 24 + Math.pow(Math.sin(i / 39 * Math.PI), 2) * 130 * (.55 + .45 * Math.abs(Math.sin(i * 1.7))); for (let y = 0; y < h; y += 11) { g.fillStyle = y > 95 ? '#FFB44A' : 'rgba(133,119,255,.55)'; g.fillRect(620 + i * 10.2, 235 - y, 7, 7); } }
-  const cabe = (t, f, s, m) => { do g.font = `${f} ${s}px Anybody, sans-serif`; while (g.measureText(t).width > m && --s > 14); };
-  g.fillStyle = '#F4F1FF'; cabe(MES[S.mes], 850, 104, 540); g.fillText(MES[S.mes], 60, 165); g.font = '600 34px "Instrument Sans", sans-serif'; g.fillStyle = '#c9c1f2'; g.fillText(`Escala de Sonoplastia ${S.ano}`, 62, 226);
-  M.forEach((e, i) => { const col = C2 && i >= nl ? 1 : 0, x = 60 + col * 490, y = y0 + (i - col * nl) * lh, w = C2 ? 470 : 960, d = D(e.data), tx = C2 ? 178 : 190;
-    g.fillStyle = 'rgba(12,8,38,.5)'; g.beginPath(); g.roundRect(x, y, w, lh - 12, 14); g.fill(); g.fillStyle = cor(e.sonoplasta); g.fillRect(x, y + 18, 6, lh - 48);
-    g.fillStyle = '#F4F1FF'; g.font = '800 38px Anybody, sans-serif'; g.fillText(p2(d.getDate()), x + 26, y + 50); g.font = '500 23px "Instrument Sans", sans-serif'; g.fillStyle = '#ACA4D9'; g.fillText(DIA[d.getDay()], x + 28, y + 79);
-    g.fillStyle = '#F4F1FF'; cabe(e.sonoplasta, 700, C2 ? 29 : 36, w - tx - 16); g.fillText(e.sonoplasta, x + tx, y + 46); g.font = '500 23px "Instrument Sans", sans-serif'; g.fillStyle = '#ACA4D9'; g.fillText(e.evento || 'Evento', x + tx, y + 78, w - tx - 16);
-    const r = C2 ? 27 : 31, cx = x + 100 + r + 6, cy = y + (lh - 12) / 2, im = retrato[e.sonoplasta]; g.fillStyle = cor(e.sonoplasta); g.beginPath(); g.arc(cx, cy, r + 3, 0, 7); g.fill();
+  for (let i = 0; i < 40; i++) { const h = 24 + Math.pow(Math.sin(i / 39 * Math.PI), 2) * 130 * (.55 + .45 * Math.abs(Math.sin(i * 1.7))); for (let y = 0; y < h; y += 11) { g.fillStyle = y > 95 ? '#FFB44A' : 'rgba(133,119,255,.55)'; g.fillRect(W - mg - 405 + i * 10.2, 214 - y, 7, 7); } }
+  const cabe = (t, f, s, m) => { do g.font = `${f} ${s}px Anybody, sans-serif`; while (g.measureText(t).width > m && --s > 12); return s; }, caixa = (x, y, w, h) => { g.beginPath(); g.roundRect(x, y, w, h, 12); g.fill(); };
+  g.fillStyle = '#F4F1FF'; cabe(MES[S.mes], 850, 104, 560); g.fillText(MES[S.mes], mg + 4, 148); g.font = `600 34px ${T}`; g.fillStyle = '#c9c1f2'; g.fillText(`Escala de Sonoplastia ${S.ano}`, mg + 6, 208);
+  g.textAlign = 'center'; DIA.forEach((d, i) => { g.font = `600 ${usa[i] ? 27 : 21}px ${T}`; g.fillStyle = usa[i] ? '#F4F1FF' : '#ACA4D9'; g.fillText(d, xs[i] + lar[i] / 2, y0 - 18); }); g.textAlign = 'left';
+  const rosto = (n, cx, cy, r) => { const im = retrato[n]; g.fillStyle = cor(n); g.beginPath(); g.arc(cx, cy, r + 3, 0, 7); g.fill();
     if (im) { const k = Math.min(im.naturalWidth, im.naturalHeight); g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(im, (im.naturalWidth - k) / 2, (im.naturalHeight - k) / 2, k, k, cx - r, cy - r, r * 2, r * 2); g.restore(); }
-    else { g.fillStyle = '#130E33'; g.font = '750 20px Anybody, sans-serif'; g.textAlign = 'center'; g.fillText(iniciais(e.sonoplasta), cx, cy + 7); g.textAlign = 'left'; } });
-  g.fillStyle = '#ACA4D9'; g.font = '500 25px "Instrument Sans", sans-serif'; g.fillText('Igreja Adventista Liberdade', 60, Hh - 42);
+    else { g.fillStyle = '#130E33'; g.font = '750 20px Anybody, sans-serif'; g.textAlign = 'center'; g.fillText(iniciais(n), cx, cy + 7); g.textAlign = 'left'; } };
+  let y = y0; for (let r = 0; r < sem; r++) { for (let i = 0; i < 7; i++) { const d = r * 7 + i - w0 + 1; if (d < 1 || d > nd) continue; const ev = porDia[d] || [], x = xs[i], w = lar[i];
+      g.fillStyle = ev.length ? 'rgba(12,8,38,.62)' : 'rgba(12,8,38,.26)'; caixa(x, y, w, alt[r]);
+      g.fillStyle = ev.length ? '#F4F1FF' : '#8f86c4'; g.font = ev.length ? '800 28px Anybody, sans-serif' : `600 22px ${T}`; g.fillText(d, x + 13, y + 36);
+      ev.forEach((e, j) => { const [p1, ...rs] = e.sonoplasta.trim().split(/\s+/), p2 = rs.join(' '), ty = y + 50 + j * hEv, evt = linhasEv(e); g.save(); g.beginPath(); g.rect(x, y, w, alt[r]); g.clip();
+        if (lado) { rosto(e.sonoplasta, x + 41, ty + 34, 26); const tx = x + 79, m = w - 79 - 8, s = Math.min(cabe(p1, 700, 25, m), cabe(p2 || p1, 700, 25, m)); g.font = `700 ${s}px Anybody, sans-serif`; g.fillStyle = '#F4F1FF'; g.fillText(p1, tx, ty + (p2 ? 24 : 32)); if (p2) g.fillText(p2, tx, ty + 51); g.font = `500 20px ${T}`; g.fillStyle = '#ACA4D9'; evt.forEach((t, q) => g.fillText(t, tx, ty + (p2 ? 76 : 60) + q * 22)); }
+        else { const cx = x + w / 2, m = w - 12; rosto(e.sonoplasta, cx, ty + 28, 26); const s = Math.min(cabe(p1, 700, 22, m), cabe(p2 || p1, 700, 22, m)); g.textAlign = 'center'; g.font = `700 ${s}px Anybody, sans-serif`; g.fillStyle = '#F4F1FF'; g.fillText(p1, cx, ty + 82); if (p2) g.fillText(p2, cx, ty + 105); g.font = `500 18px ${T}`; g.fillStyle = '#ACA4D9'; evt.forEach((t, q) => g.fillText(t, cx, ty + 129 + q * 21)); g.textAlign = 'left'; } g.restore(); }); }
+    y += alt[r] + vao; }
+  g.fillStyle = '#ACA4D9'; g.font = `500 25px ${T}`; g.fillText('Igreja Adventista Liberdade', mg + 4, Hh - 34);
   const b = await new Promise(r => c.toBlob(r, 'image/png')), nome = `escala-${norm(MES[S.mes])}-${S.ano}.png`, arq = new File([b], nome, { type: 'image/png' });
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [arq] })) navigator.share({ files: [arq] }).catch(e => { if (e.name !== 'AbortError') baixar(b, nome); });
   else { baixar(b, nome); toast('Imagem baixada'); }
