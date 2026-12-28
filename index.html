@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="9a246a86f7d2">
+<meta name="versao" content="eb64ae9e4a04">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da equipe de som da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -259,7 +259,7 @@ main .novo{align-items:center}
 
 /* ───────── Instalar ───────── */
 #porta{position:fixed;inset:0;z-index:55;overflow:auto;background:radial-gradient(90% 52% at 50% 0,#43319f 0,#1d1550 58%,var(--cabine) 100%);padding:calc(26px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom))}
-#porta.com-topo{padding-top:calc(104px + env(safe-area-inset-top))}#porta:is(.com-meio,.com-esquerda,.com-direita){padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+#porta:is(.com-topo,.com-topoesq){padding-top:calc(104px + env(safe-area-inset-top))}#porta:is(.com-meio,.com-esquerda,.com-direita){padding-bottom:calc(124px + env(safe-area-inset-bottom))}
 .p-cx{max-width:440px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
 .p-topo{display:flex;align-items:center;gap:16px}.p-marca{width:62px;height:60px}#porta h1{font-size:40px;font-weight:800;font-stretch:125%}
 #porta:is(.com-meio,.com-esquerda,.com-direita)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(128px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--cabine) 74%,transparent);pointer-events:none}
@@ -280,6 +280,7 @@ main .novo{align-items:center}
 .p-seta.esquerda{bottom:calc(8px + env(safe-area-inset-bottom));left:max(6px,calc(27% - 60px));width:120px}
 .p-seta.direita{bottom:calc(8px + env(safe-area-inset-bottom));right:8px;align-items:flex-end}.p-seta.direita svg{margin-right:6px}
 .p-seta.topo{top:calc(8px + env(safe-area-inset-top));right:8px;flex-direction:column-reverse;align-items:flex-end}.p-seta.topo svg{transform:rotate(180deg);margin-right:2px}
+.p-seta.topoesq{top:calc(8px + env(safe-area-inset-top));left:14px;flex-direction:column-reverse;align-items:flex-start;animation-name:vem}.p-seta.topoesq svg{transform:rotate(180deg)}
 .p-seta.botao{position:static;margin:4px 0 2px}.p-seta.botao svg{height:38px}
 @keyframes vai{50%{transform:translateY(9px)}}.p-seta.topo{animation-name:vem}@keyframes vem{50%{transform:translateY(-9px)}}
 
@@ -777,7 +778,7 @@ function porta() {
   else if (POR_DENTRO) { titulo = 'Primeiro, abra no Safari'; passos = [`Toque em ${i('pontosh')} ou na bússola e escolha ${b('Abrir no Safari')}.`, 'Não achou? Copie o link aqui embaixo e cole no Safari.', 'No Safari, siga a seta que vai aparecer.']; extra = copiar; }
   else if (IPHONE) {
     const chrome = /CriOS/.test(UA), outro = /FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo/.test(UA), v = +((/Version\/(\d+)/.exec(UA) || [])[1] || 0);
-    if (chrome) { titulo = 'No Chrome do iPhone'; seta = 'topo'; passos = [`Toque em ${b('Compartilhar')} ${i('partilha')}, na barra de endereço, no alto à direita.`, `Toque em ${b('Ver mais')}.`, tela + '.', fim, abra]; }
+    if (chrome) { titulo = 'No Chrome do iPhone'; seta = 'topoesq'; passos = [`Toque em ${b('Compartilhar')} ${i('partilha')}, no alto, à esquerda do endereço.`, `Toque em ${b('Ver mais')}.`, tela + '.', fim, abra]; }
     else if (outro) { titulo = 'No iPhone'; passos = [`Toque em ${b('Compartilhar')} ${i('partilha')}, na barra de endereço ou no menu ${i('pontosh')}.`, `Se aparecer, toque em ${b('Ver mais')}.`, tela + '.', fim, abra]; extra = copiar; nota = 'Não achou a opção? Copie o link e abra no <b>Safari</b>.'; }
     else if (v >= 26) { titulo = 'No Safari do iPhone'; seta = 'esquerda'; passos = [`Toque nas ${b('três listras')} ${i('listras')}, embaixo, à esquerda do endereço.`, `Toque em ${b('Compartilhar')} ${i('partilha')}.`, `Toque em ${b('Ver mais')} e depois em ${b('Adicionar à Tela de Início')} ${i('maisq')}.`, fim, abra]; }
     else { titulo = 'No Safari do iPhone'; seta = 'meio'; passos = [`Toque em ${b('Compartilhar')} ${i('partilha')}, na barra de baixo.`, 'Role a lista para cima.', tela + '.', fim, abra]; }
