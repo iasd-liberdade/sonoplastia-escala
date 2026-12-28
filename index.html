@@ -213,6 +213,13 @@ table.cal{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fi
 .rolagem{max-height:46vh;overflow:auto;margin:0 -8px 18px;padding:0 8px}
 .rolagem .lin{grid-template-columns:auto minmax(0,1fr)}
 .prev .bt{width:100%}
+.passos{list-style:none;counter-reset:p;display:grid;gap:26px}
+.passos li{counter-increment:p;position:relative;padding-left:52px;display:grid;gap:4px;justify-items:start}
+.passos li::before{content:counter(p);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--painel2);font:800 16px/1 var(--disp)}
+.passos b{font-weight:600;font-size:16px}.passos li>span{color:var(--mudo)}.passos .bt{margin-top:10px}
+.solta{width:100%;margin-top:10px;display:grid;justify-items:center;gap:6px;padding:34px 18px;border:2px dashed #5a4eae;border-radius:12px;background:var(--cabine);cursor:pointer;text-align:center;font-weight:600;overflow-wrap:anywhere;transition:border-color .15s,background .15s}
+.solta svg.i{width:34px;height:34px;color:var(--lampada)}.solta small{color:var(--mudo);font-weight:400;font-size:14px}
+.solta:hover,.solta.sobre{border-color:var(--lampada);background:var(--painel2)}.solta:focus-within{outline:2px solid var(--lampada);outline-offset:3px}
 
 /* ───────── Equipe ───────── */
 .novo{display:flex;gap:10px;margin-bottom:12px;max-width:620px}
@@ -221,6 +228,16 @@ table.cal{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fi
 .membro .av{--s:58px}.membro div{flex:1;min-width:0}
 .membro b{display:block;font:700 17px/1.2 var(--disp);overflow-wrap:anywhere}
 .membro small{color:var(--mudo);font-size:14px;display:block;margin-top:4px}
+
+main .novo{align-items:center}
+.fotoN{width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--cabine);border:2px dashed #6a5cc4;overflow:hidden;color:var(--lampada)}
+.fotoN:hover{border-color:var(--lampada)}.fotoN img{width:100%;height:100%;object-fit:cover}
+.fotoB{position:relative;border-radius:50%;flex:none;line-height:0}
+.fotoB>.cam{position:absolute;right:-6px;bottom:-6px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--painel2);border:3px solid var(--painel);color:var(--tinta)}
+.fotoB>.cam svg.i{width:13px;height:13px;stroke-width:2.200}.fotoB:hover>.cam{background:var(--lampada);color:#2a1600}
+.fotona{display:grid;place-items:center;padding:18px}.fotona .av{--s:180px}
+#rc{display:block;width:min(280px,72vw);height:auto;aspect-ratio:1;margin:0 auto 20px;border-radius:50%;cursor:grab;touch-action:none;box-shadow:0 0 0 4px var(--painel),0 0 0 7px var(--lampada)}#rc:active{cursor:grabbing}
+#rz{width:100%;height:32px;accent-color:var(--lampada)}
 
 /* ───────── Diálogo e aviso ───────── */
 dialog{margin:auto;border:0;border-radius:18px;background:var(--painel);color:var(--tinta);padding:28px;width:min(480px,calc(100vw - 28px));max-height:86dvh;box-shadow:0 40px 100px rgba(4,1,20,.7)}
@@ -292,6 +309,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   .mesa{margin-inline:-8px;padding:14px}.canal{flex-basis:104px}
   .modos{grid-template-columns:1fr}.dupla{grid-template-columns:1fr;gap:0}.dupla .campo{margin-bottom:20px}
   .abas{display:flex}.abas button{flex:1;text-align:center;padding:0 8px}
+  .novo{flex-wrap:wrap}.novo input{flex:1;width:auto;min-width:0}.novo .bt{width:100%}
   .periodo label{flex:1 1 42%}.periodo input{width:100%}
 }
 @media(max-height:620px) and (min-width:701px){.fader{height:44vh}.ab-titulo p{display:none}}
@@ -317,6 +335,9 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
 <symbol id="som" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></symbol>
 <symbol id="mudo" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol>
+<symbol id="baixar" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M4 20h16"/></symbol>
+<symbol id="planilha" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5h6l1.500 3H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.500"/></symbol>
 <symbol id="sair" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
 </defs></svg>
 
@@ -378,11 +399,13 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script>
 // ================== CONFIGURAÇÕES ==================
-const SENHA_ADMIN = "liberdade2026"; // <<< TROQUE A SENHA AQUI
+// Usuário administrador criado no Firebase (Authentication). A senha fica só lá, nunca aqui.
+const ADMIN_EMAIL = "admin@sonoplastia-escala.firebaseapp.com";
 
-// Planilha publicada em CSV (colunas NOME e FOTO)
+// Planilha antiga de fotos: usada só pelo botão "Trazer fotos da planilha antiga" da tela Equipe
 const PLANILHA_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTl1OYbuv6NtiWvmOPRj26QT8Y5RpMQeaFq6B2YzIgV70GnIAxkLeCGJJnFtERO6l0vRsKtk_jGH2Rx/pub?gid=115075574&single=true&output=csv";
 
 const firebaseConfig = {
@@ -628,10 +651,11 @@ const segunda = s => { const w = D(s).getDay(); return mais(s, w === 0 ? -6 : 1 
 const agora = new Date();
 const S = {
   escala: {}, sono: {}, fotos: {}, pronto: false, falhou: false,
-  admin: sess('sonoAdmin') === '1', pg: '', destino: '',
+  admin: false, pg: '', destino: '',
   mes: agora.getMonth(), ano: agora.getFullYear(), foco: '', eu: le('sonoEu'),
   rk: 'mes', ini: '', fim: '', solo: '',
   aba: 'um', modo: 'normal', data: hoje(), quem: '', evento: '',
+  fotoNova: '', imp: null, impModo: 'pular',
   rod: { ini: '', fim: '', gente: [], dias: [3, 6, 0], por: 'semana', evento: 'Culto', pular: true }
 };
 { const s = segunda(mais(hoje(), 7)); S.rod.ini = s; S.rod.fim = mais(s, 7 * 12 - 1); }
@@ -654,7 +678,7 @@ function toast(msg, desfazer) {
   if (desfazer) { const b = document.createElement('button'); b.textContent = 'Desfazer'; b.onclick = () => { t.classList.remove('v'); desfazer(); }; t.append(b); }
   t.classList.add('v'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('v'), desfazer ? 8000 : 4000);
 }
-const erro = e => toast('Não foi salvo: ' + (e?.message || 'verifique a internet') + '. Tente de novo.');
+const erro = e => /permission.denied/i.test(e?.code + ' ' + e?.message) ? toast('O Firebase recusou. Saia do modo administrador e entre de novo.') : toast('Não foi salvo: ' + (e?.message || 'verifique a internet') + '. Tente de novo.');
 const dlg = $('#dlg');
 function abrir(html) { dlg.innerHTML = `<button class="bt q x" data-act="fechar" aria-label="Fechar">${ico('x')}</button>${html}`; if (!dlg.open) dlg.showModal(); }
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -665,7 +689,7 @@ function confirmar(titulo, texto, botao, fn) {
 }
 
 // ================== FIREBASE ==================
-let refE, refS;
+let refE, refS, auth;
 function conectar() {
   try {
     firebase.initializeApp(firebaseConfig);
@@ -673,8 +697,15 @@ function conectar() {
     db.ref('.info/connected').on('value', s => { const on = s.val() === true; document.body.classList.toggle('on', on); $$('.lig span').forEach(x => x.textContent = on ? 'Sincronizado' : 'Sem conexão'); });
     const falha = e => { S.falhou = true; console.error(e); pintar(); };
     refE.on('value', s => { S.escala = s.val() || {}; S.pronto = true; S.falhou = false; pintar(); }, falha);
-    refS.on('value', s => { S.sono = s.val() || {}; pintar(); }, falha);
+    refS.on('value', s => { S.sono = s.val() || {}; S.fotos = {}; Object.values(S.sono).forEach(p => { if (p?.nome && /^(data:image\/|https:\/\/)/.test(p.foto || '')) S.fotos[norm(p.nome)] = p.foto; }); pintar(); }, falha);
   } catch (e) { S.falhou = true; $$('.lig span').forEach(x => x.textContent = 'Sem conexão'); console.error(e); }
+  try {
+    auth = firebase.auth(); auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(() => {}); // sai ao fechar a aba
+    auth.onAuthStateChanged(u => { const antes = S.admin; S.admin = !!u && u.email === ADMIN_EMAIL; if (S.admin === antes) return;
+      if (S.admin && S.destino && dlg.open && $('#fL')) { dlg.close(); irDestino(); }
+      if (!S.admin && SO_ADMIN.includes(S.pg)) location.hash = 'inicio';
+      pintar(); });
+  } catch (e) { auth = null; console.error(e); }
   setTimeout(() => { if (!S.pronto) { S.falhou = true; pintar(); } }, 9000);
 }
 const semBanco = () => { if (refE) return false; toast('Sem conexão com o banco de dados. Verifique a internet e recarregue.'); return true; };
@@ -685,7 +716,7 @@ function gravar(itens) { // [{data, sonoplasta, evento}] → chaves criadas
 }
 const apagar = ks => refE.update(Object.fromEntries(ks.map(k => [k, null]))).then(() => toast('Desfeito'), erro);
 
-// ================== FOTOS DA PLANILHA ==================
+// ================== FOTOS ==================
 function urlFoto(u) {
   u = String(u || '').trim(); const m = u.match(/drive\.google\.com\/file\/d\/([^\/?]+)/) || u.match(/drive\.google\.com\/(?:open|uc)\?.*id=([^&]+)/);
   if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w400`;
@@ -698,10 +729,43 @@ function csv(t) {
     else if (x === '"') q = true; else if (x === ',') { r.push(c); c = ''; } else if (x === '\n') { r.push(c); R.push(r); r = []; c = ''; } else if (x !== '\r') c += x; }
   if (c || r.length) { r.push(c); R.push(r); } return R;
 }
-const carregarFotos = () => fetch(PLANILHA_CSV).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => {
-  const R = csv(t); if (R.length < 2) return; const h = R[0].map(norm), a = h.findIndex(x => x.includes('nome')), b = h.findIndex(x => x.includes('foto')); if (a < 0 || b < 0) return;
-  S.fotos = {}; R.slice(1).forEach(r => { if (norm(r[a])) S.fotos[norm(r[a])] = urlFoto(r[b]); }); pintar();
-}).catch(e => console.warn('Fotos da planilha indisponíveis:', e));
+// Uso único: traz as fotos da planilha antiga para dentro do site
+async function trazerFotos() {
+  if (semBanco()) return; toast('Buscando as fotos da planilha…');
+  const t = await fetch(PLANILHA_CSV).then(r => r.ok ? r.text() : Promise.reject(Error('planilha indisponível'))), R = csv(t), h = (R[0] || []).map(norm), a = h.findIndex(x => x.includes('nome')), b = h.findIndex(x => x.includes('foto'));
+  if (a < 0 || b < 0) throw Error('a planilha não tem as colunas NOME e FOTO');
+  const mapa = {}; R.slice(1).forEach(r => { const u = urlFoto(r[b]); if (norm(r[a]) && u) mapa[norm(r[a])] = u; }); const up = {};
+  for (const [id, p] of Object.entries(S.sono)) { const u = p?.nome && !p.foto && mapa[norm(p.nome)]; if (u) up[id + '/foto'] = await copiarFoto(u).catch(() => u); } // se o Google não deixar copiar, guarda o link
+  const n = Object.keys(up).length; if (!n) return toast('Nenhuma foto nova na planilha para quem está sem foto');
+  await refS.update(up); toast(`${pl(n, 'foto trazida', 'fotos trazidas')} para o site`);
+}
+const LADO = 360;
+const copiarFoto = u => new Promise((ok, no) => { const i = new Image(), t = setTimeout(() => no(Error('tempo')), 8000); i.crossOrigin = 'anonymous'; i.onerror = no; i.onload = () => { clearTimeout(t); try { const c = document.createElement('canvas'), k = Math.max(LADO / i.width, LADO / i.height); c.width = c.height = LADO; c.getContext('2d').drawImage(i, (LADO - i.width * k) / 2, (LADO - i.height * k) / 2, i.width * k, i.height * k); ok(c.toDataURL('image/jpeg', .82)); } catch (e) { no(e); } }; i.src = u; });
+
+// Escolher e enquadrar a foto. Devolve um JPEG quadrado e leve, que fica no próprio banco.
+let fotoPara = null;
+function escolherFoto(fn) { fotoPara = fn; const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.id = 'fotoArq'; i.hidden = true; i.onchange = () => { if (i.files[0]) recortar(i.files[0]); i.remove(); }; $('#fotoArq')?.remove(); document.body.append(i); i.click(); }
+async function recortar(f) {
+  const url = URL.createObjectURL(f), im = new Image(); im.src = url;
+  try { await im.decode(); } catch { URL.revokeObjectURL(url); return toast('Não consegui abrir essa imagem. Use uma foto JPG ou PNG.'); }
+  abrir(`<h3>Enquadre a foto</h3><p class="sub">Arraste para posicionar e use a barra para aproximar.</p><canvas id="rc" width="${LADO}" height="${LADO}" tabindex="0" aria-label="Prévia da foto. Use as setas para mover"></canvas><label class="sr" for="rz">Aproximar</label><input type="range" id="rz" min="1" max="4" step="0.01" value="1"><div class="rod"><button class="bt" data-act="fechar">Cancelar</button><button class="bt p" id="rOk">Usar esta foto</button></div>`);
+  const c = $('#rc'), g = c.getContext('2d'), base = Math.max(LADO / im.naturalWidth, LADO / im.naturalHeight); let z = 1, x = 0, y = 0;
+  const pinta = () => { const w = im.naturalWidth * base * z, h = im.naturalHeight * base * z, mx = (w - LADO) / 2, my = (h - LADO) / 2; x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); g.fillStyle = '#fff'; g.fillRect(0, 0, LADO, LADO); g.imageSmoothingQuality = 'high'; g.drawImage(im, (LADO - w) / 2 + x, (LADO - h) / 2 + y, w, h); };
+  if (im.naturalHeight > im.naturalWidth) y = (im.naturalHeight * base - LADO) * .2; pinta(); // retrato: começa mais perto do rosto
+  let p = null; c.onpointerdown = e => { p = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); }; c.onpointerup = c.onpointercancel = () => p = null;
+  c.onpointermove = e => { if (!p) return; const k = LADO / c.clientWidth; x += (e.clientX - p[0]) * k; y += (e.clientY - p[1]) * k; p = [e.clientX, e.clientY]; pinta(); };
+  const zoom = v => { const n = Math.max(1, Math.min(4, v)); x *= n / z; y *= n / z; z = n; $('#rz').value = z; pinta(); };
+  c.onwheel = e => { e.preventDefault(); zoom(z * (e.deltaY < 0 ? 1.08 : .93)); }; $('#rz').oninput = e => zoom(+e.target.value);
+  c.onkeydown = e => { const d = { ArrowLeft: [12, 0], ArrowRight: [-12, 0], ArrowUp: [0, 12], ArrowDown: [0, -12] }[e.key]; if (d) { e.preventDefault(); x += d[0]; y += d[1]; pinta(); } };
+  dlg.addEventListener('close', () => URL.revokeObjectURL(url), { once: true });
+  $('#rOk').onclick = () => { const d = c.toDataURL('image/jpeg', .82), fn = fotoPara; dlg.close(); fn?.(d); };
+}
+function fotoPessoa(id) {
+  const p = S.sono[id]; if (!p) return; const salvar = (foto, msg) => { const antes = p.foto || null; refS.child(id).update({ foto }).then(() => toast(msg, () => refS.child(id).update({ foto: antes }).catch(erro)), erro); };
+  const trocar = () => escolherFoto(d => semBanco() || salvar(d, `Foto de ${p.nome} salva`)); if (!p.foto) return trocar();
+  abrir(`<h3>Foto de ${esc(p.nome)}</h3><div class="fotona">${av(p.nome)}</div><div class="rod"><button class="bt perigo" id="fT">Tirar foto</button><button class="bt p" id="fN2">Escolher outra</button></div>`);
+  $('#fN2').onclick = () => { dlg.close(); trocar(); }; $('#fT').textContent = 'Remover foto'; $('#fT').onclick = () => { dlg.close(); salvar(null, `Foto de ${p.nome} removida`); };
+}
 
 // ================== NAVEGAÇÃO ==================
 const TELAS = { inicio: tInicio, escala: tEscala, ranking: tRanking, montar: tMontar, equipe: tEquipe };
@@ -723,13 +787,19 @@ function mostrar(p) {
 function pintar() { uiAdmin(); if (S.pg) TELAS[S.pg](false); if (S.dia && dlg.open) verDia(S.dia); }
 function uiAdmin() { $$('.so-adm').forEach(b => b.hidden = !S.admin); $$('nav .cad').forEach(c => c.style.display = S.admin ? 'none' : ''); }
 function cenaNoPainel() { if (!$('#abertura').hidden) return; if (S.pg === 'inicio') { Cena.montar($('#heroi'), 'heroi'); Cena.entrar = 0; Cena.alvo = 1; if (CALMO) Cena.amp = 1; Cena.ligar(); } else Cena.desligar(); }
+const irDestino = () => { const d = S.destino || 'montar'; S.destino = ''; location.hash === '#' + d ? rota() : location.hash = d; };
 function login() {
   abrir(`<h3>Área do administrador</h3><p class="sub">Para montar a escala, trocar pessoas e cadastrar a equipe.</p>
-  <form id="fL"><label class="c" for="senha">Senha</label><input type="password" id="senha" autocomplete="current-password"><p class="erro" id="eL" role="alert"></p><div class="rod"><button class="bt p">Entrar como administrador</button></div></form>`);
+  <form id="fL"><label class="c" for="senha">Senha</label><input type="password" id="senha" autocomplete="current-password"><p class="erro" id="eL" role="alert"></p><div class="rod"><button class="bt p" id="bL">Entrar como administrador</button></div></form>`);
   $('#senha').focus();
-  $('#fL').onsubmit = e => { e.preventDefault();
-    if ($('#senha').value === SENHA_ADMIN) { S.admin = true; sess('sonoAdmin', '1'); dlg.close(); uiAdmin(); toast('Modo administrador ligado'); const d = S.destino || 'montar'; S.destino = ''; location.hash === '#' + d ? rota() : location.hash = d; }
-    else { $('#eL').textContent = 'Senha incorreta. Confira e digite de novo.'; $('#fL').classList.remove('treme'); void $('#fL').offsetWidth; $('#fL').classList.add('treme'); $('#senha').select(); } };
+  $('#fL').onsubmit = async e => { e.preventDefault(); const f = $('#fL'), bt = $('#bL');
+    if (!auth) { $('#eL').textContent = 'Sem conexão com o login. Verifique a internet e recarregue.'; return; }
+    if (!$('#senha').value) { $('#eL').textContent = 'Digite a senha.'; return; }
+    bt.disabled = true; bt.textContent = 'Entrando…'; $('#eL').textContent = '';
+    try { await auth.signInWithEmailAndPassword(ADMIN_EMAIL, $('#senha').value); S.admin = true; uiAdmin(); if (dlg.open) { dlg.close(); irDestino(); } toast('Modo administrador ligado'); }
+    catch (x) { if (!f.isConnected) return; bt.disabled = false; bt.textContent = 'Entrar como administrador'; const c = x.code || '';
+      $('#eL').textContent = /operation-not-allowed|configuration-not-found/.test(c) ? 'O login por senha ainda não foi ativado no Firebase. Siga o passo 1 do guia.' : /user-not-found/.test(c) ? 'O usuário administrador ainda não foi criado no Firebase. Siga o passo 2 do guia.' : /too-many/.test(c) ? 'Muitas tentativas. Espere alguns minutos.' : /network/.test(c) ? 'Sem internet. Verifique a conexão e tente de novo.' : /wrong-password|invalid-(login-)?credential|INVALID_LOGIN/.test(c + x.message) ? 'Senha incorreta. Confira e digite de novo.' : 'Não foi possível entrar (' + (c || 'erro desconhecido') + ').';
+      f.classList.remove('treme'); void f.offsetWidth; f.classList.add('treme'); $('#senha').select(); } };
 }
 
 // ================== INÍCIO ==================
@@ -866,13 +936,17 @@ function tMontar() {
     <div class="campo"><span class="rot">Trocar de pessoa</span><div class="dias"><button data-act="rPor" data-k="semana" ${press(r.por === 'semana')}>A cada semana</button><button data-act="rPor" data-k="dia" ${press(r.por === 'dia')}>A cada dia</button></div></div>
     <div class="campo"><label class="c" for="rEv">Tipo do evento</label><input type="text" id="rEv" value="${esc(r.evento)}" autocomplete="off"></div>
     <label class="check"><input type="checkbox" id="rPular" ${r.pular ? 'checked' : ''}>Pular dias que já têm alguém</label></div>`;
-  $('#pg-montar').innerHTML = `<div class="cab"><div><h2>Montar escala</h2><p>Escale uma pessoa por vez ou gere o rodízio de vários meses de uma vez só.</p></div></div>
-  <div class="abas"><button data-act="aba" data-k="um" ${press(S.aba === 'um')}>Escalar uma pessoa</button><button data-act="aba" data-k="rod" ${press(S.aba === 'rod')}>Rodízio automático</button></div>
-  <div class="montar">${S.aba === 'um' ? um : ro}<div class="painel prev" id="previa"></div></div>`;
+  const im = `<div class="painel"><h3>Trazer a escala pronta</h3>
+    <ol class="passos"><li><b>Baixe a planilha modelo</b><span>Ela já vem com as próximas datas de culto e a lista da equipe.</span><button class="bt" data-act="modelo">${ico('baixar')}Baixar planilha modelo</button></li>
+    <li><b>Preencha a coluna SONOPLASTA</b><span>Linhas sem nome são ignoradas. Evento vazio entra como Culto.</span></li>
+    <li><b>Envie o arquivo preenchido</b><label class="solta" id="solta"><input type="file" id="arq" class="sr" accept=".xlsx,.csv">${ico('planilha')}<span>${S.imp ? esc(S.imp.arq) : 'Escolha o arquivo ou solte aqui'}</span><small>Excel (.xlsx) ou CSV</small></label></li></ol></div>`;
+  $('#pg-montar').innerHTML = `<div class="cab"><div><h2>Montar escala</h2><p>Escale uma pessoa por vez, gere o rodízio de vários meses ou importe uma planilha.</p></div></div>
+  <div class="abas"><button data-act="aba" data-k="um" ${press(S.aba === 'um')}>Uma pessoa</button><button data-act="aba" data-k="rod" ${press(S.aba === 'rod')}>Rodízio</button><button data-act="aba" data-k="imp" ${press(S.aba === 'imp')}>Planilha</button></div>
+  <div class="montar">${S.aba === 'um' ? um : S.aba === 'rod' ? ro : im}<div class="painel prev" id="previa"></div></div>`;
   previa(); if (id && $('#' + id)) { $('#' + id).focus(); if (pos !== null) $('#' + id).setSelectionRange(pos, pos); }
 }
 function previa() {
-  const el = $('#previa'); if (!el) return;
+  const el = $('#previa'); if (!el) return; if (S.aba === 'imp') return previaImp(el);
   if (S.aba === 'um') {
     const ds = S.data ? diasDe(S.data, S.modo) : [], o = ocupados(), ch = ds.filter(d => o[d]), ok = ds.length && S.quem && S.evento.trim();
     el.innerHTML = `<h3>Como vai ficar</h3>${ds.length ? ds.map(d => { const x = D(d); return `<div class="lin" style="grid-template-columns:62px auto minmax(0,1fr)"><div class="dt">${p2(x.getDate())}<small>${DIA[x.getDay()]}, ${MES[x.getMonth()].slice(0, 3).toLowerCase()}</small></div>${S.quem ? av(S.quem) : '<span></span>'}<div><b>${esc(S.quem || 'Escolha a pessoa')}</b><span class="e">${esc(S.evento || 'Escolha o evento')}</span></div></div>`; }).join('') : '<p class="vazio">Escolha uma data.</p>'}
@@ -891,18 +965,96 @@ function salvarItens(it, msg) {
   gravar(it.map(({ data, sonoplasta, evento }) => ({ data, sonoplasta, evento }))).then(ks => { const d = D(it[0].data); S.mes = d.getMonth(); S.ano = d.getFullYear(); toast(msg, () => apagar(ks)); return true; }, e => { erro(e); return false; }).then(ok => { salvando = false; if (ok) { S.evento = ''; S.quem = ''; if (S.aba === 'rod') location.hash = 'escala'; else if (S.pg === 'montar') tMontar(); } });
 }
 
+// ================== PLANILHA (MODELO E IMPORTAÇÃO) ==================
+let xl; // a biblioteca de Excel só é baixada quando alguém usa a planilha
+const excel = () => window.ExcelJS ? Promise.resolve(window.ExcelJS) : xl ??= new Promise((ok, no) => { const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'; s.integrity = 'sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz'; s.crossOrigin = 'anonymous';
+  s.onload = () => ok(window.ExcelJS); s.onerror = () => { xl = null; s.remove(); no(Error('biblioteca de Excel indisponível')); }; document.head.append(s); });
+async function baixarModelo() {
+  toast('Preparando a planilha…'); const X = await excel(), wb = new X.Workbook(), s = wb.addWorksheet('Escala', { views: [{ state: 'frozen', ySplit: 1 }] }), g = wb.addWorksheet('Como preencher'), N = nomes();
+  const fonte = { name: 'Arial', size: 11 }, topo = r => r.eachCell(c => { c.font = { ...fonte, bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF3C3489' } }; });
+  s.columns = [{ width: 14 }, { width: 13 }, { width: 28 }, { width: 26 }]; topo(s.addRow(['DATA', 'DIA', 'SONOPLASTA', 'EVENTO']));
+  const o = ocupados(), datas = []; for (let d = hoje(), i = 0; datas.length < 78 && i < 900; d = mais(d, 1), i++) if (FORTE.includes(D(d).getDay()) && !o[d]) datas.push(d);
+  for (let i = 0; i < 200; i++) { const n = i + 2, d = datas[i], [a, m, x] = d ? d.split('-').map(Number) : [];
+    const r = s.addRow([d ? new Date(Date.UTC(a, m - 1, x)) : null, { formula: `IF(A${n}="","",CHOOSE(WEEKDAY(A${n}),"Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"))`, result: d ? DIAG[D(d).getDay()] : '' }, null, d ? 'Culto' : null]);
+    for (let c = 1; c < 5; c++) { r.getCell(c).font = fonte; r.getCell(c).alignment = { horizontal: 'left' }; } r.getCell(1).numFmt = 'dd/mm/yyyy'; r.getCell(3).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF3DC' } };
+    if (N.length) r.getCell(3).dataValidation = { type: 'list', allowBlank: true, showErrorMessage: false, formulae: [`'Como preencher'!$A$14:$A$${13 + N.length}`] }; }
+  g.columns = [{ width: 34 }, { width: 16 }, { width: 28 }, { width: 26 }];
+  [['Como preencher'], ['1. Na aba Escala, escolha o nome na coluna SONOPLASTA (amarela).'], ['2. Mude, apague ou acrescente datas à vontade. Formato: dia/mês/ano.'], ['3. Escreva o evento, se não for culto. Linhas sem nome são ignoradas.'], ['4. Não mude os títulos das colunas. A coluna DIA se preenche sozinha.'], ['5. No site: Montar, Planilha, envie o arquivo.'], [], ['Exemplo de linha preenchida'], ['DATA', 'DIA', 'SONOPLASTA', 'EVENTO'], ['03/01/2027', 'Domingo', N[0] || 'Nome da pessoa', 'Culto'], [], ['Equipe cadastrada no site'], ['NOME'], ...N.map(n => [n])].forEach((l, i) => { const r = g.addRow(l); r.eachCell(c => c.font = { ...fonte, bold: [0, 7, 11].includes(i), size: i ? 11 : 14 }); if (i === 8 || i === 12) topo(r); });
+  baixar(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'modelo-escala-sonoplastia.xlsx'); toast('Planilha modelo baixada');
+}
+const celula = v => v == null ? '' : v instanceof Date ? v : typeof v === 'object' ? (v.richText ? v.richText.map(t => t.text).join('') : v.result !== undefined ? celula(v.result) : v.text !== undefined ? celula(v.text) : '') : v;
+function lerData(v) { // aceita data do Excel, número de série, 03/01/2027, 3/1/27 e 2027-01-03
+  if (v instanceof Date) return isNaN(v) ? '' : new Date(v.getTime() + 432e5).toISOString().slice(0, 10);
+  if (/^\d{5}(\.\d+)?$/.test(String(v))) return new Date(Math.round((+v - 25569) * 864e5)).toISOString().slice(0, 10);
+  const t = String(v).trim(); let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/), a, b, c;
+  if (m) [, a, b, c] = m; else if ((m = t.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4}|\d{2})\b/))) { [, c, b, a] = m; if (a.length === 2) a = '20' + a; } else return '';
+  const s = `${a}-${p2(b)}-${p2(c)}`, d = D(s); return !isNaN(d) && iso(d) === s ? s : '';
+}
+async function lerArquivo(f) {
+  try {
+    if (f.size > 5e6) throw Error('O arquivo passa de 5 MB.'); let folhas;
+    if (/\.csv$/i.test(f.name)) { const b = await f.arrayBuffer(); let t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { t = new TextDecoder('windows-1252').decode(b); }
+      t = t.replace(/^\ufeff/, ''); const l1 = t.split('\n')[0]; folhas = [csv(l1.split(';').length > l1.split(',').length ? t.replace(/,/g, '\u0001').replace(/;/g, ',') : t).map(r => r.map(c => c.replace(/\u0001/g, ',')))]; }
+    else if (/\.xlsx$/i.test(f.name)) { const X = await excel().catch(() => { throw Error('Sem internet para abrir o Excel. Tente de novo.'); }), wb = new X.Workbook();
+      try { await wb.xlsx.load(await f.arrayBuffer()); } catch { throw Error('Não consegui abrir esse arquivo. Salve de novo como .xlsx e tente outra vez.'); }
+      folhas = wb.worksheets.map(w => { const R = []; w.eachRow({ includeEmpty: true }, (r, n) => { const l = []; r.eachCell({ includeEmpty: true }, (c, k) => l[k - 1] = celula(c.value)); R[n - 1] = l; }); return R; }); }
+    else throw Error('Envie um arquivo .xlsx ou .csv.');
+    let achou; for (const R of folhas) { for (let i = 0; i < Math.min(R.length, 15) && !achou; i++) { const h = Array.from(R[i] || [], norm), d = h.indexOf('data'), q = h.findIndex(x => x === 'sonoplasta' || x === 'nome'), e = h.findIndex(x => x.startsWith('evento') || x === 'tipo'); if (d >= 0 && q >= 0) achou = { R, i, d, q, e }; } if (achou) break; }
+    if (!achou) throw Error('Não achei as colunas DATA e SONOPLASTA. Use a planilha modelo.');
+    const { R, i, d, q, e } = achou, linhas = [], erros = [];
+    for (let k = i + 1; k < R.length; k++) { const r = R[k] || [], nome = String(r[q] ?? '').trim().replace(/\s+/g, ' '); if (!nome) continue; const data = lerData(r[d] ?? ''); data ? linhas.push({ data, nome, evento: String((e >= 0 ? r[e] : '') || '').trim() || 'Culto' }) : erros.push(`Linha ${k + 1}: a data de ${nome} não foi entendida`); }
+    if (!linhas.length && !erros.length) throw Error('A planilha não tem nenhum nome preenchido na coluna SONOPLASTA.');
+    S.imp = { arq: f.name, linhas, erros, mapa: {} };
+  } catch (x) { S.imp = { arq: f.name, linhas: [], erros: [x.message], mapa: {} }; }
+  if (S.pg === 'montar' && S.aba === 'imp') { tMontar(); if (innerWidth <= 1180) $('#previa').scrollIntoView({ behavior: CALMO ? 'auto' : 'smooth' }); }
+}
+function planoImp() {
+  const I = S.imp, N = nomes(), acha = Object.fromEntries(N.map(n => [norm(n), n])), fora = [...new Map(I.linhas.filter(l => !acha[norm(l.nome)]).map(l => [norm(l.nome), l.nome])).entries()];
+  const pend = fora.filter(([k]) => !I.mapa[k] || (I.mapa[k] !== '+' && !N.includes(I.mapa[k]))), quem = l => acha[norm(l.nome)] || (I.mapa[norm(l.nome)] && I.mapa[norm(l.nome)] !== '+' ? I.mapa[norm(l.nome)] : fora.find(f => f[0] === norm(l.nome))[1]);
+  const L = lista(), chave = e => `${e.data}|${norm(e.sonoplasta)}|${norm(e.evento)}`, tem = new Set(L.map(chave)), dia = new Set(L.map(e => e.data)), visto = new Set(), novas = [], pular = new Set(); let iguais = 0; const manter = new Set();
+  I.linhas.forEach(l => { const e = { data: l.data, sonoplasta: quem(l), evento: l.evento }, c = chave(e); if (visto.has(c)) return; visto.add(c);
+    if (tem.has(c)) { iguais++; manter.add(c); } else if (dia.has(l.data) && S.impModo === 'pular') pular.add(l.data); else novas.push(e); });
+  const datas = new Set(I.linhas.map(l => l.data)), sai = S.impModo === 'trocar' ? L.filter(e => datas.has(e.data) && !manter.has(chave(e))) : [];
+  const ocup = [...datas].filter(d => L.some(e => e.data === d && !manter.has(chave(e)))).sort();
+  novas.sort((a, b) => a.data.localeCompare(b.data)); return { N, fora, pend, novas, iguais, pular: pular.size, sai, ocup, cad: fora.filter(([k]) => I.mapa[k] === '+').map(f => f[1]) };
+}
+function previaImp(el) {
+  const I = S.imp; if (!I) { el.innerHTML = '<h3>Conferência</h3><p class="vazio">Depois de enviar, você confere tudo aqui. Nada é salvo antes de você confirmar.</p>'; return; }
+  const P = planoImp(), gr = {}, press = c => `aria-pressed="${c}"`; P.novas.forEach(p => (gr[p.data.slice(0, 7)] ??= []).push(p)); const pri = n => norm(n).split(' ')[0];
+  el.innerHTML = `<h3>${P.novas.length ? pl(P.novas.length, 'escala para importar', 'escalas para importar') : 'Nada novo para importar'}</h3>
+  ${I.erros.length ? `<div class="aviso">${I.erros.slice(0, 6).map(esc).join('<br>')}${I.erros.length > 6 ? `<br>E mais ${I.erros.length - 6} linhas com problema.` : ''}</div>` : ''}
+  ${P.fora.map(([k, n]) => `<div class="campo" style="margin-bottom:14px"><label class="c" for="mp-${esc(k)}">${esc(n)} não está na equipe. Quem é?</label><select id="mp-${esc(k)}" data-mapa="${esc(k)}"><option value="">Escolha</option><option value="+" ${I.mapa[k] === '+' ? 'selected' : ''}>Pessoa nova, cadastrar</option>${[...P.N].sort((a, b) => (pri(b) === pri(n)) - (pri(a) === pri(n))).map(x => `<option ${I.mapa[k] === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`).join('')}
+  ${P.ocup.length ? `<div class="campo" style="margin-bottom:14px"><span class="rot">${pl(P.ocup.length, 'dia já tem', 'dias já têm')} outra pessoa no site (${P.ocup.slice(0, 3).map(curta).join(', ')}${P.ocup.length > 3 ? '…' : ''})</span><div class="dias"><button data-act="impModo" data-k="pular" ${press(S.impModo === 'pular')}>Manter o do site</button><button data-act="impModo" data-k="trocar" ${press(S.impModo === 'trocar')}>Usar o da planilha</button></div></div>` : ''}
+  ${P.iguais ? `<p class="vazio" style="padding:0 0 10px">${pl(P.iguais, 'escala já estava', 'escalas já estavam')} no site e não será repetida.</p>` : ''}
+  ${P.novas.length ? `<div class="rolagem">${Object.entries(gr).map(([m, v]) => `<p class="rot" style="margin:14px 0 4px">${MES[+m.slice(5) - 1]} ${m.slice(0, 4)}</p>${v.map(e => `<div class="lin">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><span class="e">${DIA[D(e.data).getDay()].toLowerCase()} ${curta(e.data)}, ${esc(e.evento)}</span></div></div>`).join('')}`).join('')}</div>` : ''}
+  <button class="bt p" data-act="importar" ${P.novas.length && !P.pend.length ? '' : 'disabled'}>${P.pend.length ? 'Diga quem é cada nome acima' : 'Importar para a escala'}</button><button class="bt" style="margin-top:8px" data-act="impLimpar">Descartar arquivo</button>`;
+}
+async function importar() {
+  if (semBanco() || salvando || !S.imp) return; const P = planoImp(); if (!P.novas.length || P.pend.length) return; salvando = true;
+  try {
+    const gente = {}; P.cad.forEach(n => gente[refS.push().key] = { nome: n }); if (P.cad.length) await refS.update(gente);
+    const up = {}, volta = {}, ts = new Date().toISOString(); P.novas.forEach(e => { const k = refE.push().key; up[k] = { ...e, timestamp: ts }; volta[k] = null; });
+    P.sai.forEach(({ id }) => { up[id] = null; volta[id] = S.escala[id]; }); await refE.update(up);
+    const d = D(P.novas[0].data); S.mes = d.getMonth(); S.ano = d.getFullYear(); S.imp = null; salvando = false; location.hash = 'escala';
+    toast(`${pl(P.novas.length, 'escala importada', 'escalas importadas')}`, () => refE.update(volta).then(() => P.cad.length && refS.update(Object.fromEntries(Object.keys(gente).map(k => [k, null])))).then(() => toast('Importação desfeita'), erro));
+  } catch (e) { salvando = false; erro(e); }
+}
+document.addEventListener('change', e => { if (e.target.id === 'arq' && e.target.files[0]) lerArquivo(e.target.files[0]); if (e.target.dataset.mapa) { S.imp.mapa[e.target.dataset.mapa] = e.target.value; previa(); } });
+['dragover', 'dragleave', 'drop'].forEach(t => document.addEventListener(t, e => { const z = $('.pg.at #solta'); if (!z) return; e.preventDefault(); z.classList.toggle('sobre', t === 'dragover' && z.contains(e.target)); if (t === 'drop' && z.contains(e.target) && e.dataTransfer.files[0]) lerArquivo(e.dataTransfer.files[0]); }));
+
 // ================== EQUIPE ==================
 function tEquipe() {
   const at = document.activeElement?.id === 'novo', val = $('#novo')?.value || '', L = lista(), a = String(new Date().getFullYear());
   const it = Object.entries(S.sono).filter(([, s]) => s?.nome).sort((x, y) => x[1].nome.localeCompare(y[1].nome, 'pt-BR'));
-  $('#pg-equipe').innerHTML = `<div class="cab"><div><h2>Equipe</h2><p>As fotos vêm da planilha do Google. O nome aqui precisa ser igual ao da planilha.</p></div></div>
-  <form class="novo" id="fN"><label class="sr" for="novo">Nome do sonoplasta</label><input type="text" id="novo" placeholder="Nome do sonoplasta" autocomplete="off" value="${esc(val)}"><button class="bt p">${ico('mais')}Cadastrar</button></form><p class="erro" id="eN" role="alert"></p>
-  <div class="equipe">${it.map(([id, s]) => { const m = L.filter(e => norm(e.sonoplasta) === norm(s.nome)), p = m.find(e => e.data >= hoje()); return `<div class="membro">${av(s.nome)}<div><b>${esc(s.nome)}</b><small>${pl(m.filter(e => e.data.startsWith(a)).length, 'escala', 'escalas')} em ${a}</small><small>${p ? 'Próxima: ' + DIA[D(p.data).getDay()].toLowerCase() + ' ' + curta(p.data) : 'Sem escala marcada'}</small></div><button class="bt q" data-act="tirarPessoa" data-id="${esc(id)}" aria-label="Remover ${esc(s.nome)}">${ico('lixo')}</button></div>`; }).join('') || '<p class="vazio">Ninguém cadastrado ainda. Digite o primeiro nome acima.</p>'}</div>`;
+  $('#pg-equipe').innerHTML = `<div class="cab"><div><h2>Equipe</h2><p>Cadastre as pessoas com nome e foto. Para trocar uma foto, toque nela.</p></div>${it.some(([, s]) => !s.foto) && it.length ? `<button class="bt" data-act="trazerFotos">${ico('baixar')}Trazer fotos da planilha antiga</button>` : ''}</div>
+  <form class="novo" id="fN"><button type="button" class="fotoN" data-act="fotoNova" aria-label="${S.fotoNova ? 'Trocar a foto escolhida' : 'Escolher foto'}">${S.fotoNova ? `<img src="${S.fotoNova}" alt="">` : ico('camera')}</button><label class="sr" for="novo">Nome do sonoplasta</label><input type="text" id="novo" placeholder="Nome do sonoplasta" autocomplete="off" value="${esc(val)}"><button class="bt p">${ico('mais')}Cadastrar</button></form><p class="erro" id="eN" role="alert"></p>
+  <div class="equipe">${it.map(([id, s]) => { const m = L.filter(e => norm(e.sonoplasta) === norm(s.nome)), p = m.find(e => e.data >= hoje()); return `<div class="membro"><button class="fotoB" data-act="foto" data-id="${esc(id)}" aria-label="${s.foto ? 'Trocar' : 'Adicionar'} foto de ${esc(s.nome)}">${av(s.nome)}<span class="cam">${ico('camera')}</span></button><div><b>${esc(s.nome)}</b><small>${pl(m.filter(e => e.data.startsWith(a)).length, 'escala', 'escalas')} em ${a}</small><small>${p ? 'Próxima: ' + DIA[D(p.data).getDay()].toLowerCase() + ' ' + curta(p.data) : 'Sem escala marcada'}</small></div><button class="bt q" data-act="tirarPessoa" data-id="${esc(id)}" aria-label="Remover ${esc(s.nome)}">${ico('lixo')}</button></div>`; }).join('') || '<p class="vazio">Ninguém cadastrado ainda. Digite o primeiro nome acima.</p>'}</div>`;
   if (at) { const i = $('#novo'); i.focus(); i.setSelectionRange(val.length, val.length); }
   $('#fN').onsubmit = e => { e.preventDefault(); const i = $('#novo'), n = i.value.trim().replace(/\s+/g, ' ');
     if (!n) { $('#eN').textContent = 'Digite o nome da pessoa.'; return i.focus(); }
     if (nomes().some(x => norm(x) === norm(n))) { $('#eN').textContent = `${n} já está na equipe.`; return i.select(); }
-    if (semBanco()) return; i.value = ''; refS.push({ nome: n }).then(() => toast(`${n} entrou na equipe`), err => { erro(err); $('#novo').value = n; }); };
+    if (semBanco()) return; const foto = S.fotoNova; i.value = ''; S.fotoNova = ''; refS.push(foto ? { nome: n, foto } : { nome: n }).then(() => toast(`${n} entrou na equipe`), err => { S.fotoNova = foto; erro(err); tEquipe(); $('#novo').value = n; }); };
 }
 function tirarPessoa(id) { const s = S.sono[id]; if (!s) return; const n = lista().filter(e => norm(e.sonoplasta) === norm(s.nome) && e.data >= hoje()).length;
   confirmar(`Remover ${s.nome}?`, n ? `Ainda há ${pl(n, 'escala futura', 'escalas futuras')} com esse nome. Elas continuam no calendário até você trocar.` : 'O histórico de escalas dessa pessoa continua guardado.', 'Remover da equipe', () => refS.child(id).remove().then(() => toast(`${s.nome} saiu da equipe`, () => refS.child(id).set(s).catch(erro)), erro)); }
@@ -910,7 +1062,7 @@ function tirarPessoa(id) { const s = S.sono[id]; if (!s) return; const n = lista
 // ================== CLIQUES ==================
 const ACT = {
   fechar: () => dlg.close(), rever: () => { sess('sonoEntrou', null); abertura(); },
-  sair: () => { S.admin = false; sess('sonoAdmin', null); uiAdmin(); toast('Você saiu do modo administrador'); SO_ADMIN.includes(S.pg) ? location.hash = 'inicio' : pintar(); },
+  sair: () => { S.admin = false; auth?.signOut(); uiAdmin(); toast('Você saiu do modo administrador'); SO_ADMIN.includes(S.pg) ? location.hash = 'inicio' : pintar(); },
   ics, zap, png: () => png().catch(e => { console.error(e); toast('Não foi possível gerar a imagem neste navegador.'); }),
   dia: d => verDia(d.d), trocar: d => semBanco() || trocar(d.id), tirar: d => semBanco() || tirar(d.id), tirarPessoa: d => semBanco() || tirarPessoa(d.id),
   escalarDia: d => { dlg.close(); S.aba = 'um'; S.modo = 'dia'; S.data = d.d; location.hash = 'montar'; },
@@ -921,6 +1073,9 @@ const ACT = {
   rGente: d => { const g = S.rod.gente, i = g.indexOf(d.q); i < 0 ? g.push(d.q) : g.splice(i, 1); tMontar(); }, rTodos: () => { const n = nomes(); S.rod.gente = S.rod.gente.length === n.length ? [] : [...S.rod.gente, ...n.filter(x => !S.rod.gente.includes(x))]; tMontar(); },
   rDia: d => { const g = S.rod.dias, i = g.indexOf(+d.n); i < 0 ? g.push(+d.n) : g.splice(i, 1); tMontar(); }, rPor: d => { S.rod.por = d.k; tMontar(); },
   salvar: () => { const ds = diasDe(S.data, S.modo); salvarItens(ds.map(data => ({ data, sonoplasta: S.quem, evento: S.evento.trim() })), `${S.quem} escalado em ${pl(ds.length, 'dia', 'dias')}`); },
+  foto: d => semBanco() || fotoPessoa(d.id), fotoNova: () => escolherFoto(f => { S.fotoNova = f; tEquipe(); $('#novo').focus(); }), trazerFotos: () => trazerFotos().catch(erro),
+  modelo: () => baixarModelo().catch(e => { console.error(e); toast('Não foi possível gerar o modelo. Verifique a internet e tente de novo.'); }),
+  impModo: d => { S.impModo = d.k; previa(); }, importar, impLimpar: () => { S.imp = null; tMontar(); },
   salvarRod: () => { const P = plano(); salvarItens(P, `Rodízio salvo: ${pl(P.length, 'escala', 'escalas')}`); }
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const foco = b.closest('.pg') && b.dataset; ACT[b.dataset.act]?.(b.dataset);
@@ -960,7 +1115,7 @@ $('#abEntrar').onclick = subir; $('#abAdm').onclick = () => { irAdmin = true; su
 $('#abSom').onclick = () => { Som.alternar(); uiSom(); if (Som.ativo && vol > .03) { Som.iniciar(); Som.nivel(vol); } };
 
 // ================== INÍCIO DE TUDO ==================
-uiAdmin(); conectar(); carregarFotos();
+uiAdmin(); conectar();
 if (sess('sonoEntrou') === '1') { ab.hidden = true; rota(); } else { rota(); if (dlg.open) dlg.close(); abertura(); }
 addEventListener('hashchange', rota);
 </script>
