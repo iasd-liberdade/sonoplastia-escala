@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="e38b273ef8f0">
+<meta name="versao" content="994120377c17">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -1200,7 +1200,9 @@ async function desenhaMes(ano, mes, { altura = 0, k = 1, claro = false } = {}) {
   const lado = Math.min(...lar.filter((_, i) => usa[i])) >= 180, mede = document.createElement('canvas').getContext('2d'), larEv = e => lar[D(e.data).getDay()] - (lado ? 87 : 14);
   mede.font = `500 ${lado ? 20 : 18}px "Instrument Sans", sans-serif`;
   const linhasEv = e => { const m = larEv(e), L = ['']; (e.evento || 'Evento').split(/\s+/).forEach(p => { const u = L.length - 1, j = L[u] ? L[u] + ' ' + p : p; mede.measureText(j).width <= m || !L[u] ? L[u] = j : L.push(p); }); if (L.length > 2) L.splice(1, L.length - 1, L.slice(1).join(' ')); return L.map(t => { if (mede.measureText(t).width <= m) return t; while (t.length > 1 && mede.measureText(t + '…').width > m) t = t.slice(0, -1); return t.trimEnd() + '…'; }); };
-  const hEv = (lado ? 92 : 146) + (M.some(e => linhasEv(e).length > 1) ? 22 : 0), alt = Array.from({ length: sem }, (_, r) => 50 + hEv * Math.max(1, ...[0, 1, 2, 3, 4, 5, 6].map(i => (porDia[r * 7 + i - w0 + 1] || []).length))), soma = () => y0 + alt.reduce((a, x) => a + x + vao, 0) + 82;
+  const hEv = (lado ? 92 : 146) + (M.some(e => linhasEv(e).length > 1) ? 22 : 0),
+    // na regência o evento é o mesmo para todos do dia: aparece uma vez só, embaixo, à direita
+    hNome = lado ? 70 : 118, unido = L => S.eq === 'reg' && L.length > 0 && L.every(e => norm(e.evento || '') === norm(L[0].evento || '')), hDia = L => 50 + (unido(L) ? hNome * L.length + 34 : hEv * Math.max(1, L.length)), alt = Array.from({ length: sem }, (_, r) => { const L = [0, 1, 2, 3, 4, 5, 6].map(i => porDia[r * 7 + i - w0 + 1] || []).filter(l => l.length); return L.length ? Math.max(...L.map(hDia)) : 50 + (S.eq === 'reg' ? hNome : hEv); }), soma = () => y0 + alt.reduce((a, x) => a + x + vao, 0) + 82;
   if (altura > soma()) { const extra = (altura - soma()) / sem; alt.forEach((_, i) => alt[i] += extra); } const Hh = soma();
   const c = document.createElement('canvas'); c.width = W * k; c.height = Math.round(Hh * k); const g = c.getContext('2d'); g.scale(k, k); const T = '"Instrument Sans", sans-serif';
   const gr = g.createRadialGradient(850, 100, 40, 700, 200, Hh); gr.addColorStop(0, '#4d3ab5'); gr.addColorStop(.5, '#231a5e'); gr.addColorStop(1, '#130E33'); g.fillStyle = claro ? '#fff' : gr; g.fillRect(0, 0, W, Hh);
@@ -1214,8 +1216,9 @@ async function desenhaMes(ano, mes, { altura = 0, k = 1, claro = false } = {}) {
   let y = y0; for (let r = 0; r < sem; r++) { for (let i = 0; i < 7; i++) { const d = r * 7 + i - w0 + 1; if (d < 1 || d > nd) continue; const ev = porDia[d] || [], x = xs[i], w = lar[i];
       g.fillStyle = ev.length ? X.cheio : X.vazio; caixa(x, y, w, alt[r]);
       g.fillStyle = ev.length ? X.t : X.num; g.font = ev.length ? '800 28px Anybody, sans-serif' : `600 22px ${T}`; g.fillText(d, x + 13, y + 36);
-      ev.forEach((e, j) => { const [p1, ...rs] = e.sonoplasta.trim().split(/\s+/), p2 = rs.join(' '), ty = y + 50 + j * hEv, evt = linhasEv(e); g.save(); g.beginPath(); g.rect(x, y, w, alt[r]); g.clip();
-        if (lado) { rosto(e.sonoplasta, x + 41, ty + 34, 26); const tx = x + 79, m = w - 79 - 8, s = Math.min(cabe(p1, 700, 25, m), cabe(p2 || p1, 700, 25, m)); g.font = `700 ${s}px Anybody, sans-serif`; g.fillStyle = X.t; g.fillText(p1, tx, ty + (p2 ? 24 : 32)); if (p2) g.fillText(p2, tx, ty + 51); g.font = `500 20px ${T}`; g.fillStyle = X.mudo; evt.forEach((t, q) => g.fillText(t, tx, ty + (p2 ? 76 : 60) + q * 22)); }
+      const um = unido(ev); if (um) { g.font = `600 20px ${T}`; g.fillStyle = X.mudo; g.textAlign = 'right'; let t = ev[0].evento || 'Evento'; for (let s = 20; s > 15 && g.measureText(t).width > w - 24;) g.font = `600 ${--s}px ${T}`; if (g.measureText(t).width > w - 24) { while (t.length > 1 && g.measureText(t + '…').width > w - 24) t = t.slice(0, -1); t = t.trimEnd() + '…'; } g.fillText(t, x + w - 13, y + alt[r] - 14); g.textAlign = 'left'; }
+      ev.forEach((e, j) => { const [p1, ...rs] = e.sonoplasta.trim().split(/\s+/), p2 = rs.join(' '), ty = y + 50 + j * (um ? hNome : hEv), dy = um ? (rs.length ? 5 : 11) : 0, evt = um ? [] : linhasEv(e); g.save(); g.beginPath(); g.rect(x, y, w, alt[r]); g.clip();
+        if (lado) { rosto(e.sonoplasta, x + 41, ty + 34, 26); const tx = x + 79, m = w - 79 - 8, s = Math.min(cabe(p1, 700, 25, m), cabe(p2 || p1, 700, 25, m)); g.font = `700 ${s}px Anybody, sans-serif`; g.fillStyle = X.t; g.fillText(p1, tx, ty + (p2 ? 24 : 32) + dy); if (p2) g.fillText(p2, tx, ty + 51 + dy); g.font = `500 20px ${T}`; g.fillStyle = X.mudo; evt.forEach((t, q) => g.fillText(t, tx, ty + (p2 ? 76 : 60) + q * 22)); }
         else { const cx = x + w / 2, m = w - 12; rosto(e.sonoplasta, cx, ty + 28, 26); const s = Math.min(cabe(p1, 700, 22, m), cabe(p2 || p1, 700, 22, m)); g.textAlign = 'center'; g.font = `700 ${s}px Anybody, sans-serif`; g.fillStyle = X.t; g.fillText(p1, cx, ty + 82); if (p2) g.fillText(p2, cx, ty + 105); g.font = `500 18px ${T}`; g.fillStyle = X.mudo; evt.forEach((t, q) => g.fillText(t, cx, ty + 129 + q * 21)); g.textAlign = 'left'; } g.restore(); }); }
     y += alt[r] + vao; }
   g.fillStyle = X.mudo; g.font = `500 25px ${T}`; g.fillText('Igreja Adventista Liberdade', mg + 4, Hh - 34);
