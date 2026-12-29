@@ -5,7 +5,7 @@
     "escala": {
       ".read": true,
       "$id": {
-        ".write": "auth != null && (auth.token.email === 'admin@sonoplastia-escala.firebaseapp.com' || root.child('acessos').child(auth.uid).child('master').val() === true || root.child('acessos').child(auth.uid).child('som').val() === true)",
+        ".write": "(auth != null && (auth.token.email === 'admin@sonoplastia-escala.firebaseapp.com' || root.child('acessos').child(auth.uid).child('master').val() === true || root.child('acessos').child(auth.uid).child('som').val() === true)) || (data.exists() && newData.exists() && newData.child('troca').isString() && newData.child('data').val() === data.child('data').val() && newData.child('evento').val() === data.child('evento').val() && root.child('trocas').child(newData.child('troca').val()).child('eq').val() === 'som' && root.child('trocas').child(newData.child('troca').val()).child('st').val() === 'aberta' && newData.parent().parent().child('trocas').child(newData.child('troca').val()).child('st').val() === 'aceita' && ((root.child('trocas').child(newData.child('troca').val()).child('esc').val() === $id && root.child('trocas').child(newData.child('troca').val()).child('sai').val() === data.child('sonoplasta').val() && newData.child('sonoplasta').val() === root.child('pessoas').child(root.child('trocas').child(newData.child('troca').val()).child('para').val()).child('nome').val()) || (root.child('trocas').child(newData.child('troca').val()).child('esc2').val() === $id && root.child('trocas').child(newData.child('troca').val()).child('sai2').val() === data.child('sonoplasta').val() && newData.child('sonoplasta').val() === root.child('pessoas').child(root.child('trocas').child(newData.child('troca').val()).child('de').val()).child('nome').val())))",
         ".validate": "newData.hasChildren(['data', 'sonoplasta'])",
         "data": {
           ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
@@ -15,6 +15,9 @@
         },
         "evento": {
           ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "troca": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
         }
       }
     },
@@ -35,7 +38,7 @@
       "escala": {
         ".read": true,
         "$id": {
-          ".write": "auth != null && (auth.token.email === 'admin@sonoplastia-escala.firebaseapp.com' || root.child('acessos').child(auth.uid).child('master').val() === true || root.child('acessos').child(auth.uid).child('reg').val() === true)",
+          ".write": "(auth != null && (auth.token.email === 'admin@sonoplastia-escala.firebaseapp.com' || root.child('acessos').child(auth.uid).child('master').val() === true || root.child('acessos').child(auth.uid).child('reg').val() === true)) || (data.exists() && newData.exists() && newData.child('troca').isString() && newData.child('data').val() === data.child('data').val() && newData.child('evento').val() === data.child('evento').val() && root.child('trocas').child(newData.child('troca').val()).child('eq').val() === 'reg' && root.child('trocas').child(newData.child('troca').val()).child('st').val() === 'aberta' && newData.parent().parent().parent().child('trocas').child(newData.child('troca').val()).child('st').val() === 'aceita' && ((root.child('trocas').child(newData.child('troca').val()).child('esc').val() === $id && root.child('trocas').child(newData.child('troca').val()).child('sai').val() === data.child('sonoplasta').val() && newData.child('sonoplasta').val() === root.child('pessoas').child(root.child('trocas').child(newData.child('troca').val()).child('para').val()).child('nome').val()) || (root.child('trocas').child(newData.child('troca').val()).child('esc2').val() === $id && root.child('trocas').child(newData.child('troca').val()).child('sai2').val() === data.child('sonoplasta').val() && newData.child('sonoplasta').val() === root.child('pessoas').child(root.child('trocas').child(newData.child('troca').val()).child('de').val()).child('nome').val())))",
           ".validate": "newData.hasChildren(['data', 'sonoplasta'])",
           "data": {
             ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
@@ -45,6 +48,9 @@
           },
           "evento": {
             ".validate": "newData.isString() && newData.val().length <= 200"
+          },
+          "troca": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
           }
         }
       },
@@ -177,6 +183,72 @@
           "$outro": {
             ".validate": false
           }
+        }
+      }
+    },
+    "trocas": {
+      ".read": true,
+      "$id": {
+        ".write": "(!data.exists() && newData.child('st').val() === 'aberta' && newData.child('de').val() !== newData.child('para').val() && root.child('pessoas').child(newData.child('de').val()).child('nome').exists() && root.child('pessoas').child(newData.child('para').val()).child('nome').exists() && root.child('pessoas').child(newData.child('para').val()).child(newData.child('eq').val()).val() === true && ((newData.child('eq').val() === 'som' && (root.child('escala').child(newData.child('esc').val()).child('sonoplasta').val() === newData.child('sai').val() && root.child('escala').child(newData.child('esc').val()).child('data').val() === newData.child('data').val())) || (newData.child('eq').val() === 'reg' && (root.child('regencia').child('escala').child(newData.child('esc').val()).child('sonoplasta').val() === newData.child('sai').val() && root.child('regencia').child('escala').child(newData.child('esc').val()).child('data').val() === newData.child('data').val()))) && (!newData.child('esc2').exists() || ((newData.child('eq').val() === 'som' && (root.child('escala').child(newData.child('esc2').val()).child('sonoplasta').val() === newData.child('sai2').val() && root.child('escala').child(newData.child('esc2').val()).child('data').val() === newData.child('data2').val())) || (newData.child('eq').val() === 'reg' && (root.child('regencia').child('escala').child(newData.child('esc2').val()).child('sonoplasta').val() === newData.child('sai2').val() && root.child('regencia').child('escala').child(newData.child('esc2').val()).child('data').val() === newData.child('data2').val()))))) || (!newData.exists() && (auth != null && (auth.token.email === 'admin@sonoplastia-escala.firebaseapp.com' || root.child('acessos').child(auth.uid).child('master').val() === true)))",
+        ".validate": "newData.hasChildren(['eq', 'de', 'para', 'esc', 'sai', 'data', 'st', 'em'])",
+        "eq": {
+          ".validate": "newData.val() === 'som' || newData.val() === 'reg'"
+        },
+        "de": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+        },
+        "para": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+        },
+        "esc": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+        },
+        "sai": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+        },
+        "data": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+        },
+        "esc2": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+        },
+        "sai2": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+        },
+        "data2": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+        },
+        "st": {
+          ".write": "root.child('trocas').child($id).child('st').val() === 'aberta' && newData.exists() && newData.val() !== 'aberta'",
+          ".validate": "newData.val() === 'aberta' || newData.val() === 'recusada' || newData.val() === 'cancelada' || (newData.val() === 'aceita' && ((newData.parent().child('eq').val() === 'som' && newData.parent().parent().parent().child('escala').child(newData.parent().child('esc').val()).child('troca').val() === $id && (!newData.parent().child('esc2').exists() || newData.parent().parent().parent().child('escala').child(newData.parent().child('esc2').val()).child('troca').val() === $id)) || (newData.parent().child('eq').val() === 'reg' && newData.parent().parent().parent().child('regencia').child('escala').child(newData.parent().child('esc').val()).child('troca').val() === $id && (!newData.parent().child('esc2').exists() || newData.parent().parent().parent().child('regencia').child('escala').child(newData.parent().child('esc2').val()).child('troca').val() === $id))))"
+        },
+        "em": {
+          ".validate": "newData.val() === now"
+        },
+        "resp": {
+          ".write": "root.child('trocas').child($id).child('st').val() === 'aberta' && newData.exists()",
+          ".validate": "newData.val() === now"
+        },
+        "msgs": {
+          "$m": {
+            ".write": "!data.exists() && newData.exists() && root.child('trocas').child($id).exists()",
+            ".validate": "newData.hasChildren(['u', 'x', 't'])",
+            "u": {
+              ".validate": "newData.val() === 'de' || newData.val() === 'para'"
+            },
+            "x": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300"
+            },
+            "t": {
+              ".validate": "newData.val() === now"
+            },
+            "$outro": {
+              ".validate": false
+            }
+          }
+        },
+        "$outro": {
+          ".validate": false
         }
       }
     }

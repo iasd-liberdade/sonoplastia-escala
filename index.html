@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="c7e8da5ffe67">
+<meta name="versao" content="4d713f927e51">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -440,6 +440,21 @@ dialog .es-so{width:100%;text-align:center;margin-top:8px}dialog .dias button{ba
   .usu{grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px}.usu .av{grid-row:1/3}.usu .q{grid-column:2/4}.usu .o{grid-column:2;font-size:14px}.usu .v{grid-column:3;font-size:14px}.usu>svg.i{display:none}}
 @media(min-width:941px){.es-op.tres a{align-content:start}.es-op.tres svg.i{margin-bottom:34px}}
 @media(max-width:420px){#pg-config .cab h2{font-size:min(29px,8vw)}}
+
+#pedidos{display:grid;gap:12px;margin-bottom:18px}#pedidos[hidden]{display:none}
+.ped{display:flex;align-items:center;gap:16px;box-shadow:inset 0 0 0 1.5px var(--lampada)}.ped .av{--s:48px;flex:none}.ped>div{flex:1;min-width:0}.ped b{font-size:17px;line-height:1.25;display:block}.ped p{color:var(--mudo);font-size:15px;margin-top:3px}.ped .bt{flex:none}
+nav a{position:relative}.ponto{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--lampada);right:14px;top:50%;margin-top:-5px}.ponto[hidden]{display:none}
+.dica{color:var(--mudo);font-size:14px;margin-top:12px}.rot-m{color:var(--mudo);font-size:14px;margin:16px 0 8px}dialog h4+.gente{margin-top:10px}.gente .chip[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--lampada)}
+.dias-t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.dias-t button{display:grid;gap:3px;padding:12px;border-radius:10px;background:var(--cabine);color:var(--mudo);font-size:14px;text-align:left;box-shadow:inset 0 0 0 1px var(--linha)}.dias-t b{font:800 22px/1 var(--disp);color:var(--tinta)}
+.dias-t .nd{grid-column:1/-1;color:var(--tinta);font-weight:600}.dias-t [aria-pressed=true]{background:var(--painel2);box-shadow:inset 0 0 0 1.5px var(--lampada);color:var(--tinta)}
+.tr-c{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:16px 0 12px;text-align:center}.tr-c>div{display:grid;justify-items:center;align-content:start;gap:3px;background:var(--cabine);border-radius:14px;padding:16px 8px;height:100%}.tr-c .av{--s:56px;margin-bottom:7px}.tr-c b{font-size:16px;overflow-wrap:anywhere}.tr-c small{color:var(--mudo);font-size:14px;line-height:1.3}.tr-c strong{color:var(--lampada);font-size:17px}.tr-c>span{color:var(--mudo)}.tr-c>span svg.i{width:26px;height:26px}
+.tr-s{color:#d5cff5;margin-bottom:4px}.tr-s.aceita{color:#5ce2a5}.tr-s.recusada{color:#ffb3a3}
+.conv{display:grid;gap:8px;margin:10px 0}.ba{max-width:84%;justify-self:start;background:var(--painel2);border-radius:14px 14px 14px 4px;padding:10px 14px}.ba.propria{justify-self:end;background:#4a3aa8;border-radius:14px 14px 4px 14px}.ba p{overflow-wrap:anywhere;line-height:1.4}.ba b{font-size:14px}.ba small{color:#c3baea;font-size:12px}
+.tr-f{display:flex;gap:8px}.tr-f input{flex:1;min-width:0}.tr-f .bt{flex:none;width:50px;padding:0;display:grid;place-items:center}.tr-r{flex-wrap:wrap}.tr-r .bt{text-decoration:none}.nota-tr{font-size:13px;padding-bottom:0}
+.tr-l{width:100%;text-align:left;display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--linha)}.tr-l .av{--s:42px}.tr-l>div{flex:1;min-width:0}.tr-l b{display:block;font-size:16px}.tr-l small{color:var(--mudo);font-size:14px}.tr-l>span:last-child{font-size:14px;color:var(--mudo)}.tr-l>.aberta{color:var(--lampada)!important}.tr-l>.aceita{color:#5ce2a5!important}.tr-l>.recusada{color:#ffb3a3!important}
+.tr-p{margin-top:18px}.tr-p h3{margin-bottom:6px}
+@media(max-width:940px){.ponto{right:calc(50% - 22px);top:8px;margin:0}}
+@media(max-width:560px){.ped{flex-wrap:wrap;gap:12px 14px}.ped .bt{width:100%}.tr-r .bt{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -520,7 +535,7 @@ dialog .es-so{width:100%;text-align:center;margin-top:8px}dialog .dias button{ba
     <div class="id"><svg class="marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg><div>Escala<small>Igreja Adventista Liberdade</small></div><button data-act="config" class="eng" aria-label="Configurações, área da direção" title="Configurações"><svg class="i"><use href="#config"/></svg></button></div>
     <div class="eqp" role="group" aria-label="Qual escala ver"></div>
     <nav aria-label="Principal">
-      <a href="#inicio"><svg class="i"><use href="#casa"/></svg>Início</a>
+      <a href="#inicio"><svg class="i"><use href="#casa"/></svg>Início<i class="ponto" hidden></i></a>
       <a href="#escala"><svg class="i"><use href="#cal"/></svg>Escala</a>
       <a href="#ranking"><svg class="i"><use href="#mesa"/></svg>Ranking</a>
     </nav>
@@ -532,7 +547,7 @@ dialog .es-so{width:100%;text-align:center;margin-top:8px}dialog .dias button{ba
     </div>
   </aside>
   <main>
-    <section class="pg" id="pg-inicio"><div class="heroi" id="heroi"><div class="txt" id="heroiTxt"></div></div>
+    <section class="pg" id="pg-inicio"><div id="pedidos" hidden></div><div class="heroi" id="heroi"><div class="txt" id="heroiTxt"></div></div>
       <div class="duas"><div class="painel" id="cancoes" hidden></div>
       <div class="painel"><h3>Minha escala</h3><div id="minha"></div></div></div></section>
     <section class="pg" id="pg-escala"></section>
@@ -879,7 +894,7 @@ const erro = e => /permission.denied/i.test(e?.code + ' ' + e?.message) ? toast(
 const dlg = $('#dlg');
 function abrir(html) { dlg.innerHTML = `<button class="bt q x" data-act="fechar" aria-label="Fechar">${ico('x')}</button>${html}`; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-dlg.addEventListener('close', () => { S.dia = ''; // rascunho sem mudança não precisa ficar guardado
+dlg.addEventListener('close', () => { S.dia = ''; S.tr = ''; // rascunho sem mudança não precisa ficar guardado
   Object.entries(S.rasc).forEach(([d, r]) => { if (r.itens.map(t => t.trim()).filter(Boolean).join('\n') === musicas(d).join('\n') && r.recado.trim() === (S.mus[d]?.recado || '')) delete S.rasc[d]; }); });
 function confirmar(titulo, texto, botao, fn) {
   abrir(`<h3>${esc(titulo)}</h3><p class="sub">${esc(texto)}</p><div class="rod"><button class="bt" data-act="fechar">Cancelar</button><button class="bt perigo" id="ok">${esc(botao)}</button></div>`);
@@ -975,6 +990,7 @@ function conectar() {
     // cadastros antigos, separados por equipe: só servem até o master unificar
     let leu = false; const antigosDe = () => { if (leu) return; leu = true; EQS.forEach(k => db.ref(EQ[k].caminho[1]).on('value', s => { S.t[k].antigo = s.val() || {}; S.t[k].veio = true; chegou(); }, () => { S.t[k].veio = true; chegou(); })); };
     refP.on('value', s => { S.cad = s.val() || {}; S.cadNegado = false; if (!unificado()) antigosDe(); chegou(); cadVeio = true; marcarUso(); }, () => { S.cad = null; S.cadNegado = true; antigosDe(); chegou(); });
+    banco.ref('trocas').on('value', s => { const antes = S.trocas; S.trocas = s.val() || {}; S.trNegado = false; avisaTrocas(antes); pintar(); }, () => { S.trocas = null; S.trNegado = true; pintar(); });
     refM.on('value', s => { S.mus = s.val() || {}; S.musNegado = false; guardaDados(); pintar(); }, () => { S.musNegado = true; pintar(); });
   } catch (e) { S.t.som.falhou = S.t.reg.falhou = true; $$('.lig span').forEach(x => x.textContent = 'Sem conexão'); console.error(e); }
   try {
@@ -1069,7 +1085,7 @@ function mostrar(p) {
   };
   S.pg ? animar(troca) : troca();
 }
-function pintar() { if (passoNome) pintaNomes(); ajustaEquipe(); uiAdmin(); if (S.pg) TELAS[S.pg](false); if (S.dia && dlg.open) { const y = dlg.scrollTop; verDia(S.dia); dlg.scrollTop = y; } }
+function pintar() { if (passoNome) pintaNomes(); ajustaEquipe(); uiAdmin(); if (S.pg) TELAS[S.pg](false); if (S.dia && dlg.open) { const y = dlg.scrollTop; verDia(S.dia); dlg.scrollTop = y; } pintaTroca(); }
 function uiAdmin() { $$('.so-adm').forEach(b => b.hidden = !direcao()); $$('.eng').forEach(b => b.classList.toggle('liga', direcao())); }
 const CELULAR = matchMedia('(max-width: 940px)'); CELULAR.addEventListener?.('change', () => cenaNoPainel()); // no celular o Início começa pelos nomes, sem a igreja
 function cenaNoPainel() { if (!$('#abertura').hidden) return; if (S.pg === 'inicio' && !CELULAR.matches) { Cena.montar($('#heroi'), 'heroi'); Cena.entrar = 0; Cena.alvo = 1; if (CALMO) Cena.amp = 1; Cena.ligar(); } else Cena.desligar(); }
@@ -1080,6 +1096,7 @@ function tConfig() {
   ${master() && !unificado() ? `<div class="painel chama"><h3>Falta unificar o cadastro</h3><p>${S.cadNegado ? 'Antes, publique as regras novas no Firebase. Depois volte aqui.' : 'Junte quem está na sonoplastia e na regência em um cadastro só. Leva um minuto.'}</p>${S.cadNegado ? '' : '<a class="bt p" href="#equipe">Unificar agora</a>'}</div>` : ''}
   ${C.length ? `<div class="painel chama"><h3>${pl(C.length, 'conflito de agenda', 'conflitos de agenda')}</h3><p>${C.length > 1 ? 'Estas pessoas estão' : 'Esta pessoa está'} nas duas equipes no mesmo dia. Toque para trocar.</p>${C.slice(0, 8).map(c => `<button class="lin" data-act="dia" data-d="${c.data}" style="grid-template-columns:62px auto minmax(0,1fr)"><div class="dt">${p2(D(c.data).getDate())}<small>${DIA[D(c.data).getDay()]}, ${MES[D(c.data).getMonth()].slice(0, 3).toLowerCase()}</small></div>${av(c.nome)}<b>${esc(c.nome)}</b></button>`).join('')}${C.length > 8 ? `<p class="vazio">E mais ${C.length - 8}.</p>` : ''}</div>` : ''}
   <div class="es-op ${master() ? 'tres' : ''}"><a href="#montar">${ico('montar')}<b>Montar escala</b><span>Uma pessoa por vez, rodízio ou planilha</span></a><a href="#equipe">${ico('gente')}<b>${master() ? 'Pessoas' : 'Fotos da equipe'}</b><span>${master() ? 'Cadastrar, definir equipes e dar acesso aos diretores' : 'Trocar a foto de quem é da sua equipe'}</span></a>${master() ? `<a href="#usuarios">${ico('uso')}<b>Usuários</b><span>${S.uso && unificado() ? `${gente().filter(p => usoDe(p.id).app).length} de ${gente().length} com o app instalado` : 'Quem instalou e o último acesso de cada um'}</span></a>` : ''}</div>
+  ${S.trNegado ? '<p class="aviso" style="margin-top:18px">Falta publicar as regras novas no Firebase. Sem elas, ninguém consegue pedir troca.</p>' : ''}${painelTrocas()}
   <button class="bt" style="margin-top:22px" data-act="sair">${ico('sair')}Sair</button>`;
 }
 // cada diretor tem o próprio login. O e-mail é montado pelo app: a pessoa só digita a senha
@@ -1173,7 +1190,7 @@ function editorMusicas(d) {
 function linha(e, meu) { // meu: na Minha escala o nome já está no alto, a linha mostra só o dia
   const d = D(e.data), n = falta(e.data);
   const m = musicas(e.data).length;
-  return `<button class="lin ${meu ? 'so' : ''}" data-act="dia" data-d="${e.data}"><div class="dt">${p2(d.getDate())}<small>${DIA[d.getDay()]}, ${MES[d.getMonth()].slice(0, 3).toLowerCase()}</small></div>${meu ? `<div><b>${esc(e.evento || 'Evento')}</b><span class="e">` : `${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><span class="e">${esc(e.evento || 'Evento')}`}${m ? `<em class="mus">${ico('nota')}${pl(m, 'música', 'músicas')}</em>` : ''}</span></div><span class="fal ${n < 2 ? 'ja' : ''}">${n < 0 ? '' : faltaTxt(e.data)}</span></button>`;
+  return `<button class="lin ${meu ? 'so' : ''}" data-act="dia" data-d="${e.data}"><div class="dt">${p2(d.getDate())}<small>${DIA[d.getDay()]}, ${MES[d.getMonth()].slice(0, 3).toLowerCase()}</small></div>${meu ? `<div><b>${esc(e.evento || 'Evento')}</b><span class="e">` : `${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><span class="e">${esc(e.evento || 'Evento')}`}${m ? `<em class="mus">${ico('nota')}${pl(m, 'música', 'músicas')}</em>` : ''}${meu && pedidoDe(e.id) ? `<em class="mus">${ico('troca')}troca pedida</em>` : ''}</span></div><span class="fal ${n < 2 ? 'ja' : ''}">${n < 0 ? '' : faltaTxt(e.data)}</span></button>`;
 }
 // na regência o evento é o mesmo para todos do dia: aparece uma vez só, embaixo, à direita
 const umEvento = (L, k = S.eq) => k === 'reg' && L.length > 0 && L.every(e => norm(e.evento || '') === norm(L[0].evento || ''));
@@ -1192,13 +1209,14 @@ function tInicio() {
     h.innerHTML = `<div class="quando"><span>${minhasEq().length < 2 ? tx().nome + ', ' + longa(dia).split(',')[0].toLowerCase() : longa(dia).split(',')[0]}, ${curta(dia)}${evs !== 'Culto' ? ', ' + esc(evs) : minhasEq().length < 2 ? '' : ', culto'}</span><span class="selo">${faltaTxt(dia)}</span></div>
     <h2 class="${nome.length > 34 ? 'longo enorme' : nome.length > 12 ? 'longo' : ''}">${esc(nome)}</h2><div class="gp"><div class="fotos">${g.slice(0, 6).map(n => av(n)).join('')}</div>${o.length ? `<p class="det">${S.eq === 'reg' ? 'No som' : 'Na regência'}<b>${esc(o.length > 1 ? junta(o.map(curto)) : o[0])}</b></p>` : ''}</div>`;
   }
+  pintaPedidos();
   // as músicas são do mesmo dia do cartão de cima; sem ninguém escalado nesta equipe, valem as do próximo dia com escala
   const dM = fut[0]?.data || [lista(outra()).find(e => e.data >= hoje())?.data, Object.keys(S.mus).filter(d => d >= hoje() && musicas(d).length).sort()[0]].filter(Boolean).sort()[0];
   $('#cancoes').innerHTML = dM ? `<h3>Músicas${fut.length ? '' : ' de ' + (falta(dM) === 0 ? 'hoje' : falta(dM) === 1 ? 'amanhã' : longa(dM).toLowerCase())}</h3>${blocoMusicas(dM)}` : ''; $('#cancoes').hidden = !dM;
   const eu = S.eu, meus = eu ? fut.filter(e => norm(e.sonoplasta) === norm(eu)) : [];
   $('#minha').innerHTML = !eu ? `<p class="vazio">Escolha seu nome para ver aqui só os seus dias.</p><button class="bt p" style="width:100%;margin-top:6px" data-act="meuNome">Escolher meu nome</button>` :
     `<div class="eu">${unificado() ? `<button class="fotoB" data-act="minhaFoto" aria-label="Trocar a sua foto">${av(eu)}<span class="cam">${ico('camera')}</span></button>` : av(eu)}<div><b>${esc(eu)}</b>${unificado() ? `<button class="tf" data-act="minhaFoto">${IND.foto[norm(eu)] ? 'Trocar foto' : 'Pôr uma foto'}</button>` : ''}</div><button class="bt" data-act="meuNome">Trocar nome</button></div>` + (!meus.length ? `<p class="vazio">Você não tem escala ${EQ[S.eq].da} nos próximos dias.</p>` :
-      `<div>${meus.slice(0, 5).map(e => linha(e, true)).join('')}</div>${meus.length > 5 ? `<p class="vazio">E mais ${meus.length - 5} depois.</p>` : ''}<button class="bt p" style="width:100%;margin-top:14px" data-act="ics">${ico('cal')}Pôr na agenda do celular</button>`);
+      `<div>${meus.slice(0, 5).map(e => linha(e, true)).join('')}</div>${meus.length > 5 ? `<p class="vazio">E mais ${meus.length - 5} depois.</p>` : ''}<button class="bt p" style="width:100%;margin-top:14px" data-act="ics">${ico('cal')}Pôr na agenda do celular</button><p class="dica">Não pode em algum dia? Toque nele para pedir troca.</p>`) + (minhasTrocas().length ? `<button class="bt larga" data-act="trocas">${ico('troca')}Minhas trocas</button>` : '');
 }
 function baixar(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 function ics() {
@@ -1207,6 +1225,81 @@ function ics() {
   baixar(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sonoplastia Liberdade//PT', ...ev.flatMap(e => ['BEGIN:VEVENT', `UID:${e.id}@${S.eq === 'som' ? 'sonoplastia' : 'regencia'}`, `DTSTAMP:${ag}`, `DTSTART;VALUE=DATE:${c(e.data)}`, `DTEND;VALUE=DATE:${c(mais(e.data, 1))}`, `SUMMARY:${x(tx().nome + ': ' + (e.evento || 'Evento'))}`, 'LOCATION:Igreja Adventista Liberdade', 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${tx().nome} amanhã`, 'TRIGGER:-PT6H', 'END:VALARM', 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n')], { type: 'text/calendar' }), `minha-escala-${norm(tx().nome)}.ics`);
   toast('Arquivo pronto. Abra para adicionar à agenda.');
 }
+
+// ================== PEDIR TROCA ==================
+// trocas/{id}: quem pede (de), quem recebe (para), o dia de quem pede (esc) e, se houver, o dia que ele assume (esc2)
+const trs = () => Object.entries(S.trocas || {}).filter(([, t]) => t?.de && t.para && EQ[t.eq]).map(([id, t]) => ({ id, ...t })).sort((a, b) => (b.em || 0) - (a.em || 0));
+const euId = () => (S.eu && pessoaDe(S.eu)?.id) || '', nomeId = id => S.pessoas[id]?.nome || 'Alguém';
+const minhasTrocas = () => { const i = euId(); return i ? trs().filter(t => t.de === i || t.para === i) : []; };
+const ocupado = (n, d) => EQS.some(k => lista(k).some(e => e.data === d && norm(e.sonoplasta) === norm(n)));
+const pedidoDe = esc => trs().find(t => t.esc === esc && t.st === 'aberta' && !motivoTroca(t));
+const msgsDe = t => Object.values(t.msgs || {}).filter(m => m?.x).sort((a, b) => a.t - b.t);
+const vistos = () => { try { return JSON.parse(le('sonoTrocas')) || {}; } catch { return {}; } };
+const marcaVisto = t => { const v = vistos(), x = `${t.st}|${msgsDe(t).length}`; const c = `${t.id}:${euId()}`; if (v[c] !== x) { v[c] = x; guarda('sonoTrocas', JSON.stringify(v)); } };
+const temNovo = t => { const v = (vistos()[`${t.id}:${euId()}`] || '').split('|'), i = euId(), M = msgsDe(t); return (t.st !== 'aberta' && t.st !== 'cancelada' && t.de === i && v[0] !== t.st) || M.slice(+v[1] || 0).some(m => (m.u === 'de' ? t.de : t.para) !== i); };
+const diaTr = d => `${DIA[D(d).getDay()].toLowerCase()}, ${curta(d)}`;
+function motivoTroca(t) { // por que o pedido não vale mais ('' = vale)
+  if (t.st !== 'aberta') return ''; const L = S.t[t.eq].escala, a = L[t.esc], b = t.esc2 && L[t.esc2], de = S.pessoas[t.de]?.nome, pa = S.pessoas[t.para]?.nome; if (!S.t[t.eq].pronto) return '';
+  if (!de || !pa) return 'Uma das pessoas saiu do cadastro.'; if (t.data < hoje() || (t.data2 && t.data2 < hoje())) return 'O dia já passou.';
+  if (!a || a.data !== t.data || norm(a.sonoplasta) !== norm(de) || (t.esc2 && (!b || b.data !== t.data2 || norm(b.sonoplasta) !== norm(pa)))) return 'A escala mudou depois do pedido.';
+  if (ocupado(pa, t.data)) return `${pa} já tem escala em ${curta(t.data)}.`; if (t.esc2 && ocupado(de, t.data2)) return `${de} já tem escala em ${curta(t.data2)}.`; return ''; }
+const paraMim = () => minhasTrocas().filter(t => t.st === 'aberta' && t.para === euId() && !motivoTroca(t));
+function avisaTrocas(antes) { if (!antes || !euId()) return; const n = paraMim().find(t => !antes[t.id]), r = minhasTrocas().find(t => t.de === euId() && antes[t.id]?.st === 'aberta' && /^(aceita|recusada)$/.test(t.st)); if (S.tr) return;
+  if (n) toast(`${nomeId(n.de)} pediu uma troca com você`); else if (r) toast(`${nomeId(r.para)} ${r.st === 'aceita' ? 'aceitou' : 'recusou'} a troca`); }
+function pintaPedidos() {
+  const el = $('#pedidos'), P = paraMim(), R = minhasTrocas().filter(t => !P.some(x => x.id === t.id) && temNovo(t)).slice(0, 3); $$('.ponto').forEach(x => x.hidden = !(P.length + R.length)); el.hidden = !(P.length + R.length);
+  el.innerHTML = P.map(t => `<div class="painel ped">${av(nomeId(t.de))}<div><b>${esc(nomeId(t.de))} pediu uma troca com você</b><p>${t.esc2 ? `Você fica em ${diaTr(t.data)} e sai de ${diaTr(t.data2)}.` : `Para você ficar em ${diaTr(t.data)}.`}</p></div><button class="bt p" data-act="troca" data-id="${esc(t.id)}">Responder</button></div>`).join('')
+    + R.map(t => `<div class="painel ped">${av(nomeId(t.de === euId() ? t.para : t.de))}<div><b>${esc(nomeId(t.de === euId() ? t.para : t.de))} ${t.st === 'aceita' && t.de === euId() ? 'aceitou a troca' : t.st === 'recusada' && t.de === euId() ? 'recusou a troca' : 'mandou mensagem'}</b><p>Troca de ${diaTr(t.data)}${t.esc2 ? ` por ${diaTr(t.data2)}` : ''}.</p></div><button class="bt" data-act="troca" data-id="${esc(t.id)}">Ver</button></div>`).join('');
+}
+function botaoTroca(ev, k) { const e = S.eu && ev.find(x => norm(x.sonoplasta) === norm(S.eu)); if (!e || !S.trocas || !unificado() || e.data < hoje()) return ''; const p = pedidoDe(e.id);
+  return p ? `<button class="bt larga" data-act="troca" data-id="${esc(p.id)}">${ico('troca')}Troca pedida a ${esc(curto(nomeId(p.para)))}: ver</button>` : `<button class="bt larga" data-act="pedir" data-k="${k}" data-id="${esc(e.id)}">${ico('troca')}Solicitar troca</button>`; }
+function pedirTroca(k, id) {
+  const e = S.t[k].escala[id], eu = euId(); if (!e || !eu || semBanco()) return; S.dia = ''; const w = D(e.data).getDay(), F = { para: '', esc2: null, msg: '' };
+  const costuma = n => { const L = lista(k).filter(x => norm(x.sonoplasta) === norm(n)); return L.length < 6 || L.some(x => D(x.data).getDay() === w); };
+  const livres = gente().filter(p => p[k] && p.id !== eu && !ocupado(p.nome, e.data)), A = livres.filter(p => costuma(p.nome)), B = livres.filter(p => !costuma(p.nome));
+  const chip = p => `<button class="chip" data-p="${esc(p.id)}" aria-pressed="${F.para === p.id}">${av(p.nome)}${esc(p.nome)}</button>`;
+  const DS = ['aos domingos', 'às segundas', 'às terças', 'às quartas', 'às quintas', 'às sextas', 'aos sábados'][w];
+  const pinta = () => { const y = dlg.scrollTop, p = F.para && S.pessoas[F.para], dias = p ? lista(k).filter(x => x.data > hoje() && norm(x.sonoplasta) === norm(p.nome) && !ocupado(S.eu, x.data)).slice(0, 6) : [];
+    abrir(`<h3>Solicitar troca</h3><p class="sub">Você sai de ${longa(e.data).toLowerCase()}, na ${EQ[k].nome}.</p>
+    <h4>Quem fica no seu lugar?</h4>${A.length ? `<div class="gente">${A.map(chip).join('')}</div>` : '<p class="vazio">Ninguém da equipe está livre neste dia. Fale com a direção.</p>'}${B.length ? `<p class="rot-m">Livres, mas não costumam ficar ${DS}:</p><div class="gente">${B.map(chip).join('')}</div>` : ''}
+    ${p ? `<h4 id="trP">Em troca, você fica em qual dia de ${esc(curto(p.nome))}?</h4><div class="dias-t">${dias.map(x => `<button data-e="${esc(x.id)}" aria-pressed="${F.esc2 === x.id}"><b>${p2(D(x.data).getDate())}</b>${DIA[D(x.data).getDay()]}, ${MES[D(x.data).getMonth()].slice(0, 3).toLowerCase()}</button>`).join('')}<button class="nd" data-e="" aria-pressed="${F.esc2 === ''}">Nenhum. Só preciso que fique no meu lugar</button></div>
+    <label class="c" for="trM" style="margin-top:20px">Mensagem para ${esc(curto(p.nome))} (opcional)</label><textarea id="trM" rows="3" maxlength="300" placeholder="Ex.: vou viajar nesse dia. Você consegue ficar no meu lugar?">${esc(F.msg)}</textarea>` : ''}
+    <p class="erro" id="trE" role="alert"></p><button class="bt p larga" id="trV" ${p && F.esc2 !== null ? '' : 'disabled'}>Enviar solicitação</button>`); dlg.scrollTop = y;
+    dlg.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const novo = F.para !== b.dataset.p; F.para = b.dataset.p; if (novo) F.esc2 = null; pinta(); if (novo) $('#trP').scrollIntoView({ block: 'center', behavior: CALMO ? 'auto' : 'smooth' }); dlg.querySelector(`[data-p="${F.para}"]`)?.focus({ preventScroll: true }); });
+    dlg.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { F.esc2 = b.dataset.e; dlg.querySelectorAll('[data-e]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#trV').disabled = false; });
+    if ($('#trM')) $('#trM').oninput = x => F.msg = x.target.value;
+    $('#trV').onclick = async () => { const bt = $('#trV'), a = S.t[k].bruto[id], b = F.esc2 && S.t[k].bruto[F.esc2], T = firebase.database.ServerValue.TIMESTAMP, novo = banco.ref('trocas').push().key, x = F.msg.trim(); if (!a || (F.esc2 && !b) || pedidoDe(id)) { $('#trE').textContent = 'A escala mudou agora há pouco. Feche e abra o dia de novo.'; return; }
+      bt.disabled = true; bt.textContent = 'Enviando…'; const t = { eq: k, de: eu, para: F.para, esc: id, sai: a.sonoplasta, data: a.data, ...(b ? { esc2: F.esc2, sai2: b.sonoplasta, data2: b.data } : {}), st: 'aberta', em: T, ...(x ? { msgs: { [banco.ref('trocas').push().key]: { u: 'de', x, t: T } } } : {}) };
+      try { await banco.ref('trocas/' + novo).set(t); verTroca(novo); toast('Solicitação enviada'); } catch (er) { bt.disabled = false; bt.textContent = 'Enviar solicitação'; $('#trE').textContent = /permission/i.test(er?.code + ' ' + er?.message) ? 'O pedido não foi aceito. Avise a direção: pode faltar publicar as regras novas no Firebase.' : 'Não foi enviado. Verifique a internet e tente de novo.'; } }; };
+  pinta();
+}
+const ESTADO = { aceita: 'Troca aceita. A escala já mudou.', recusada: 'Troca recusada. A escala continua igual.', cancelada: 'Pedido cancelado.' };
+function verTroca(id) {
+  const t = S.trocas?.[id] && { id, ...S.trocas[id] }; if (!t) return; const i = euId(), lado = t.de === i ? 'de' : t.para === i ? 'para' : '', M = msgsDe(t), mo = motivoTroca(t), aberta = t.st === 'aberta' && !mo, outro = lado === 'de' ? t.para : t.de;
+  const cx = (p, dia, vazio) => `<div>${av(nomeId(p))}<b>${esc(curto(nomeId(p)))}</b><small>${dia ? 'fica em' : vazio}</small>${dia ? `<strong>${diaTr(dia)}</strong>` : ''}</div>`, ant = $('#trT'), txt = S.tr === id && ant ? { v: ant.value, f: document.activeElement === ant, a: ant.selectionStart } : null, y = S.tr === id ? dlg.scrollTop : 0;
+  const zap = `Oi, ${curto(nomeId(outro))}! ${t.st === 'aberta' ? `Pedi uma troca com você na ${EQ[t.eq].nome}: ${diaTr(t.data)}${t.data2 ? `, e eu fico em ${diaTr(t.data2)}` : ''}. Abra o app Escala para responder:` : `Respondi a sua troca de ${diaTr(t.data)} no app Escala:`} ${location.origin + location.pathname}`;
+  abrir(`<h3>${lado === 'para' && aberta ? `${esc(curto(nomeId(t.de)))} pediu uma troca` : 'Troca'}</h3><p class="sub">${EQ[t.eq].nome}</p>
+  <div class="tr-c">${cx(t.para, t.data)}<span>${ico('troca')}</span>${cx(t.de, t.data2, 'só precisa que alguém fique no lugar')}</div>
+  <p class="tr-s ${t.st}">${mo ? `${esc(mo)} Este pedido não vale mais.` : aberta ? (lado === 'para' ? 'Se você aceitar, a escala muda na hora.' : `Esperando a resposta de ${esc(curto(nomeId(t.para)))}.`) : ESTADO[t.st] || ''}</p>
+  ${aberta && lado === 'para' ? `<div class="rod"><button class="bt perigo" data-act="trNao" data-id="${esc(id)}">Recusar</button><button class="bt p" data-act="trSim" data-id="${esc(id)}">Aceitar</button></div>` : ''}
+  <h4>Conversa</h4><div class="conv">${M.map(m => { const meu = lado ? m.u === lado : m.u === 'de', q = m.u === 'de' ? t.de : t.para; return `<div class="ba ${meu ? 'propria' : ''}">${lado ? '' : `<b>${esc(curto(nomeId(q)))}</b>`}<p>${esc(m.x)}</p><small>${quandoTxt(m.t)}</small></div>`; }).join('') || '<p class="vazio">Nenhuma mensagem ainda.</p>'}</div>
+  ${lado && M.length < 60 ? `<form class="tr-f" id="trF"><input type="text" id="trT" maxlength="300" autocomplete="off" placeholder="Mensagem para ${esc(curto(nomeId(outro)))}" aria-label="Mensagem para ${esc(nomeId(outro))}"><button class="bt p" aria-label="Enviar mensagem">${ico('sobe')}</button></form>` : ''}
+  ${lado === 'de' && t.st === 'aberta' ? `<div class="rod tr-r"><button class="bt" data-act="trCancela" data-id="${esc(id)}">Cancelar pedido</button>${aberta ? `<a class="bt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(zap)}">${ico('zap')}Avisar no WhatsApp</a>` : ''}</div>` : ''}
+  ${lado ? '<p class="vazio nota-tr">A direção também pode ver esta conversa.</p>' : ''}`);
+  const nova = S.tr !== id; S.tr = id; if (lado) marcaVisto(t); if (txt && $('#trT')) { $('#trT').value = txt.v; if (txt.f) { $('#trT').focus({ preventScroll: true }); $('#trT').setSelectionRange(txt.a, txt.a); } } dlg.scrollTop = y; if (nova && S.pg === 'inicio') pintaPedidos();
+  if ($('#trF')) $('#trF').onsubmit = async e => { e.preventDefault(); const c = $('#trT'), x = c.value.trim(); if (!x) return; c.value = ''; try { await banco.ref(`trocas/${id}/msgs`).push({ u: lado, x, t: firebase.database.ServerValue.TIMESTAMP }); } catch (er) { if ($('#trT')) $('#trT').value = x; erroTroca(er); } };
+}
+function pintaTroca() { if (S.tr && dlg.open) S.trocas?.[S.tr] ? verTroca(S.tr) : dlg.close(); }
+const erroTroca = e => toast(/permission/i.test(e?.code + ' ' + e?.message) ? 'Não foi aceito. A escala pode ter mudado, ou falta publicar as regras novas.' : 'Não foi salvo. Verifique a internet e tente de novo.');
+async function responderTroca(id, sim) {
+  const t = S.trocas?.[id]; if (!t || t.para !== euId() || semBanco() || salvando) return; const mo = motivoTroca({ id, ...t }); if (mo && sim) return toast(mo); const T = firebase.database.ServerValue.TIMESTAMP, up = { [`trocas/${id}/st`]: sim ? 'aceita' : 'recusada', [`trocas/${id}/resp`]: T };
+  if (sim) { const c = EQ[t.eq].caminho[0], de = nomeId(t.de), pa = nomeId(t.para), q = new Date().toISOString(), poe = (e, n, a) => Object.assign(up, { [`${c}/${e}/sonoplasta`]: n, [`${c}/${e}/trocaDe`]: a, [`${c}/${e}/trocaEm`]: q, [`${c}/${e}/troca`]: id }); poe(t.esc, pa, de); if (t.esc2) poe(t.esc2, de, pa); }
+  salvando = true; try { await banco.ref().update(up); toast(sim ? 'Troca aceita. A escala já mudou' : 'Troca recusada'); } catch (e) { erroTroca(e); } finally { salvando = false; }
+}
+function cancelarTroca(id) { if (semBanco()) return; const T = firebase.database.ServerValue.TIMESTAMP; banco.ref().update({ [`trocas/${id}/st`]: 'cancelada', [`trocas/${id}/resp`]: T }).then(() => { dlg.close(); toast('Pedido cancelado'); }, erroTroca); }
+const linhaTroca = t => { const mo = motivoTroca(t), s = mo ? 'não vale mais' : { aberta: 'esperando', aceita: 'aceita', recusada: 'recusada', cancelada: 'cancelada' }[t.st]; return `<button class="item tr-l" data-act="troca" data-id="${esc(t.id)}">${av(nomeId(t.de))}<div><b>${esc(curto(nomeId(t.de)))} com ${esc(curto(nomeId(t.para)))}</b><small>${diaTr(t.data)}${t.data2 ? ` por ${diaTr(t.data2)}` : ''}</small></div><span class="${mo ? '' : t.st}">${s}</span></button>`; };
+function listaTrocas() { S.tr = ''; abrir(`<h3>Minhas trocas</h3>${minhasTrocas().slice(0, 30).map(linhaTroca).join('')}`); }
+function painelTrocas() { const L = trs().filter(t => pode(t.eq)).slice(0, 8); return L.length ? `<div class="painel tr-p"><h3>Trocas entre a equipe</h3>${L.map(linhaTroca).join('')}</div>` : ''; }
 
 // ================== ESCALA (CALENDÁRIO) ==================
 const doMes = () => lista().filter(e => e.data.startsWith(`${S.ano}-${p2(S.mes + 1)}`));
@@ -1231,7 +1324,7 @@ function tEscala() {
 }
 function verDia(s) {
   S.dia = s; const bloco = k => { const ev = lista(k).filter(e => e.data === s), meu = k === S.eq && pode(k); if (!ev.length && k !== S.eq) return S.t[k].pronto ? `<h4>${EQ[k].nome}</h4><p class="vazio">Ninguém escalado.</p>` : '';
-    return `<h4>${EQ[k].nome}</h4>${ev.map(e => `<div class="item">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b>${umEvento(ev, k) ? (e.trocaDe ? `<small>No lugar de ${esc(e.trocaDe)}</small>` : '') : `<small>${esc(e.evento || 'Evento')}${e.trocaDe ? `, no lugar de ${esc(e.trocaDe)}` : ''}</small>`}</div>${meu ? `<button class="bt q" data-act="trocar" data-id="${esc(e.id)}" aria-label="Trocar ${esc(e.sonoplasta)}">${ico('troca')}</button><button class="bt q" data-act="tirar" data-id="${esc(e.id)}" aria-label="Remover ${esc(e.sonoplasta)}">${ico('lixo')}</button>` : ''}</div>`).join('') || '<p class="vazio">Ninguém escalado.</p>'}${umEvento(ev, k) ? `<p class="evt">${esc(ev[0].evento || 'Evento')}</p>` : ''}${meu ? `<button class="bt larga" data-act="escalarDia" data-d="${s}">${ico('mais')}Escalar alguém</button>` : ''}`; };
+    return `<h4>${EQ[k].nome}</h4>${ev.map(e => `<div class="item">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b>${umEvento(ev, k) ? (e.trocaDe ? `<small>No lugar de ${esc(e.trocaDe)}</small>` : '') : `<small>${esc(e.evento || 'Evento')}${e.trocaDe ? `, no lugar de ${esc(e.trocaDe)}` : ''}</small>`}</div>${meu ? `<button class="bt q" data-act="trocar" data-id="${esc(e.id)}" aria-label="Trocar ${esc(e.sonoplasta)}">${ico('troca')}</button><button class="bt q" data-act="tirar" data-id="${esc(e.id)}" aria-label="Remover ${esc(e.sonoplasta)}">${ico('lixo')}</button>` : ''}</div>`).join('') || '<p class="vazio">Ninguém escalado.</p>'}${umEvento(ev, k) ? `<p class="evt">${esc(ev[0].evento || 'Evento')}</p>` : ''}${botaoTroca(ev, k)}${meu ? `<button class="bt larga" data-act="escalarDia" data-d="${s}">${ico('mais')}Escalar alguém</button>` : ''}`; };
   abrir(`<h3>${longa(s)}</h3><p class="sub">${falta(s) >= 0 ? faltaTxt(s).replace(/^./, c => c.toUpperCase()) + '.' : 'Já aconteceu.'}</p>${bloco(S.eq)}${bloco(outra())}<h4>Músicas</h4>${blocoMusicas(s)}`);
 }
 function trocar(id) {
@@ -1572,6 +1665,7 @@ function verUsuario(id) {
 
 // ================== CLIQUES ==================
 const ACT = {
+  pedir: d => pedirTroca(d.k, d.id), troca: d => verTroca(d.id), trocas: () => listaTrocas(), trSim: d => responderTroca(d.id, true), trNao: d => responderTroca(d.id, false), trCancela: d => cancelarTroca(d.id),
   fu: d => { S.fu = d.k; tUsuarios(); }, usuario: d => verUsuario(d.id),
   eq: d => mudarEquipe(d.k), musicas: d => escreverMusicas(d.d), meuNome: () => pedirNome(false), config: () => { location.hash === '#config' ? rota() : location.hash = 'config'; },
   fechar: () => dlg.close(), rever: () => { sess('sonoEntrou', null); abertura(); },
