@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="695506e0dc4e">
+<meta name="versao" content="d77700bd7381">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -174,6 +174,12 @@ table.cal{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fi
 .ev div{min-width:0;line-height:1.25}
 .ev b{display:block;font-weight:600;font-size:14px;overflow-wrap:break-word}
 .ev small{color:var(--mudo);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evt{color:var(--mudo);font-size:14px;text-align:right}
+.cal .evt{position:absolute;right:12px;bottom:9px;left:12px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal td.um>.dia{padding-bottom:36px}
+dialog p.evt{margin:2px 0 12px}
+.lin.junto{grid-template-columns:54px minmax(0,1fr)}.junto .dt{align-self:start;padding-top:4px}.junto .gr{display:grid;gap:9px}.junto .gr>div{display:flex;align-items:center;gap:12px}.junto .gr .av{--s:36px}.junto .gr b{flex:1;min-width:0}
+.junto .pe{grid-column:2;display:flex;align-items:center;gap:10px;margin-top:-4px}.junto .pe .fal{margin:0}.junto .pe .evt{margin-left:auto}
 .cal td:not(.f) .ev{flex-direction:column;align-items:flex-start;gap:7px}
 .cal td:not(.f) .ev div{width:100%}
 .agenda{display:none}
@@ -389,6 +395,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   .cal td.varios button.dia,.cal td.varios>.dia{display:flex;flex-flow:row wrap;justify-content:center;align-content:flex-start;gap:6px 5px}.cal td.varios .n{width:100%}.cal td.varios .ev{margin:0!important}.cal td.varios .ev .av{--s:23px;outline-width:1.5px}.cal td>.dia,.cal td button.dia{padding:5px 2px;text-align:center}
   .cal .n{font-size:12px;display:block;line-height:1.2}
   .ev{justify-content:center;margin-top:5px}.cal td:not(.f) .ev{align-items:center}
+  .cal .evt{display:none}.cal td.um>.dia{padding-bottom:5px}.lin.junto{grid-template-columns:54px minmax(0,1fr)}
   .ev .av{--s:31px}.ev div{display:none}.ev~.ev{margin-top:7px}
   .agenda{display:block;margin-top:26px}
   .mesa{margin-inline:-8px;padding:14px}.canal{flex-basis:104px}
@@ -412,6 +419,7 @@ dialog .es-so{width:100%;text-align:center;margin-top:8px}dialog .dias button{ba
 .lin.so{grid-template-columns:62px minmax(0,1fr) auto}.lin.so .mus{margin-left:0}
 #cancoes h3{margin-bottom:8px}#cancoes>.vazio{padding:4px 0}
 @media(max-width:940px){.heroi .fotos .av+.av{margin-left:-7px}}
+@media(min-width:701px) and (max-width:940px){.cal .ev{gap:8px}.cal .ev .av{--s:32px}.cal .ev b{font-size:13px;letter-spacing:-.01em}}
 </style>
 </head>
 <body>
@@ -1126,6 +1134,13 @@ function linha(e, meu) { // meu: na Minha escala o nome já está no alto, a lin
   const m = musicas(e.data).length;
   return `<button class="lin ${meu ? 'so' : ''}" data-act="dia" data-d="${e.data}"><div class="dt">${p2(d.getDate())}<small>${DIA[d.getDay()]}, ${MES[d.getMonth()].slice(0, 3).toLowerCase()}</small></div>${meu ? `<div><b>${esc(e.evento || 'Evento')}</b><span class="e">` : `${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><span class="e">${esc(e.evento || 'Evento')}`}${m ? `<em class="mus">${ico('nota')}${pl(m, 'música', 'músicas')}</em>` : ''}</span></div><span class="fal ${n < 2 ? 'ja' : ''}">${n < 0 ? '' : faltaTxt(e.data)}</span></button>`;
 }
+// na regência o evento é o mesmo para todos do dia: aparece uma vez só, embaixo, à direita
+const umEvento = (L, k = S.eq) => k === 'reg' && L.length > 0 && L.every(e => norm(e.evento || '') === norm(L[0].evento || ''));
+function linhasDia(L) { // lista do mês no celular
+  if (!umEvento(L)) return L.map(e => linha(e)).join('');
+  const s = L[0].data, d = D(s), n = falta(s), m = musicas(s).length;
+  return `<button class="lin junto" data-act="dia" data-d="${s}"><div class="dt">${p2(d.getDate())}<small>${DIA[d.getDay()]}, ${MES[d.getMonth()].slice(0, 3).toLowerCase()}</small></div><div class="gr">${L.map(e => `<div>${av(e.sonoplasta)}<b>${esc(e.sonoplasta)}</b></div>`).join('')}</div><div class="pe"><span class="fal ${n < 2 ? 'ja' : ''}">${n < 0 ? '' : faltaTxt(s)}</span>${m ? `<em class="mus">${ico('nota')}${pl(m, 'música', 'músicas')}</em>` : ''}<span class="evt">${esc(L[0].evento || 'Evento')}</span></div></button>`;
+}
 function tInicio() {
   const fut = lista().filter(e => e.data >= hoje()), h = $('#heroiTxt');
   if (!S.pronto) h.innerHTML = `<h2 class="longo">${S.t[S.eq].negado ? tx().nome : S.falhou ? 'Sem conexão' : 'Passagem de som'}</h2><p class="det">${espera()}</p>`;
@@ -1162,8 +1177,8 @@ function tEscala() {
   for (let c = 0; c < Math.ceil((w0 + n) / 7) * 7; c++) {
     if (c % 7 === 0) g += '<tr>'; const d = c - w0 + 1, f = FORTE.includes(c % 7) ? 'f' : '';
     if (d < 1 || d > n) g += '<td class="fora"></td>';
-    else { const s = `${S.ano}-${p2(S.mes + 1)}-${p2(d)}`, ev = porDia[s] || [], cl = [f, ev.length ? 'tem' : '', ev.length > 1 ? 'varios' : '', s === H ? 'hoje' : ''].join(' ');
-      const nm = musicas(s).length, dentro = `<span class="n">${d}${nm ? `<em class="mus" title="${pl(nm, 'música', 'músicas')}">${ico('nota')}${nm}</em>` : ''}</span>${ev.map(e => `<div class="ev" style="--c:${cor(e.sonoplasta)}">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><small>${esc(e.evento || 'Evento')}</small></div></div>`).join('')}`;
+    else { const s = `${S.ano}-${p2(S.mes + 1)}-${p2(d)}`, ev = porDia[s] || [], cl = [f, ev.length ? 'tem' : '', ev.length > 1 ? 'varios' : '', umEvento(ev) ? 'um' : '', s === H ? 'hoje' : ''].join(' ');
+      const nm = musicas(s).length, dentro = `<span class="n">${d}${nm ? `<em class="mus" title="${pl(nm, 'música', 'músicas')}">${ico('nota')}${nm}</em>` : ''}</span>${ev.map(e => `<div class="ev" style="--c:${cor(e.sonoplasta)}">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b>${umEvento(ev) ? '' : `<small>${esc(e.evento || 'Evento')}</small>`}</div></div>`).join('')}${umEvento(ev) ? `<span class="evt">${esc(ev[0].evento || 'Evento')}</span>` : ''}`;
       g += `<td class="${cl}">${ev.length || pode() || nm || fora.has(s) ? `<button class="dia" data-act="dia" data-d="${s}" aria-label="${longa(s)}${ev.length ? ': ' + esc(ev.map(e => e.sonoplasta).join(', ')) : ', livre'}">${dentro}</button>` : `<div class="dia">${dentro}</div>`}</td>`; }
     if (c % 7 === 6) g += '</tr>';
   }
@@ -1171,11 +1186,11 @@ function tEscala() {
     <button class="bt baixa" data-act="png" aria-label="Gerar imagem do mês" title="Gerar imagem do mês" ${M.length ? '' : 'disabled'}>${ico('baixar')}<span>Gerar imagem</span></button></div>
   <div class="ano"><button class="bt q" data-act="ano" data-n="-1" aria-label="Ano anterior">${ico('esq')}</button><span class="anoN">${S.ano}</span><div class="eq" role="group" aria-label="Meses de ${S.ano}">${MES.map((m, i) => `<button data-act="mes" data-n="${i}" aria-pressed="${i === S.mes}" aria-label="${m}, ${pl(cont[i], 'escala', 'escalas')}"><span class="col"><i style="--h:${cont[i] / mx * 100}"></i></span>${m.slice(0, 3)}</button>`).join('')}</div><button class="bt q" data-act="ano" data-n="1" aria-label="Próximo ano">${ico('dir')}</button></div>
   <table class="cal"><colgroup>${DIA.map((_, i) => `<col class="${FORTE.includes(i) ? 'f' : ''}">`).join('')}</colgroup><thead><tr>${DIA.map((d, i) => `<th scope="col" class="${FORTE.includes(i) ? 'f' : ''}">${d}</th>`).join('')}</tr></thead><tbody>${g}</tbody></table>
-  <div class="agenda painel">${M.map(e => linha(e)).join('') || '<p class="vazio">Sem escalas neste mês.</p>'}</div>`;
+  <div class="agenda painel">${Object.keys(porDia).sort().map(d => linhasDia(porDia[d])).join('') || '<p class="vazio">Sem escalas neste mês.</p>'}</div>`;
 }
 function verDia(s) {
   S.dia = s; const bloco = k => { const ev = lista(k).filter(e => e.data === s), meu = k === S.eq && pode(k); if (!ev.length && k !== S.eq) return S.t[k].pronto ? `<h4>${EQ[k].nome}</h4><p class="vazio">Ninguém escalado.</p>` : '';
-    return `<h4>${EQ[k].nome}</h4>${ev.map(e => `<div class="item">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><small>${esc(e.evento || 'Evento')}${e.trocaDe ? `, no lugar de ${esc(e.trocaDe)}` : ''}</small></div>${meu ? `<button class="bt q" data-act="trocar" data-id="${esc(e.id)}" aria-label="Trocar ${esc(e.sonoplasta)}">${ico('troca')}</button><button class="bt q" data-act="tirar" data-id="${esc(e.id)}" aria-label="Remover ${esc(e.sonoplasta)}">${ico('lixo')}</button>` : ''}</div>`).join('') || '<p class="vazio">Ninguém escalado.</p>'}${meu ? `<button class="bt larga" data-act="escalarDia" data-d="${s}">${ico('mais')}Escalar alguém</button>` : ''}`; };
+    return `<h4>${EQ[k].nome}</h4>${ev.map(e => `<div class="item">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b>${umEvento(ev, k) ? (e.trocaDe ? `<small>No lugar de ${esc(e.trocaDe)}</small>` : '') : `<small>${esc(e.evento || 'Evento')}${e.trocaDe ? `, no lugar de ${esc(e.trocaDe)}` : ''}</small>`}</div>${meu ? `<button class="bt q" data-act="trocar" data-id="${esc(e.id)}" aria-label="Trocar ${esc(e.sonoplasta)}">${ico('troca')}</button><button class="bt q" data-act="tirar" data-id="${esc(e.id)}" aria-label="Remover ${esc(e.sonoplasta)}">${ico('lixo')}</button>` : ''}</div>`).join('') || '<p class="vazio">Ninguém escalado.</p>'}${umEvento(ev, k) ? `<p class="evt">${esc(ev[0].evento || 'Evento')}</p>` : ''}${meu ? `<button class="bt larga" data-act="escalarDia" data-d="${s}">${ico('mais')}Escalar alguém</button>` : ''}`; };
   abrir(`<h3>${longa(s)}</h3><p class="sub">${falta(s) >= 0 ? faltaTxt(s).replace(/^./, c => c.toUpperCase()) + '.' : 'Já aconteceu.'}</p>${bloco(S.eq)}${bloco(outra())}<h4>Músicas</h4>${blocoMusicas(s)}`);
 }
 function trocar(id) {
