@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="557c1033ba9c">
+<meta name="versao" content="f7085e387c2a">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -457,6 +457,15 @@ nav a{position:relative}.ponto{position:absolute;width:10px;height:10px;border-r
 @media(max-width:560px){.ped{flex-wrap:wrap;gap:12px 14px}.ped .bt{width:100%}.tr-r .bt{flex:1 1 100%}}
 
 .cal td.tem.meu{background:#33288a}.cal td.meu .n{color:#fff}.dica-cal{margin:14px 0 0}
+
+.ic-t{position:relative}.ic-t[hidden]{display:none!important}.num{font:700 12px/18px var(--txt,inherit);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--lampada);color:#1b1230;text-align:center;font-style:normal;font-variant-numeric:tabular-nums}.num[hidden]{display:none}
+.barra .num{position:absolute;top:2px;right:0}.trilho .ic-t .num{margin-left:auto}
+.ped.esp{box-shadow:none}.ped em.mus{margin-top:5px}
+.tr-l.nova b::after{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lampada);margin-left:8px;vertical-align:middle}
+.tr-top{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;margin:0 0 6px;border-radius:12px;color:var(--mudo);font-weight:600;text-align:left}.tr-top:hover{color:#fff;background:var(--painel)}
+@media(max-width:940px){.tr-top{display:none}}
+.ped em.mus{margin-left:0;padding-left:0}
+@media(max-width:385px){.barra{column-gap:2px}.barra button{width:39px}.barra .marca{margin-right:6px}}
 </style>
 </head>
 <body>
@@ -529,6 +538,7 @@ nav a{position:relative}.ponto{position:absolute;width:10px;height:10px;border-r
   <header class="barra"><svg class="marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg>Escala
     <div class="lig"><i></i><span>Conectando…</span></div>
     <button data-act="instalar" class="so-inst" aria-label="Instalar o app"><svg class="i"><use href="#celular"/></svg></button>
+    <button data-act="trocas" class="ic-t" aria-label="Minhas trocas" title="Minhas trocas" hidden><svg class="i"><use href="#troca"/></svg><i class="num" hidden></i></button>
     <button data-act="rever" aria-label="Rever a abertura"><svg class="i"><use href="#play"/></svg></button>
     <button data-act="config" class="eng" aria-label="Configurações, área da direção"><svg class="i"><use href="#config"/></svg></button>
     <div class="eqp eqp-m" role="group" aria-label="Qual escala ver"></div>
@@ -536,6 +546,7 @@ nav a{position:relative}.ponto{position:absolute;width:10px;height:10px;border-r
   <aside class="trilho">
     <div class="id"><svg class="marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg><div>Escala<small>Igreja Adventista Liberdade</small></div><button data-act="config" class="eng" aria-label="Configurações, área da direção" title="Configurações"><svg class="i"><use href="#config"/></svg></button></div>
     <div class="eqp" role="group" aria-label="Qual escala ver"></div>
+    <button data-act="trocas" class="ic-t tr-top" hidden><svg class="i"><use href="#troca"/></svg>Minhas trocas<i class="num" hidden></i></button>
     <nav aria-label="Principal">
       <a href="#inicio"><svg class="i"><use href="#casa"/></svg>Início<i class="ponto" hidden></i></a>
       <a href="#escala"><svg class="i"><use href="#cal"/></svg>Escala</a>
@@ -1087,7 +1098,7 @@ function mostrar(p) {
   };
   S.pg ? animar(troca) : troca();
 }
-function pintar() { if (passoNome) pintaNomes(); ajustaEquipe(); uiAdmin(); if (S.pg) TELAS[S.pg](false); if (S.dia && dlg.open) { const y = dlg.scrollTop; verDia(S.dia); dlg.scrollTop = y; } pintaTroca(); }
+function pintar() { pintaPedidos(); if (passoNome) pintaNomes(); ajustaEquipe(); uiAdmin(); if (S.pg) TELAS[S.pg](false); if (S.dia && dlg.open) { const y = dlg.scrollTop; verDia(S.dia); dlg.scrollTop = y; } pintaTroca(); }
 function uiAdmin() { $$('.so-adm').forEach(b => b.hidden = !direcao()); $$('.eng').forEach(b => b.classList.toggle('liga', direcao())); }
 const CELULAR = matchMedia('(max-width: 940px)'); CELULAR.addEventListener?.('change', () => cenaNoPainel()); // no celular o Início começa pelos nomes, sem a igreja
 function cenaNoPainel() { if (!$('#abertura').hidden) return; if (S.pg === 'inicio' && !CELULAR.matches) { Cena.montar($('#heroi'), 'heroi'); Cena.entrar = 0; Cena.alvo = 1; if (CALMO) Cena.amp = 1; Cena.ligar(); } else Cena.desligar(); }
@@ -1218,7 +1229,7 @@ function tInicio() {
   const eu = S.eu, meus = eu ? fut.filter(e => norm(e.sonoplasta) === norm(eu)) : [];
   $('#minha').innerHTML = !eu ? `<p class="vazio">Escolha seu nome para ver aqui só os seus dias.</p><button class="bt p" style="width:100%;margin-top:6px" data-act="meuNome">Escolher meu nome</button>` :
     `<div class="eu">${unificado() ? `<button class="fotoB" data-act="minhaFoto" aria-label="Trocar a sua foto">${av(eu)}<span class="cam">${ico('camera')}</span></button>` : av(eu)}<div><b>${esc(eu)}</b>${unificado() ? `<button class="tf" data-act="minhaFoto">${IND.foto[norm(eu)] ? 'Trocar foto' : 'Pôr uma foto'}</button>` : ''}</div><button class="bt" data-act="meuNome">Trocar nome</button></div>` + (!meus.length ? `<p class="vazio">Você não tem escala ${EQ[S.eq].da} nos próximos dias.</p>` :
-      `<div>${meus.slice(0, 5).map(e => linha(e, true)).join('')}</div>${meus.length > 5 ? `<p class="vazio">E mais ${meus.length - 5} depois.</p>` : ''}<button class="bt p" style="width:100%;margin-top:14px" data-act="ics">${ico('cal')}Pôr na agenda do celular</button><p class="dica">Não pode em algum dia? Toque nele para pedir troca.</p>`) + (minhasTrocas().length ? `<button class="bt larga" data-act="trocas">${ico('troca')}Minhas trocas</button>` : '');
+      `<div>${meus.slice(0, 5).map(e => linha(e, true)).join('')}</div>${meus.length > 5 ? `<p class="vazio">E mais ${meus.length - 5} depois.</p>` : ''}<button class="bt p" style="width:100%;margin-top:14px" data-act="ics">${ico('cal')}Pôr na agenda do celular</button><p class="dica">Não pode em algum dia? Toque nele para pedir troca.</p>`);
 }
 function baixar(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 function ics() {
@@ -1248,10 +1259,14 @@ function motivoTroca(t) { // por que o pedido não vale mais ('' = vale)
 const paraMim = () => minhasTrocas().filter(t => t.st === 'aberta' && t.para === euId() && !motivoTroca(t));
 function avisaTrocas(antes) { if (!antes || !euId()) return; const n = paraMim().find(t => !antes[t.id]), r = minhasTrocas().find(t => t.de === euId() && antes[t.id]?.st === 'aberta' && /^(aceita|recusada)$/.test(t.st)); if (S.tr) return;
   if (n) toast(`${nomeId(n.de)} pediu uma troca com você`); else if (r) toast(`${nomeId(r.para)} ${r.st === 'aceita' ? 'aceitou' : 'recusou'} a troca`); }
+// no Início ficam só as trocas sem resposta; as resolvidas e as que não valem mais ficam no ícone do alto
+const emAberto = t => t.st === 'aberta' && S.t[t.eq].pronto && !motivoTroca(t);
 function pintaPedidos() {
-  const el = $('#pedidos'), P = paraMim(), R = minhasTrocas().filter(t => !P.some(x => x.id === t.id) && temNovo(t)).slice(0, 3); $$('.ponto').forEach(x => x.hidden = !(P.length + R.length)); el.hidden = !(P.length + R.length);
-  el.innerHTML = P.map(t => `<div class="painel ped">${av(nomeId(t.de))}<div><b>${esc(nomeId(t.de))} pediu uma troca com você</b><p>${t.esc2 ? `Você fica em ${diaTr(t.data)} e sai de ${diaTr(t.data2)}.` : `Para você ficar em ${diaTr(t.data)}.`}</p></div><button class="bt p" data-act="troca" data-id="${esc(t.id)}">Responder</button></div>`).join('')
-    + R.map(t => `<div class="painel ped">${av(nomeId(t.de === euId() ? t.para : t.de))}<div><b>${esc(nomeId(t.de === euId() ? t.para : t.de))} ${t.st === 'aceita' && t.de === euId() ? 'aceitou a troca' : t.st === 'recusada' && t.de === euId() ? 'recusou a troca' : 'mandou mensagem'}</b><p>Troca de ${diaTr(t.data)}${t.esc2 ? ` por ${diaTr(t.data2)}` : ''}.</p></div><button class="bt" data-act="troca" data-id="${esc(t.id)}">Ver</button></div>`).join('');
+  const i = euId(), T = minhasTrocas(), A = T.filter(emAberto).sort((a, b) => (b.para === i) - (a.para === i)), R = T.filter(t => t.st !== 'aberta' || motivoTroca(t)), n = R.filter(temNovo).length, el = $('#pedidos');
+  $$('.ic-t').forEach(b => { b.hidden = !T.length; const x = b.querySelector('.num'); x.hidden = !n; x.textContent = n; b.setAttribute('aria-label', n ? `Minhas trocas, ${pl(n, 'novidade', 'novidades')}` : 'Minhas trocas'); });
+  $$('.ponto').forEach(x => x.hidden = !A.some(t => t.para === i || temNovo(t))); el.hidden = !A.length;
+  el.innerHTML = A.map(t => { const meu = t.para === i, o = nomeId(meu ? t.de : t.para), m = temNovo(t) && !(meu && !(vistos()[`${t.id}:${i}`]));
+    return `<div class="painel ped ${meu ? '' : 'esp'}">${av(o)}<div><b>${meu ? `${esc(o)} pediu uma troca com você` : `Esperando a resposta de ${esc(o)}`}</b><p>${meu ? (t.esc2 ? `Você fica em ${diaTr(t.data)} e sai de ${diaTr(t.data2)}.` : `Para você ficar em ${diaTr(t.data)}.`) : `Troca de ${diaTr(t.data)}${t.esc2 ? ` por ${diaTr(t.data2)}` : ''}.`}</p>${m ? '<em class="mus">Mensagem nova</em>' : ''}</div><button class="bt ${meu ? 'p' : ''}" data-act="troca" data-id="${esc(t.id)}">${meu ? 'Responder' : 'Ver'}</button></div>`; }).join('');
 }
 function botaoTroca(ev, k) { if (!S.eu && k === S.eq && ev.length && ev[0].data >= hoje() && S.trocas && unificado()) return `<button class="bt larga" data-act="trNome" data-d="${ev[0].data}">${ico('troca')}Solicitar troca</button>`; const e = S.eu && ev.find(x => norm(x.sonoplasta) === norm(S.eu)); if (!e || !S.trocas || !unificado() || e.data < hoje()) return ''; const p = pedidoDe(e.id);
   return p ? `<button class="bt larga" data-act="troca" data-id="${esc(p.id)}">${ico('troca')}Troca pedida a ${esc(curto(nomeId(p.para)))}: ver</button>` : `<button class="bt larga" data-act="pedir" data-k="${k}" data-id="${esc(e.id)}">${ico('troca')}Solicitar troca</button>`; }
@@ -1288,7 +1303,7 @@ function verTroca(id) {
   ${lado && M.length < 60 ? `<form class="tr-f" id="trF"><input type="text" id="trT" maxlength="300" autocomplete="off" placeholder="Mensagem para ${esc(curto(nomeId(outro)))}" aria-label="Mensagem para ${esc(nomeId(outro))}"><button class="bt p" aria-label="Enviar mensagem">${ico('sobe')}</button></form>` : ''}
   ${lado === 'de' && t.st === 'aberta' ? `<div class="rod tr-r"><button class="bt" data-act="trCancela" data-id="${esc(id)}">Cancelar pedido</button>${aberta ? `<a class="bt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(zap)}">${ico('zap')}Avisar no WhatsApp</a>` : ''}</div>` : ''}
   ${lado ? '<p class="vazio nota-tr">A direção também pode ver esta conversa.</p>' : ''}`);
-  const nova = S.tr !== id; S.tr = id; if (lado) marcaVisto(t); if (txt && $('#trT')) { $('#trT').value = txt.v; if (txt.f) { $('#trT').focus({ preventScroll: true }); $('#trT').setSelectionRange(txt.a, txt.a); } } dlg.scrollTop = y; if (nova && S.pg === 'inicio') pintaPedidos();
+  const nova = S.tr !== id; S.tr = id; if (lado) marcaVisto(t); if (txt && $('#trT')) { $('#trT').value = txt.v; if (txt.f) { $('#trT').focus({ preventScroll: true }); $('#trT').setSelectionRange(txt.a, txt.a); } } dlg.scrollTop = y; if (nova) pintaPedidos();
   if ($('#trF')) $('#trF').onsubmit = async e => { e.preventDefault(); const c = $('#trT'), x = c.value.trim(); if (!x) return; c.value = ''; try { await banco.ref(`trocas/${id}/msgs`).push({ u: lado, x, t: firebase.database.ServerValue.TIMESTAMP }); } catch (er) { if ($('#trT')) $('#trT').value = x; erroTroca(er); } };
 }
 function pintaTroca() { if (S.tr && dlg.open) S.trocas?.[S.tr] ? verTroca(S.tr) : dlg.close(); }
@@ -1299,8 +1314,9 @@ async function responderTroca(id, sim) {
   salvando = true; try { await banco.ref().update(up); toast(sim ? 'Troca aceita. A escala já mudou' : 'Troca recusada'); } catch (e) { erroTroca(e); } finally { salvando = false; }
 }
 function cancelarTroca(id) { if (semBanco()) return; const T = firebase.database.ServerValue.TIMESTAMP; banco.ref().update({ [`trocas/${id}/st`]: 'cancelada', [`trocas/${id}/resp`]: T }).then(() => { dlg.close(); toast('Pedido cancelado'); }, erroTroca); }
-const linhaTroca = t => { const mo = motivoTroca(t), s = mo ? 'não vale mais' : { aberta: 'esperando', aceita: 'aceita', recusada: 'recusada', cancelada: 'cancelada' }[t.st]; return `<button class="item tr-l" data-act="troca" data-id="${esc(t.id)}">${av(nomeId(t.de))}<div><b>${esc(curto(nomeId(t.de)))} com ${esc(curto(nomeId(t.para)))}</b><small>${diaTr(t.data)}${t.data2 ? ` por ${diaTr(t.data2)}` : ''}</small></div><span class="${mo ? '' : t.st}">${s}</span></button>`; };
-function listaTrocas() { S.tr = ''; abrir(`<h3>Minhas trocas</h3>${minhasTrocas().slice(0, 30).map(linhaTroca).join('')}`); }
+const linhaTroca = (t, novo) => { const mo = motivoTroca(t), s = mo ? 'não vale mais' : { aberta: 'esperando', aceita: 'aceita', recusada: 'recusada', cancelada: 'cancelada' }[t.st]; return `<button class="item tr-l ${novo === true ? 'nova' : ''}" data-act="troca" data-id="${esc(t.id)}">${av(nomeId(t.de))}<div><b>${esc(curto(nomeId(t.de)))} com ${esc(curto(nomeId(t.para)))}</b><small>${diaTr(t.data)}${t.data2 ? ` por ${diaTr(t.data2)}` : ''}</small></div><span class="${mo ? '' : t.st}">${s}</span></button>`; };
+function listaTrocas() { S.tr = ''; const T = minhasTrocas().slice(0, 40), N = new Set(T.filter(temNovo).map(t => t.id)), A = T.filter(emAberto), R = T.filter(t => !A.includes(t)), L = X => X.map(t => linhaTroca(t, N.has(t.id))).join('');
+  abrir(`<h3>Minhas trocas</h3>${A.length ? `<h4>Sem resposta</h4>${L(A)}` : ''}${R.length ? `<h4>Resolvidas</h4>${L(R)}` : ''}${T.length ? '' : '<p class="vazio">Você ainda não tem trocas.</p>'}`); R.forEach(marcaVisto); pintaPedidos(); }
 function painelTrocas() { const L = trs().filter(t => pode(t.eq)).slice(0, 8); return L.length ? `<div class="painel tr-p"><h3>Trocas entre a equipe</h3>${L.map(linhaTroca).join('')}</div>` : ''; }
 
 // ================== ESCALA (CALENDÁRIO) ==================
