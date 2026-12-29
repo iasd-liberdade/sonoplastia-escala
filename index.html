@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="aed6e7cb6234">
+<meta name="versao" content="617273ec74c5">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -382,7 +382,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   .ab-botoes{flex-direction:row;width:100%;justify-content:space-between}
 
   .es-op{grid-template-columns:1fr}.es-op button,.es-op a{min-height:170px;padding:22px}.es-gente{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 4px}.es-gente .av{--s:80px}
-  .cal .n em.mus{float:none;display:flex;justify-content:center;gap:1px;font-size:0;height:0;position:relative;top:-13px;left:13px}.cal .n em.mus svg.i{width:11px;height:11px}
+  .cal .n em.mus{float:none;font-size:0;gap:0;margin:0}.cal .n em.mus svg.i{width:11px;height:11px}
   #cancoes .bt.larga{width:100%}
   .lin{grid-template-columns:54px auto minmax(0,1fr);gap:14px}.lin .fal{grid-column:3;margin-top:-10px}
   .lin.so .fal{grid-column:auto;margin-top:0}
@@ -393,7 +393,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   .cal th{text-align:center;font-size:12px;padding:2px 0 6px}
   .cal td{height:70px}.cal td button.dia{min-height:70px}
   .cal td.varios button.dia,.cal td.varios>.dia{display:flex;flex-flow:row wrap;justify-content:center;align-content:flex-start;gap:6px 5px}.cal td.varios .n{width:100%}.cal td.varios .ev{margin:0!important}.cal td.varios .ev .av{--s:23px;outline-width:1.5px}.cal td>.dia,.cal td button.dia{padding:5px 2px;text-align:center}
-  .cal .n{font-size:12px;display:block;line-height:1.2}
+  .cal .n{font-size:12px;display:flex;justify-content:center;align-items:center;gap:2px;line-height:1.2}
   .ev{justify-content:center;margin-top:5px}.cal td:not(.f) .ev{align-items:center}
   .cal .evt{display:none}.cal td.um>.dia{padding-bottom:5px}.lin.junto{grid-template-columns:54px minmax(0,1fr)}
   .ev .av{--s:31px}.ev div{display:none}.ev~.ev{margin-top:7px}
@@ -470,7 +470,7 @@ nav a{position:relative}.ponto{position:absolute;width:10px;height:10px;border-r
 .partic{display:flex;gap:14px;align-items:flex-start;background:rgba(133,119,255,.13);border-radius:12px;padding:14px 16px;margin-top:10px}.partic>svg.i{flex:none;width:24px;height:24px;color:var(--lampada);margin-top:1px}.partic div{min-width:0}.partic b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.partic span{overflow-wrap:anywhere;color:#d5cff5}.partic a{color:var(--lampada)}
 #cancoes h4{margin-top:22px}#fPart .c{margin-top:14px;display:block}#fPart input{width:100%}.pa-r{margin-top:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:700px){.cal .mus.mic{display:none}}
+.cal .n em.mus.mic{margin-right:7px}@media(max-width:700px){.cal .n em.mus.mic{margin:0}}
 
 .usu .o .ag{display:inline-flex}.fu button{padding-inline:14px}
 </style>
