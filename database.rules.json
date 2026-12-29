@@ -151,6 +151,34 @@
           ".validate": false
         }
       }
+    },
+    "uso": {
+      ".read": "auth != null && (auth.token.email === 'admin@sonoplastia-escala.firebaseapp.com' || root.child('acessos').child(auth.uid).child('master').val() === true)",
+      ".write": "auth != null && (auth.token.email === 'admin@sonoplastia-escala.firebaseapp.com' || root.child('acessos').child(auth.uid).child('master').val() === true)",
+      "$id": {
+        "$ap": {
+          ".write": "(data.exists() && !newData.exists()) || root.child('pessoas').child($id).child('nome').exists()",
+          ".validate": "$ap.matches(/^[a-z0-9]{20}$/) && newData.hasChildren(['tipo', 'desde', 'visto', 'n'])",
+          "tipo": {
+            ".validate": "newData.val() === 'iPhone' || newData.val() === 'Android' || newData.val() === 'iPad' || newData.val() === 'Computador'"
+          },
+          "desde": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now + 86400000"
+          },
+          "app": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now + 86400000"
+          },
+          "visto": {
+            ".validate": "newData.val() === now"
+          },
+          "n": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 1000000"
+          },
+          "$outro": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }

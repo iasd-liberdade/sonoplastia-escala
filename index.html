@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="d77700bd7381">
+<meta name="versao" content="c7e8da5ffe67">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -420,6 +420,26 @@ dialog .es-so{width:100%;text-align:center;margin-top:8px}dialog .dias button{ba
 #cancoes h3{margin-bottom:8px}#cancoes>.vazio{padding:4px 0}
 @media(max-width:940px){.heroi .fotos .av+.av{margin-left:-7px}}
 @media(min-width:701px) and (max-width:940px){.cal .ev{gap:8px}.cal .ev .av{--s:32px}.cal .ev b{font-size:13px;letter-spacing:-.01em}}
+
+.es-nota{color:var(--mudo);font-size:14px;text-align:center;margin:10px auto 0;max-width:42ch}
+@media(min-width:941px){.es-op.tres{grid-template-columns:repeat(3,1fr)}}
+.fu{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.fu button{display:grid;gap:4px;align-content:start;text-align:left;padding:14px 16px;border-radius:12px;background:var(--painel);color:var(--mudo);font-size:14px;line-height:1.25;box-shadow:inset 0 0 0 1.5px transparent}
+.fu b{font:800 28px/1 var(--disp);color:var(--tinta);font-variant-numeric:tabular-nums}.fu button:hover{background:var(--painel2)}
+.fu [aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--lampada);color:var(--tinta)}.fu [aria-pressed=true] b{color:var(--lampada)}
+.us{padding-block:6px}
+.usu{display:grid;grid-template-columns:auto minmax(0,1.3fr) minmax(0,1fr) 124px 18px;gap:16px;align-items:center;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--linha)}
+.usu:first-child{border-top:0}.usu:hover b{color:var(--lampada)}.usu .av{--s:44px}.usu>svg.i{color:var(--mudo);width:18px;height:18px}
+.usu b{display:block;font-size:16px;overflow-wrap:anywhere}.usu small{color:var(--mudo);font-size:14px}
+.usu .o{color:var(--mudo);font-size:15px;display:flex;align-items:center;gap:8px}.usu .o svg.i{width:18px;height:18px;flex:none;color:var(--lampada)}.usu .o.sim{color:var(--tinta)}
+.usu .v{font-size:15px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.us-t{display:flex;align-items:center;gap:16px;padding-right:56px}.us-t .av{--s:60px}.us-t h3{margin:0}
+.us-d{margin:14px 0 4px}.us-d>div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-top:1px solid var(--linha)}.us-d>div:first-child{border-top:0}
+.us-d dt{color:var(--mudo)}.us-d dd{margin:0;text-align:right;font-weight:600}
+@media(max-width:700px){.fu{grid-template-columns:repeat(6,1fr)}.fu button{grid-column:span 2;padding:12px}.fu button:nth-child(4),.fu button:nth-child(5){grid-column:span 3}.fu b{font-size:24px}
+  .usu{grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px}.usu .av{grid-row:1/3}.usu .q{grid-column:2/4}.usu .o{grid-column:2;font-size:14px}.usu .v{grid-column:3;font-size:14px}.usu>svg.i{display:none}}
+@media(min-width:941px){.es-op.tres a{align-content:start}.es-op.tres svg.i{margin-bottom:34px}}
+@media(max-width:420px){#pg-config .cab h2{font-size:min(29px,8vw)}}
 </style>
 </head>
 <body>
@@ -433,6 +453,7 @@ dialog .es-so{width:100%;text-align:center;margin-top:8px}dialog .dias button{ba
 <symbol id="montar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M12 10v7M8.5 13.5h7"/></symbol>
 <symbol id="gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6c2.200.8 3.500 2.600 3.500 5.400"/></symbol>
 <symbol id="cad" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="uso" viewBox="0 0 24 24"><rect x="3" y="2.500" width="11" height="19" rx="2.500"/><path d="M7.500 18h2"/><circle cx="17" cy="11" r="4.500" fill="var(--painel2)"/><path d="M17 8.800V11l1.600 1.200"/></symbol>
 <symbol id="esq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
 <symbol id="dir" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -519,6 +540,7 @@ dialog .es-so{width:100%;text-align:center;margin-top:8px}dialog .dias button{ba
     <section class="pg" id="pg-config"></section>
     <section class="pg" id="pg-montar"></section>
     <section class="pg" id="pg-equipe"></section>
+    <section class="pg" id="pg-usuarios"></section>
   </main>
 </div>
 <dialog id="dlg"></dialog>
@@ -848,10 +870,10 @@ document.addEventListener('error', e => { if (e.target.matches?.('.av img')) e.t
 
 // ================== AVISOS E DIÁLOGO ==================
 let tT;
-function toast(msg, desfazer) {
+function toast(msg, desfazer, ms) {
   const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span>`; t.style.paddingRight = desfazer ? '' : '20px';
   if (desfazer) { const b = document.createElement('button'); b.textContent = 'Desfazer'; b.onclick = () => { t.classList.remove('v'); desfazer(); }; t.append(b); }
-  t.classList.add('v'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('v'), desfazer ? 8000 : 4000);
+  t.classList.add('v'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('v'), ms || (desfazer ? 8000 : 4000));
 }
 const erro = e => /permission.denied/i.test(e?.code + ' ' + e?.message) ? toast('O Firebase recusou. Entre de novo na engrenagem. Se continuar, falta publicar as regras novas.') : toast('Não foi salvo: ' + (e?.message || 'verifique a internet') + '. Tente de novo.');
 const dlg = $('#dlg');
@@ -952,7 +974,7 @@ function conectar() {
       t.refE.on('value', s => { t.bruto = s.val() || {}; t.pronto = true; t.falhou = t.negado = false; chegou(); }, falha); });
     // cadastros antigos, separados por equipe: só servem até o master unificar
     let leu = false; const antigosDe = () => { if (leu) return; leu = true; EQS.forEach(k => db.ref(EQ[k].caminho[1]).on('value', s => { S.t[k].antigo = s.val() || {}; S.t[k].veio = true; chegou(); }, () => { S.t[k].veio = true; chegou(); })); };
-    refP.on('value', s => { S.cad = s.val() || {}; S.cadNegado = false; if (!unificado()) antigosDe(); chegou(); }, () => { S.cad = null; S.cadNegado = true; antigosDe(); chegou(); });
+    refP.on('value', s => { S.cad = s.val() || {}; S.cadNegado = false; if (!unificado()) antigosDe(); chegou(); cadVeio = true; marcarUso(); }, () => { S.cad = null; S.cadNegado = true; antigosDe(); chegou(); });
     refM.on('value', s => { S.mus = s.val() || {}; S.musNegado = false; guardaDados(); pintar(); }, () => { S.musNegado = true; pintar(); });
   } catch (e) { S.t.som.falhou = S.t.reg.falhou = true; $$('.lig span').forEach(x => x.textContent = 'Sem conexão'); console.error(e); }
   try {
@@ -962,10 +984,28 @@ function conectar() {
   } catch (e) { auth = null; console.error(e); }
   setTimeout(() => { Object.values(S.t).forEach(t => { if (!t.pronto) t.falhou = true; }); pintar(); }, 9000);
 }
-function mudaAcesso(a) { const antes = JSON.stringify(S.acesso); S.acesso = a; if (JSON.stringify(a) === antes) return;
+function mudaAcesso(a) { const antes = JSON.stringify(S.acesso); S.acesso = a; if (JSON.stringify(a) === antes) return; ouvirUso();
   if (direcao() && dlg.open && $('#fL')) { dlg.close(); if (S.destino) irDestino(); toast('Acesso liberado'); }
   if (!direcao() && DIRECAO.includes(S.pg)) location.hash = 'inicio';
   pintar(); }
+// ================== QUEM USA O APP (só o master lê) ==================
+// cada aparelho com um nome escolhido registra: tipo do aparelho, se abriu instalado, primeira e última vez e quantas vezes
+let cadVeio = false, usoEm = 0, usoQual = '', refUso = null;
+const APARELHO = IPHONE ? 'iPhone' : ANDROID ? 'Android' : /iPad/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1) ? 'iPad' : 'Computador';
+function marcarUso() {
+  if (PORTA || !cadVeio || !unificado() || document.hidden) return;
+  const p = S.eu && pessoaDe(S.eu), id = p?.id || '', agora = Date.now(); if (id === usoQual && agora - usoEm < 3e5) return;
+  let u = {}; try { u = JSON.parse(le('sonoUso')) || {}; } catch {} if (!id && !u.id) return;
+  if (!/^[a-z0-9]{20}$/.test(u.ap || '')) u = { ap: Array.from(crypto.getRandomValues(new Uint8Array(20)), x => (x % 36).toString(36)).join('') };
+  const up = {}, saiu = u.id && u.id !== id; if (saiu) { up[`uso/${u.id}/${u.ap}`] = null; u = { ap: u.ap }; } // o aparelho mudou de dono
+  if (id) { u.id = id; u.desde ||= agora; if (NO_APP) u.app ||= agora; if (!u.visto || agora - u.visto > 18e5) u.n = (u.n || 0) + 1; u.visto = agora;
+    up[`uso/${id}/${u.ap}`] = { tipo: APARELHO, desde: u.desde, visto: firebase.database.ServerValue.TIMESTAMP, n: u.n, ...(u.app ? { app: u.app } : {}) }; }
+  usoQual = id; usoEm = agora; banco.ref().update(up).then(() => guarda('sonoUso', JSON.stringify(u)), () => {}); // sem as regras novas, o banco recusa e o app segue normal
+}
+document.addEventListener('visibilitychange', () => { marcarUso(); if (!document.hidden && S.usoNegado) ouvirUso(); });
+function ouvirUso() { refUso?.off(); refUso = null; S.uso = null; S.usoNegado = false; if (!master() || !banco) return;
+  refUso = banco.ref('uso'); refUso.on('value', s => { S.uso = s.val() || {}; S.usoNegado = false; pintarUso(); }, () => { S.usoNegado = true; pintarUso(); }); }
+const pintarUso = () => { if (S.pg === 'usuarios' || S.pg === 'config') TELAS[S.pg](false); };
 const semBanco = () => { if (refE) return false; toast('Sem conexão com o banco de dados. Verifique a internet e recarregue.'); return true; };
 const espera = () => S.t[S.eq].negado ? 'Esta área ainda não foi liberada. O master precisa publicar as regras novas no Firebase.' : S.falhou && !S.pronto ? 'Não foi possível carregar a escala. Verifique a internet e recarregue a página.' : 'Carregando a escala…';
 function gravar(itens) { // [{data, sonoplasta, evento}] → chaves criadas
@@ -1013,10 +1053,10 @@ function fotoPessoa(id) {
 }
 
 // ================== NAVEGAÇÃO ==================
-const TELAS = { inicio: tInicio, escala: tEscala, ranking: tRanking, config: tConfig, montar: tMontar, equipe: tEquipe };
-const DIRECAO = ['config', 'montar', 'equipe'];
+const TELAS = { inicio: tInicio, escala: tEscala, ranking: tRanking, config: tConfig, montar: tMontar, equipe: tEquipe, usuarios: tUsuarios };
+const DIRECAO = ['config', 'montar', 'equipe', 'usuarios'];
 function rota() {
-  let p = location.hash.slice(1); if (!TELAS[p]) p = 'inicio';
+  let p = location.hash.slice(1); if (!TELAS[p]) p = 'inicio'; if (p === 'usuarios' && direcao() && !master()) { p = 'config'; history.replaceState(null, '', '#config'); }
   if (DIRECAO.includes(p) && !direcao()) { S.destino = p; history.replaceState(null, '', '#' + (S.pg || 'inicio')); if (!S.pg) mostrar('inicio'); login(); return; }
   if (p !== S.pg) mostrar(p);
 }
@@ -1039,7 +1079,7 @@ function tConfig() {
   $('#pg-config').innerHTML = `<div class="cab"><div><h2>Configurações</h2><p>${master() ? 'Você entrou como master e pode mudar tudo.' : `Você dirige ${d.length > 1 ? 'a Sonoplastia e a Regência' : 'a ' + d[0]}. Também pode passar e mudar as músicas de qualquer dia, tocando no dia na Escala.`}</p></div></div>
   ${master() && !unificado() ? `<div class="painel chama"><h3>Falta unificar o cadastro</h3><p>${S.cadNegado ? 'Antes, publique as regras novas no Firebase. Depois volte aqui.' : 'Junte quem está na sonoplastia e na regência em um cadastro só. Leva um minuto.'}</p>${S.cadNegado ? '' : '<a class="bt p" href="#equipe">Unificar agora</a>'}</div>` : ''}
   ${C.length ? `<div class="painel chama"><h3>${pl(C.length, 'conflito de agenda', 'conflitos de agenda')}</h3><p>${C.length > 1 ? 'Estas pessoas estão' : 'Esta pessoa está'} nas duas equipes no mesmo dia. Toque para trocar.</p>${C.slice(0, 8).map(c => `<button class="lin" data-act="dia" data-d="${c.data}" style="grid-template-columns:62px auto minmax(0,1fr)"><div class="dt">${p2(D(c.data).getDate())}<small>${DIA[D(c.data).getDay()]}, ${MES[D(c.data).getMonth()].slice(0, 3).toLowerCase()}</small></div>${av(c.nome)}<b>${esc(c.nome)}</b></button>`).join('')}${C.length > 8 ? `<p class="vazio">E mais ${C.length - 8}.</p>` : ''}</div>` : ''}
-  <div class="es-op"><a href="#montar">${ico('montar')}<b>Montar escala</b><span>Uma pessoa por vez, rodízio ou planilha</span></a><a href="#equipe">${ico('gente')}<b>${master() ? 'Pessoas' : 'Fotos da equipe'}</b><span>${master() ? 'Cadastrar, definir equipes e dar acesso aos diretores' : 'Trocar a foto de quem é da sua equipe'}</span></a></div>
+  <div class="es-op ${master() ? 'tres' : ''}"><a href="#montar">${ico('montar')}<b>Montar escala</b><span>Uma pessoa por vez, rodízio ou planilha</span></a><a href="#equipe">${ico('gente')}<b>${master() ? 'Pessoas' : 'Fotos da equipe'}</b><span>${master() ? 'Cadastrar, definir equipes e dar acesso aos diretores' : 'Trocar a foto de quem é da sua equipe'}</span></a>${master() ? `<a href="#usuarios">${ico('uso')}<b>Usuários</b><span>${S.uso && unificado() ? `${gente().filter(p => usoDe(p.id).app).length} de ${gente().length} com o app instalado` : 'Quem instalou e o último acesso de cada um'}</span></a>` : ''}</div>
   <button class="bt" style="margin-top:22px" data-act="sair">${ico('sair')}Sair</button>`;
 }
 // cada diretor tem o próprio login. O e-mail é montado pelo app: a pessoa só digita a senha
@@ -1075,14 +1115,15 @@ function mudarEquipe(k) {
 // entrada: a pessoa toca no próprio nome e cai na escala em que está cadastrada (o aparelho lembra)
 let depoisEscolha = null, passoNome = null;
 const marca = '<svg class="p-marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg>';
-function fimEscolha() { passoNome = null; $('#escolha').hidden = true; $('#app').inert = false; ajustaEquipe(); if (S.pg) TELAS[S.pg](true); const f = depoisEscolha; depoisEscolha = null; f?.(); }
+function fimEscolha() { passoNome = null; $('#escolha').hidden = true; $('#app').inert = false; ajustaEquipe(); if (S.pg) TELAS[S.pg](true); const f = depoisEscolha; depoisEscolha = null; f?.();
+  if (S.eu && !le('usoAviso')) { guarda('usoAviso', '1'); setTimeout(() => toast('Novidade: o responsável pelo app vê se você instalou e quando abriu pela última vez.', null, 9000), 1500); } }
 function escolher(fn) { depoisEscolha = fn; !S.eu && !le('semNome') ? pedirNome(true) : fimEscolha(); }
 function pedirNome(entrada) { passoNome = { entrada, nome: S.eu }; const el = $('#escolha'); el.hidden = false; el.scrollTop = 0; $('#app').inert = true; pintaNomes(); }
 function pintaNomes() {
   const P = passoNome, el = $('#escolha'), N = gente().map(p => p.nome), y = el.scrollTop, foco = el.contains(document.activeElement) ? document.activeElement.dataset.nome : '', T = Object.values(S.t); if (P.nome && !N.includes(P.nome)) P.nome = '';
   el.innerHTML = `<div class="es-cx es-quem">${P.entrada ? marca : `<button class="volta" id="qVolta">${ico('esq')}Voltar</button>`}<h2>Quem é você?</h2><p>Toque na sua foto e depois em Avançar.</p>
     ${N.length ? `<div class="es-gente">${N.map(n => `<button data-nome="${esc(n)}" aria-pressed="${n === P.nome}">${av(n)}<b>${esc(n)}</b></button>`).join('')}</div>` : `<p class="es-vazio">${T.every(t => t.falhou) ? 'Sem conexão. Verifique a internet.' : T.every(t => t.pronto) ? 'Ninguém foi cadastrado ainda.' : 'Carregando os nomes…'}</p>`}
-    <div class="es-pe"><button class="bt p" id="qVai" ${P.nome ? '' : 'disabled'}>Avançar</button><button class="es-so" id="qSo">${P.entrada ? 'Meu nome não está aqui, só quero ver' : 'Ficar sem nome neste aparelho'}</button></div></div>`;
+    <div class="es-pe"><button class="bt p" id="qVai" ${P.nome ? '' : 'disabled'}>Avançar</button><button class="es-so" id="qSo">${P.entrada ? 'Meu nome não está aqui, só quero ver' : 'Ficar sem nome neste aparelho'}</button><p class="es-nota">O responsável pelo app vê se você instalou e quando abriu pela última vez.</p></div></div>`;
   el.scrollTop = y;
   el.querySelectorAll('[data-nome]').forEach(b => { b.onclick = () => { P.nome = b.dataset.nome; el.querySelectorAll('[data-nome]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#qVai').disabled = false; }; if (foco && b.dataset.nome === foco) b.focus({ preventScroll: true }); });
   $('#qVai').onclick = () => souEu(P.nome); $('#qSo').onclick = () => souEu(''); if ($('#qVolta')) $('#qVolta').onclick = fimEscolha;
@@ -1092,7 +1133,7 @@ function souEu(n) {
   if (mudou && S.acesso?.pessoa && S.acesso.pessoa !== pessoaDe(n)?.id) { S.acesso = null; auth?.signOut(); } // o acesso de diretor é da pessoa, não do aparelho
   // quem é das duas equipes começa pela que tem a próxima escala dele
   if (mudou && n) { const V = minhasEq(), prox = k => lista(k).find(e => e.data >= hoje() && norm(e.sonoplasta) === norm(n))?.data || '9'; const k = [...V].sort((a, b) => prox(a).localeCompare(prox(b)))[0]; if (k !== S.eq) poeEquipe(k); guarda('sonoEq', k); }
-  if (S.pg !== 'inicio') location.hash = 'inicio'; fimEscolha();
+  guarda('usoAviso', '1'); marcarUso(); if (S.pg !== 'inicio') location.hash = 'inicio'; fimEscolha();
 }
 
 // ================== MÚSICAS DO DIA ==================
@@ -1500,11 +1541,38 @@ async function salvarPessoa() {
 }
 function tirarPessoa(id) { const p = S.pessoas[id]; if (!p || !master()) return; const n = EQS.flatMap(k => lista(k)).filter(e => norm(e.sonoplasta) === norm(p.nome) && e.data >= hoje()).length;
   confirmar(`Remover ${p.nome}?`, n ? `Ainda há ${pl(n, 'escala futura', 'escalas futuras')} com esse nome. Elas continuam no calendário até você trocar.` : 'O histórico de escalas dessa pessoa continua guardado.', 'Remover do cadastro', async () => {
-    try { const ac = p.acesso ? Object.fromEntries(Object.entries((await banco.ref('acessos').once('value')).val() || {}).filter(([, a]) => a?.pessoa === id).map(([u, a]) => ['acessos/' + u, a])) : {}, up = { ['pessoas/' + id]: p, ...ac };
+    try { const ac = p.acesso ? Object.fromEntries(Object.entries((await banco.ref('acessos').once('value')).val() || {}).filter(([, a]) => a?.pessoa === id).map(([u, a]) => ['acessos/' + u, a])) : {}, up = { ['pessoas/' + id]: p, ...ac, ...(S.uso?.[id] ? { ['uso/' + id]: S.uso[id] } : {}) };
       await banco.ref().update(Object.fromEntries(Object.keys(up).map(k => [k, null]))); toast(`${p.nome} saiu do cadastro`, () => banco.ref().update(up).catch(erro)); } catch (e) { erro(e); } }); }
+
+// ================== USUÁRIOS (painel do master) ==================
+const isoDe = ms => { const d = new Date(ms); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; };
+const horaDe = ms => { const d = new Date(ms); return `${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+const dataDe = ms => { const [a, m, d] = isoDe(ms).split('-'); return `${d}/${m}/${a}`; };
+function quando(ms) { const n = -falta(isoDe(ms)); return n <= 0 ? `Hoje, ${horaDe(ms)}` : n === 1 ? `Ontem, ${horaDe(ms)}` : n < 7 ? `Há ${n} dias` : dataDe(ms); }
+function usoDe(id) { const L = Object.values(S.uso?.[id] || {}).filter(x => x?.visto).sort((a, b) => b.visto - a.visto), min = v => v.length ? Math.min(...v) : 0;
+  return { L, visto: L[0]?.visto || 0, app: min(L.map(x => x.app).filter(Boolean)), desde: min(L.map(x => x.desde)), n: L.reduce((a, x) => a + (x.n || 1), 0) }; }
+const ondeUsa = u => u.app ? `App no ${(u.L.find(x => x.app).tipo + '').replace('Computador', 'computador')}` : u.L.length ? `Navegador, no ${(u.L[0].tipo + '').replace('Computador', 'computador')}` : 'Ainda não entrou';
+const FU = [['todos', 'Todos', () => true], ['app', 'Instalaram', u => u.app], ['semana', 'Abriram em 7 dias', u => u.visto && Date.now() - u.visto < 6048e5], ['nav', 'Só no navegador', u => u.L.length && !u.app], ['nunca', 'Não entraram', u => !u.L.length]];
+function tUsuarios(entrou) {
+  const el = $('#pg-usuarios'); if (!master()) { el.innerHTML = ''; return; } if (entrou === true && S.usoNegado) ouvirUso();
+  const G = gente().map(p => ({ p, u: usoDe(p.id) })).sort((a, b) => b.u.visto - a.u.visto || a.p.nome.localeCompare(b.p.nome, 'pt-BR')), f = FU.find(x => x[0] === S.fu) || FU[0], V = G.filter(x => f[2](x.u));
+  const aviso = !unificado() ? 'Antes, unifique o cadastro em Pessoas.' : S.usoNegado ? 'Falta publicar as regras novas no Firebase. Sem elas, o app não registra os acessos.' : !S.uso ? 'Carregando os acessos…' : '';
+  el.innerHTML = `<a class="volta" href="#config">${ico('esq')}Configurações</a><div class="cab"><div><h2>Usuários</h2><p>Quem já instalou o app e quando cada um abriu pela última vez. Toque na pessoa para ver os detalhes.</p></div></div>
+  ${aviso ? `<p class="aviso">${aviso}</p>` : `<div class="fu" role="group" aria-label="Filtrar usuários">${FU.map(([k, t, c]) => `<button data-act="fu" data-k="${k}" aria-pressed="${k === f[0]}"><b>${G.filter(x => c(x.u)).length}</b>${t}</button>`).join('')}</div>
+  <div class="painel us">${V.map(({ p, u }) => `<button class="usu" data-act="usuario" data-id="${esc(p.id)}">${av(p.nome)}<span class="q"><b>${esc(p.nome)}</b><small>${EQS.filter(k => p[k]).map(k => EQ[k].nome).join(' e ') || 'Sem equipe'}${papel(p) ? `, ${papel(p).toLowerCase()}` : ''}</small></span><span class="o ${u.app ? 'sim' : ''}">${u.app ? ico('celular') : ''}${ondeUsa(u)}</span><span class="v">${u.visto ? quando(u.visto) : ''}</span>${ico('dir')}</button>`).join('') || '<p class="vazio">Ninguém neste grupo.</p>'}</div>
+  <p class="vazio">O registro começou em 29/12/2026. Quem já tinha o app aparece aqui assim que abrir de novo.</p>`}`;
+}
+function verUsuario(id) {
+  const p = S.pessoas[id]; if (!p || !master()) return; const u = usoDe(id), prox = EQS.flatMap(k => p[k] ? lista(k).filter(e => e.data >= hoje() && norm(e.sonoplasta) === norm(p.nome)) : []).sort((a, b) => a.data.localeCompare(b.data))[0];
+  const L = [['Último acesso', u.visto ? `${dataDe(u.visto)}, ${horaDe(u.visto)}` : 'Ainda não entrou'], ['App instalado', u.app ? `Sim, desde ${dataDe(u.app)}` : u.L.length ? 'Não, usa pelo navegador' : 'Não'], ...(u.L.length ? [['Primeiro acesso', dataDe(u.desde)], ['Vezes que abriu', u.n]] : []),
+    ['Equipe', EQS.filter(k => p[k]).map(k => EQ[k].nome).join(' e ') || 'Sem equipe'], ['Permissão', papel(p) || 'Usuário'], ['Foto', p.foto ? 'Tem foto' : 'Sem foto'], ['Próxima escala', prox ? `${DIA[D(prox.data).getDay()]}, ${curta(prox.data)}` : 'Nenhuma marcada']];
+  abrir(`<div class="us-t">${av(p.nome)}<h3>${esc(p.nome)}</h3></div><dl class="us-d">${L.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+  ${u.L.length > 1 ? `<h4>Aparelhos</h4><dl class="us-d">${u.L.map(x => `<div><dt>${esc(x.tipo)}${x.app ? ', app instalado' : ', navegador'}</dt><dd>${quando(x.visto)}</dd></div>`).join('')}</dl>` : ''}<button class="bt larga" data-act="pessoa" data-id="${esc(id)}">Editar cadastro</button>`);
+}
 
 // ================== CLIQUES ==================
 const ACT = {
+  fu: d => { S.fu = d.k; tUsuarios(); }, usuario: d => verUsuario(d.id),
   eq: d => mudarEquipe(d.k), musicas: d => escreverMusicas(d.d), meuNome: () => pedirNome(false), config: () => { location.hash === '#config' ? rota() : location.hash = 'config'; },
   fechar: () => dlg.close(), rever: () => { sess('sonoEntrou', null); abertura(); },
   sair: () => { S.acesso = null; auth?.signOut(); uiAdmin(); toast('Você saiu da área da direção'); DIRECAO.includes(S.pg) ? location.hash = 'inicio' : pintar(); },
