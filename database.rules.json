@@ -180,6 +180,12 @@
           "n": {
             ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 1000000"
           },
+          "agsom": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now + 86400000"
+          },
+          "agreg": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now + 86400000"
+          },
           "$outro": {
             ".validate": false
           }
@@ -246,6 +252,28 @@
               ".validate": false
             }
           }
+        },
+        "$outro": {
+          ".validate": false
+        }
+      }
+    },
+    "participacoes": {
+      ".read": true,
+      "$dia": {
+        ".write": "auth != null && (auth.token.email === 'admin@sonoplastia-escala.firebaseapp.com' || root.child('acessos').child(auth.uid).child('master').val() === true || root.child('acessos').child(auth.uid).child('reg').val() === true)",
+        ".validate": "$dia.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && newData.hasChildren(['nome', 'musica', 'por', 'em'])",
+        "nome": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "musica": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+        },
+        "por": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+        },
+        "em": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
         },
         "$outro": {
           ".validate": false

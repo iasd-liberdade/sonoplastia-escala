@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="f7085e387c2a">
+<meta name="versao" content="aed6e7cb6234">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -423,7 +423,7 @@ dialog .es-so{width:100%;text-align:center;margin-top:8px}dialog .dias button{ba
 
 .es-nota{color:var(--mudo);font-size:14px;text-align:center;margin:10px auto 0;max-width:42ch}
 @media(min-width:941px){.es-op.tres{grid-template-columns:repeat(3,1fr)}}
-.fu{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.fu{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
 .fu button{display:grid;gap:4px;align-content:start;text-align:left;padding:14px 16px;border-radius:12px;background:var(--painel);color:var(--mudo);font-size:14px;line-height:1.25;box-shadow:inset 0 0 0 1.5px transparent}
 .fu b{font:800 28px/1 var(--disp);color:var(--tinta);font-variant-numeric:tabular-nums}.fu button:hover{background:var(--painel2)}
 .fu [aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--lampada);color:var(--tinta)}.fu [aria-pressed=true] b{color:var(--lampada)}
@@ -436,7 +436,7 @@ dialog .es-so{width:100%;text-align:center;margin-top:8px}dialog .dias button{ba
 .us-t{display:flex;align-items:center;gap:16px;padding-right:56px}.us-t .av{--s:60px}.us-t h3{margin:0}
 .us-d{margin:14px 0 4px}.us-d>div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-top:1px solid var(--linha)}.us-d>div:first-child{border-top:0}
 .us-d dt{color:var(--mudo)}.us-d dd{margin:0;text-align:right;font-weight:600}
-@media(max-width:700px){.fu{grid-template-columns:repeat(6,1fr)}.fu button{grid-column:span 2;padding:12px}.fu button:nth-child(4),.fu button:nth-child(5){grid-column:span 3}.fu b{font-size:24px}
+@media(max-width:700px){.fu{grid-template-columns:repeat(6,1fr)}.fu button{grid-column:span 2;padding:12px}.fu b{font-size:24px}
   .usu{grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px}.usu .av{grid-row:1/3}.usu .q{grid-column:2/4}.usu .o{grid-column:2;font-size:14px}.usu .v{grid-column:3;font-size:14px}.usu>svg.i{display:none}}
 @media(min-width:941px){.es-op.tres a{align-content:start}.es-op.tres svg.i{margin-bottom:34px}}
 @media(max-width:420px){#pg-config .cab h2{font-size:min(29px,8vw)}}
@@ -466,6 +466,13 @@ nav a{position:relative}.ponto{position:absolute;width:10px;height:10px;border-r
 @media(max-width:940px){.tr-top{display:none}}
 .ped em.mus{margin-left:0;padding-left:0}
 @media(max-width:385px){.barra{column-gap:2px}.barra button{width:39px}.barra .marca{margin-right:6px}}
+
+.partic{display:flex;gap:14px;align-items:flex-start;background:rgba(133,119,255,.13);border-radius:12px;padding:14px 16px;margin-top:10px}.partic>svg.i{flex:none;width:24px;height:24px;color:var(--lampada);margin-top:1px}.partic div{min-width:0}.partic b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.partic span{overflow-wrap:anywhere;color:#d5cff5}.partic a{color:var(--lampada)}
+#cancoes h4{margin-top:22px}#fPart .c{margin-top:14px;display:block}#fPart input{width:100%}.pa-r{margin-top:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px){.cal .mus.mic{display:none}}
+
+.usu .o .ag{display:inline-flex}.fu button{padding-inline:14px}
 </style>
 </head>
 <body>
@@ -499,6 +506,7 @@ nav a{position:relative}.ponto{position:absolute;width:10px;height:10px;border-r
 <symbol id="listras" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></symbol>
 <symbol id="pontosv" viewBox="0 0 24 24"><path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="4"/></symbol>
 <symbol id="pontosh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.500 12v.01M12 12v.01M16.500 12v.01" stroke-width="2.800"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M9 21h6"/></symbol>
 <symbol id="nota" viewBox="0 0 24 24"><circle cx="7" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M10 18V6l10-2v12"/></symbol>
 <symbol id="sobe" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
 <symbol id="config" viewBox="0 0 24 24"><path d="M10.20 5.24L10.38 2.54L13.62 2.54L13.80 5.24L15.51 5.94L17.54 4.16L19.84 6.46L18.06 8.49L18.76 10.20L21.46 10.38L21.46 13.62L18.76 13.80L18.06 15.51L19.84 17.54L17.54 19.84L15.51 18.06L13.80 18.76L13.62 21.46L10.38 21.46L10.20 18.76L8.49 18.06L6.46 19.84L4.16 17.54L5.94 15.51L5.24 13.80L2.54 13.62L2.54 10.38L5.24 10.20L5.94 8.49L4.16 6.46L6.46 4.16L8.49 5.94Z"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -907,7 +915,7 @@ const erro = e => /permission.denied/i.test(e?.code + ' ' + e?.message) ? toast(
 const dlg = $('#dlg');
 function abrir(html) { dlg.innerHTML = `<button class="bt q x" data-act="fechar" aria-label="Fechar">${ico('x')}</button>${html}`; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-dlg.addEventListener('close', () => { S.dia = ''; S.tr = ''; // rascunho sem mudança não precisa ficar guardado
+dlg.addEventListener('close', () => { S.dia = ''; S.tr = ''; S.edP = ''; // rascunho sem mudança não precisa ficar guardado
   Object.entries(S.rasc).forEach(([d, r]) => { if (r.itens.map(t => t.trim()).filter(Boolean).join('\n') === musicas(d).join('\n') && r.recado.trim() === (S.mus[d]?.recado || '')) delete S.rasc[d]; }); });
 function confirmar(titulo, texto, botao, fn) {
   abrir(`<h3>${esc(titulo)}</h3><p class="sub">${esc(texto)}</p><div class="rod"><button class="bt" data-act="fechar">Cancelar</button><button class="bt perigo" id="ok">${esc(botao)}</button></div>`);
@@ -984,13 +992,13 @@ addEventListener('online', () => conferirVersao(true)); addEventListener('hashch
 try { const a = JSON.parse(sess('sonoAtualizou') || 'null'); if (a) { sess('sonoAtualizou', null); [S.mes, S.ano] = a; setTimeout(() => toast('App atualizado'), 700); } } catch {}
 
 // guarda a última escala para abrir sem internet
-let gT; const guardaDados = () => { clearTimeout(gT); gT = setTimeout(() => guarda('sonoDados', JSON.stringify({ v: 2, e: [S.t.som.bruto, S.t.reg.bruto], a: unificado() ? 0 : [S.t.som.antigo, S.t.reg.antigo], p: S.cad, m: S.mus })), 400); };
+let gT; const guardaDados = () => { clearTimeout(gT); gT = setTimeout(() => guarda('sonoDados', JSON.stringify({ v: 2, e: [S.t.som.bruto, S.t.reg.bruto], a: unificado() ? 0 : [S.t.som.antigo, S.t.reg.antigo], p: S.cad, m: S.mus, x: S.part })), 400); };
 try { const d = JSON.parse(le('sonoDados') || 'null'); if (d) { if (d.v !== 2) { const o = { ...d }; d.e = [o.som?.[0], o.reg?.[0]]; d.a = [o.som?.[1], o.reg?.[1]]; }
-  EQS.forEach((k, i) => { const t = S.t[k]; t.bruto = d.e?.[i] || {}; t.antigo = d.a?.[i] || {}; t.veio = !!d.a?.[0] && !!d.a?.[1]; t.pronto = Object.keys(t.bruto).length > 0; }); S.cad = d.p || null; S.mus = d.m || {}; } } catch {}
+  EQS.forEach((k, i) => { const t = S.t[k]; t.bruto = d.e?.[i] || {}; t.antigo = d.a?.[i] || {}; t.veio = !!d.a?.[0] && !!d.a?.[1]; t.pronto = Object.keys(t.bruto).length > 0; }); S.cad = d.p || null; S.mus = d.m || {}; S.part = d.x || {}; } } catch {}
 recompor();
 
 // ================== FIREBASE ==================
-let refE, refP, refM, auth, banco, refAc = null;
+S.part ||= {}; S.rascP = {}; let refE, refP, refM, refX, auth, banco, refAc = null;
 function conectar() {
   try {
     firebase.initializeApp(firebaseConfig);
@@ -1004,6 +1012,7 @@ function conectar() {
     let leu = false; const antigosDe = () => { if (leu) return; leu = true; EQS.forEach(k => db.ref(EQ[k].caminho[1]).on('value', s => { S.t[k].antigo = s.val() || {}; S.t[k].veio = true; chegou(); }, () => { S.t[k].veio = true; chegou(); })); };
     refP.on('value', s => { S.cad = s.val() || {}; S.cadNegado = false; if (!unificado()) antigosDe(); chegou(); cadVeio = true; marcarUso(); }, () => { S.cad = null; S.cadNegado = true; antigosDe(); chegou(); });
     banco.ref('trocas').on('value', s => { const antes = S.trocas; S.trocas = s.val() || {}; S.trNegado = false; avisaTrocas(antes); pintar(); }, () => { S.trocas = null; S.trNegado = true; pintar(); });
+    refX = db.ref('participacoes'); refX.on('value', s => { S.part = s.val() || {}; S.partNegado = false; Object.entries(S.rascP).forEach(([d, r]) => { if (r.nome.trim() === (S.part[d]?.nome || '') && r.musica.trim() === (S.part[d]?.musica || '')) delete S.rascP[d]; }); guardaDados(); pintar(); }, () => { S.partNegado = true; pintar(); });
     refM.on('value', s => { S.mus = s.val() || {}; S.musNegado = false; guardaDados(); pintar(); }, () => { S.musNegado = true; pintar(); });
   } catch (e) { S.t.som.falhou = S.t.reg.falhou = true; $$('.lig span').forEach(x => x.textContent = 'Sem conexão'); console.error(e); }
   try {
@@ -1025,12 +1034,13 @@ function marcarUso() {
   if (PORTA || !cadVeio || !unificado() || document.hidden) return;
   const p = S.eu && pessoaDe(S.eu), id = p?.id || '', agora = Date.now(); if (id === usoQual && agora - usoEm < 3e5) return;
   let u = {}; try { u = JSON.parse(le('sonoUso')) || {}; } catch {} if (!id && !u.id) return;
-  if (!/^[a-z0-9]{20}$/.test(u.ap || '')) u = { ap: Array.from(crypto.getRandomValues(new Uint8Array(20)), x => (x % 36).toString(36)).join('') };
+  if (!/^[a-z0-9]{20}$/.test(u.ap || '')) u = { ...u, ap: Array.from(crypto.getRandomValues(new Uint8Array(20)), x => (x % 36).toString(36)).join('') };
   const up = {}, saiu = u.id && u.id !== id; if (saiu) { up[`uso/${u.id}/${u.ap}`] = null; u = { ap: u.ap }; } // o aparelho mudou de dono
   if (id) { u.id = id; u.desde ||= agora; if (NO_APP) u.app ||= agora; if (!u.visto || agora - u.visto > 18e5) u.n = (u.n || 0) + 1; u.visto = agora;
-    up[`uso/${id}/${u.ap}`] = { tipo: APARELHO, desde: u.desde, visto: firebase.database.ServerValue.TIMESTAMP, n: u.n, ...(u.app ? { app: u.app } : {}) }; }
-  usoQual = id; usoEm = agora; banco.ref().update(up).then(() => guarda('sonoUso', JSON.stringify(u)), () => {}); // sem as regras novas, o banco recusa e o app segue normal
+    up[`uso/${id}/${u.ap}`] = { tipo: APARELHO, desde: u.desde, visto: firebase.database.ServerValue.TIMESTAMP, n: u.n, ...(u.app ? { app: u.app } : {}), ...(u.agsom ? { agsom: u.agsom } : {}), ...(u.agreg ? { agreg: u.agreg } : {}) }; }
+  usoQual = id; usoEm = agora; const foi = () => guarda('sonoUso', JSON.stringify(u)), k = `uso/${id}/${u.ap}`; banco.ref().update(up).then(foi, () => { if (!up[k]?.agsom && !up[k]?.agreg) return; const { agsom, agreg, ...sem } = up[k]; banco.ref().update({ ...up, [k]: sem }).then(foi, () => {}); }); // sem as regras novas, o banco recusa e o app segue normal
 }
+function marcaAgenda(k) { let u = {}; try { u = JSON.parse(le('sonoUso')) || {}; } catch {} const id = (S.eu && pessoaDe(S.eu)?.id) || ''; if (!id) return; if (u.id && u.id !== id) u = { ...u, agsom: 0, agreg: 0 }; u['ag' + k] = Date.now(); guarda('sonoUso', JSON.stringify(u)); usoEm = 0; marcarUso(); }
 document.addEventListener('visibilitychange', () => { marcarUso(); if (!document.hidden && S.usoNegado) ouvirUso(); });
 function ouvirUso() { refUso?.off(); refUso = null; S.uso = null; S.usoNegado = false; if (!master() || !banco) return;
   refUso = banco.ref('uso'); refUso.on('value', s => { S.uso = s.val() || {}; S.usoNegado = false; pintarUso(); }, () => { S.usoNegado = true; pintarUso(); }); }
@@ -1098,7 +1108,7 @@ function mostrar(p) {
   };
   S.pg ? animar(troca) : troca();
 }
-function pintar() { pintaPedidos(); if (passoNome) pintaNomes(); ajustaEquipe(); uiAdmin(); if (S.pg) TELAS[S.pg](false); if (S.dia && dlg.open) { const y = dlg.scrollTop; verDia(S.dia); dlg.scrollTop = y; } pintaTroca(); }
+function pintar() { pintaPedidos(); if (passoNome) pintaNomes(); ajustaEquipe(); uiAdmin(); if (S.pg) TELAS[S.pg](false); if (S.dia && dlg.open && !document.activeElement?.closest?.('#fPart')) { const y = dlg.scrollTop; verDia(S.dia); dlg.scrollTop = y; } pintaTroca(); }
 function uiAdmin() { $$('.so-adm').forEach(b => b.hidden = !direcao()); $$('.eng').forEach(b => b.classList.toggle('liga', direcao())); }
 const CELULAR = matchMedia('(max-width: 940px)'); CELULAR.addEventListener?.('change', () => cenaNoPainel()); // no celular o Início começa pelos nomes, sem a igreja
 function cenaNoPainel() { if (!$('#abertura').hidden) return; if (S.pg === 'inicio' && !CELULAR.matches) { Cena.montar($('#heroi'), 'heroi'); Cena.entrar = 0; Cena.alvo = 1; if (CALMO) Cena.amp = 1; Cena.ligar(); } else Cena.desligar(); }
@@ -1146,14 +1156,14 @@ function mudarEquipe(k) {
 let depoisEscolha = null, passoNome = null;
 const marca = '<svg class="p-marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg>';
 function fimEscolha() { passoNome = null; $('#escolha').hidden = true; $('#app').inert = false; ajustaEquipe(); if (S.pg) TELAS[S.pg](true); const f = depoisEscolha; depoisEscolha = null; f?.();
-  if (S.eu && !le('usoAviso')) { guarda('usoAviso', '1'); setTimeout(() => toast('Novidade: o responsável pelo app vê se você instalou e quando abriu pela última vez.', null, 9000), 1500); } }
+  if (S.eu && !le('usoAviso2')) { guarda('usoAviso2', '1'); setTimeout(() => toast('Novidade: o responsável pelo app vê se você instalou, quando abriu e se pôs a escala na agenda.', null, 9000), 1500); } }
 function escolher(fn) { depoisEscolha = fn; !S.eu && !le('semNome') ? pedirNome(true) : fimEscolha(); }
 function pedirNome(entrada) { passoNome = { entrada, nome: S.eu }; const el = $('#escolha'); el.hidden = false; el.scrollTop = 0; $('#app').inert = true; pintaNomes(); }
 function pintaNomes() {
   const P = passoNome, el = $('#escolha'), N = gente().map(p => p.nome), y = el.scrollTop, foco = el.contains(document.activeElement) ? document.activeElement.dataset.nome : '', T = Object.values(S.t); if (P.nome && !N.includes(P.nome)) P.nome = '';
   el.innerHTML = `<div class="es-cx es-quem">${P.entrada ? marca : `<button class="volta" id="qVolta">${ico('esq')}Voltar</button>`}<h2>Quem é você?</h2><p>Toque na sua foto e depois em Avançar.</p>
     ${N.length ? `<div class="es-gente">${N.map(n => `<button data-nome="${esc(n)}" aria-pressed="${n === P.nome}">${av(n)}<b>${esc(n)}</b></button>`).join('')}</div>` : `<p class="es-vazio">${T.every(t => t.falhou) ? 'Sem conexão. Verifique a internet.' : T.every(t => t.pronto) ? 'Ninguém foi cadastrado ainda.' : 'Carregando os nomes…'}</p>`}
-    <div class="es-pe"><button class="bt p" id="qVai" ${P.nome ? '' : 'disabled'}>Avançar</button><button class="es-so" id="qSo">${P.entrada ? 'Meu nome não está aqui, só quero ver' : 'Ficar sem nome neste aparelho'}</button><p class="es-nota">O responsável pelo app vê se você instalou e quando abriu pela última vez.</p></div></div>`;
+    <div class="es-pe"><button class="bt p" id="qVai" ${P.nome ? '' : 'disabled'}>Avançar</button><button class="es-so" id="qSo">${P.entrada ? 'Meu nome não está aqui, só quero ver' : 'Ficar sem nome neste aparelho'}</button><p class="es-nota">O responsável pelo app vê se você instalou, quando abriu pela última vez e se pôs a escala na agenda.</p></div></div>`;
   el.scrollTop = y;
   el.querySelectorAll('[data-nome]').forEach(b => { b.onclick = () => { P.nome = b.dataset.nome; el.querySelectorAll('[data-nome]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#qVai').disabled = false; }; if (foco && b.dataset.nome === foco) b.focus({ preventScroll: true }); });
   $('#qVai').onclick = () => souEu(P.nome); $('#qSo').onclick = () => souEu(''); if ($('#qVolta')) $('#qVolta').onclick = fimEscolha;
@@ -1163,7 +1173,7 @@ function souEu(n) {
   if (mudou && S.acesso?.pessoa && S.acesso.pessoa !== pessoaDe(n)?.id) { S.acesso = null; auth?.signOut(); } // o acesso de diretor é da pessoa, não do aparelho
   // quem é das duas equipes começa pela que tem a próxima escala dele
   if (mudou && n) { const V = minhasEq(), prox = k => lista(k).find(e => e.data >= hoje() && norm(e.sonoplasta) === norm(n))?.data || '9'; const k = [...V].sort((a, b) => prox(a).localeCompare(prox(b)))[0]; if (k !== S.eq) poeEquipe(k); guarda('sonoEq', k); }
-  guarda('usoAviso', '1'); marcarUso(); if (S.pg !== 'inicio') location.hash = 'inicio'; fimEscolha();
+  guarda('usoAviso2', '1'); marcarUso(); if (S.pg !== 'inicio') location.hash = 'inicio'; fimEscolha();
 }
 
 // ================== MÚSICAS DO DIA ==================
@@ -1179,6 +1189,27 @@ function blocoMusicas(d) {
     + (m.recado ? `<p class="recado"><b>Recado da regência</b>${comLink(m.recado)}</p>` : '') + (L.length && m.por ? `<p class="porquem">Passadas por ${esc(m.por)}, ${quandoTxt(m.em)}</p>` : '')
     + (pode ? `<button class="bt p larga" data-act="musicas" data-d="${d}">${ico('nota')}${L.length ? 'Editar músicas' : 'Passar as músicas'}</button>` : S.eq === 'reg' && R.length && !S.eu ? '<p class="porquem">Você rege neste dia? Escolha seu nome em Minha escala, no Início.</p>' : '');
 }
+// participação especial: só a direção da regência (ou o master) escreve; a sonoplastia e todos veem
+const temPart = d => !!S.part?.[d]?.nome;
+const verPart = d => { const x = S.part[d]; return `<div class="partic">${ico('mic')}<div><b>${esc(x.nome)}</b><span>${x.musica ? comLink(x.musica) : 'Música ainda não informada'}</span></div></div>`; };
+function blocoPart(d) {
+  const pode_ = pode('reg') && d >= hoje(), tem = temPart(d); if (!tem && !pode_) return ''; const T = '<h4 id="paT">Participação especial</h4>';
+  if (tem && !(pode_ && S.edP === d)) return T + verPart(d) + (pode_ ? `<div class="rod pa-r"><button class="bt perigo" data-act="tiraPart" data-d="${d}">Remover</button><button class="bt" data-act="edPart" data-d="${d}">Editar</button></div>` : '');
+  if (S.partNegado) return T + '<p class="aviso">Falta publicar as regras novas no Firebase para usar a participação especial.</p>';
+  const r = S.rascP[d] || S.part[d] || {};
+  return `${T}<form id="fPart" data-d="${d}" autocomplete="off"><label class="c" for="paN">Nome da pessoa</label><input type="text" id="paN" maxlength="80" value="${esc(r.nome || '')}" placeholder="Quem vai cantar"><label class="c" for="paM">Música que vai cantar</label><input type="text" id="paM" maxlength="200" value="${esc(r.musica || '')}" placeholder="Nome da música ou link"><p class="erro" id="paE" role="alert"></p>
+  <div class="rod pa-r">${tem ? `<button type="button" class="bt" data-act="edPartNao" data-d="${d}">Cancelar</button>` : ''}<button class="bt p" id="paS">${tem ? 'Salvar alteração' : 'Salvar participação'}</button></div></form>`;
+}
+dlg.addEventListener('input', e => { const f = e.target.closest('#fPart'); if (f) S.rascP[f.dataset.d] = { nome: $('#paN').value, musica: $('#paM').value }; });
+dlg.addEventListener('submit', async e => {
+  const f = e.target.closest('#fPart'); if (!f) return; e.preventDefault(); if (semBanco()) return; const d = f.dataset.d, limpa = x => x.trim().replace(/\s+/g, ' '), nome = limpa($('#paN').value), musica = limpa($('#paM').value), antes = S.part[d] || null, b = $('#paS');
+  if (!nome) { $('#paE').textContent = 'Escreva o nome da pessoa.'; $('#paN').focus(); return; } if (!musica) { $('#paE').textContent = 'Escreva a música que a pessoa vai cantar.'; $('#paM').focus(); return; }
+  const rot = b.textContent; b.disabled = true; b.textContent = 'Salvando…'; document.activeElement?.blur();
+  try { await refX.child(d).set({ nome, musica, por: S.eu || 'direção', em: new Date().toISOString() }); delete S.rascP[d]; S.edP = ''; if (S.dia === d && dlg.open) refaz(d); toast(`Participação de ${nome} salva para ${curta(d)}`, () => (antes ? refX.child(d).set(antes) : refX.child(d).remove()).catch(erro)); }
+  catch (er) { b.disabled = false; b.textContent = rot; if ($('#paE')) $('#paE').textContent = /permission/i.test(er?.code + ' ' + er?.message) ? 'O Firebase recusou. Entre de novo na engrenagem. Se continuar, falta publicar as regras novas.' : 'Não foi salvo. Verifique a internet e tente de novo.'; }
+});
+const refaz = d => { const y = dlg.scrollTop; verDia(d); dlg.scrollTop = y; };
+function tiraPart(d) { const antes = S.part[d]; if (!antes || semBanco()) return; refX.child(d).remove().then(() => { delete S.rascP[d]; toast(`Participação de ${antes.nome} removida`, () => refX.child(d).set(antes).catch(erro)); }, erro); }
 const escreverMusicas = d => { if (!semBanco()) editorMusicas(d); }; // sem senha: basta ser o nome escalado no dia
 function editorMusicas(d) {
   S.dia = ''; const ja = S.mus[d] || {}, r = S.rasc[d] ??= { itens: musicas(d).length ? musicas(d) : ['', '', ''], recado: ja.recado || '' };
@@ -1203,14 +1234,14 @@ function editorMusicas(d) {
 function linha(e, meu) { // meu: na Minha escala o nome já está no alto, a linha mostra só o dia
   const d = D(e.data), n = falta(e.data);
   const m = musicas(e.data).length;
-  return `<button class="lin ${meu ? 'so' : ''}" data-act="dia" data-d="${e.data}"><div class="dt">${p2(d.getDate())}<small>${DIA[d.getDay()]}, ${MES[d.getMonth()].slice(0, 3).toLowerCase()}</small></div>${meu ? `<div><b>${esc(e.evento || 'Evento')}</b><span class="e">` : `${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><span class="e">${esc(e.evento || 'Evento')}`}${m ? `<em class="mus">${ico('nota')}${pl(m, 'música', 'músicas')}</em>` : ''}${meu && pedidoDe(e.id) ? `<em class="mus">${ico('troca')}troca pedida</em>` : ''}</span></div><span class="fal ${n < 2 ? 'ja' : ''}">${n < 0 ? '' : faltaTxt(e.data)}</span></button>`;
+  return `<button class="lin ${meu ? 'so' : ''}" data-act="dia" data-d="${e.data}"><div class="dt">${p2(d.getDate())}<small>${DIA[d.getDay()]}, ${MES[d.getMonth()].slice(0, 3).toLowerCase()}</small></div>${meu ? `<div><b>${esc(e.evento || 'Evento')}</b><span class="e">` : `${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><span class="e">${esc(e.evento || 'Evento')}`}${m ? `<em class="mus">${ico('nota')}${pl(m, 'música', 'músicas')}</em>` : ''}${temPart(e.data) ? `<em class="mus">${ico('mic')}participação</em>` : ''}${meu && pedidoDe(e.id) ? `<em class="mus">${ico('troca')}troca pedida</em>` : ''}</span></div><span class="fal ${n < 2 ? 'ja' : ''}">${n < 0 ? '' : faltaTxt(e.data)}</span></button>`;
 }
 // na regência o evento é o mesmo para todos do dia: aparece uma vez só, embaixo, à direita
 const umEvento = (L, k = S.eq) => k === 'reg' && L.length > 0 && L.every(e => norm(e.evento || '') === norm(L[0].evento || ''));
 function linhasDia(L) { // lista do mês no celular
   if (!umEvento(L)) return L.map(e => linha(e)).join('');
   const s = L[0].data, d = D(s), n = falta(s), m = musicas(s).length;
-  return `<button class="lin junto" data-act="dia" data-d="${s}"><div class="dt">${p2(d.getDate())}<small>${DIA[d.getDay()]}, ${MES[d.getMonth()].slice(0, 3).toLowerCase()}</small></div><div class="gr">${L.map(e => `<div>${av(e.sonoplasta)}<b>${esc(e.sonoplasta)}</b></div>`).join('')}</div><div class="pe"><span class="fal ${n < 2 ? 'ja' : ''}">${n < 0 ? '' : faltaTxt(s)}</span>${m ? `<em class="mus">${ico('nota')}${pl(m, 'música', 'músicas')}</em>` : ''}<span class="evt">${esc(L[0].evento || 'Evento')}</span></div></button>`;
+  return `<button class="lin junto" data-act="dia" data-d="${s}"><div class="dt">${p2(d.getDate())}<small>${DIA[d.getDay()]}, ${MES[d.getMonth()].slice(0, 3).toLowerCase()}</small></div><div class="gr">${L.map(e => `<div>${av(e.sonoplasta)}<b>${esc(e.sonoplasta)}</b></div>`).join('')}</div><div class="pe"><span class="fal ${n < 2 ? 'ja' : ''}">${n < 0 ? '' : faltaTxt(s)}</span>${m ? `<em class="mus">${ico('nota')}${pl(m, 'música', 'músicas')}</em>` : ''}${temPart(s) ? `<em class="mus" title="Participação especial">${ico('mic')}<i class="sr">Participação especial</i></em>` : ''}<span class="evt">${esc(L[0].evento || 'Evento')}</span></div></button>`;
 }
 function tInicio() {
   const fut = lista().filter(e => e.data >= hoje()), h = $('#heroiTxt');
@@ -1224,8 +1255,8 @@ function tInicio() {
   }
   pintaPedidos();
   // as músicas são do mesmo dia do cartão de cima; sem ninguém escalado nesta equipe, valem as do próximo dia com escala
-  const dM = fut[0]?.data || [lista(outra()).find(e => e.data >= hoje())?.data, Object.keys(S.mus).filter(d => d >= hoje() && musicas(d).length).sort()[0]].filter(Boolean).sort()[0];
-  $('#cancoes').innerHTML = dM ? `<h3>Músicas${fut.length ? '' : ' de ' + (falta(dM) === 0 ? 'hoje' : falta(dM) === 1 ? 'amanhã' : longa(dM).toLowerCase())}</h3>${blocoMusicas(dM)}` : ''; $('#cancoes').hidden = !dM;
+  const dM = fut[0]?.data || [lista(outra()).find(e => e.data >= hoje())?.data, Object.keys({ ...S.mus, ...S.part }).filter(d => d >= hoje() && (musicas(d).length || temPart(d))).sort()[0]].filter(Boolean).sort()[0];
+  $('#cancoes').innerHTML = dM ? `<h3>Músicas${fut.length ? '' : ' de ' + (falta(dM) === 0 ? 'hoje' : falta(dM) === 1 ? 'amanhã' : longa(dM).toLowerCase())}</h3>${blocoMusicas(dM)}${temPart(dM) ? `<h4>Participação especial</h4>${verPart(dM)}` : ''}` : ''; $('#cancoes').hidden = !dM;
   const eu = S.eu, meus = eu ? fut.filter(e => norm(e.sonoplasta) === norm(eu)) : [];
   $('#minha').innerHTML = !eu ? `<p class="vazio">Escolha seu nome para ver aqui só os seus dias.</p><button class="bt p" style="width:100%;margin-top:6px" data-act="meuNome">Escolher meu nome</button>` :
     `<div class="eu">${unificado() ? `<button class="fotoB" data-act="minhaFoto" aria-label="Trocar a sua foto">${av(eu)}<span class="cam">${ico('camera')}</span></button>` : av(eu)}<div><b>${esc(eu)}</b>${unificado() ? `<button class="tf" data-act="minhaFoto">${IND.foto[norm(eu)] ? 'Trocar foto' : 'Pôr uma foto'}</button>` : ''}</div><button class="bt" data-act="meuNome">Trocar nome</button></div>` + (!meus.length ? `<p class="vazio">Você não tem escala ${EQ[S.eq].da} nos próximos dias.</p>` :
@@ -1235,7 +1266,7 @@ function baixar(blob, nome) { const a = document.createElement('a'); a.href = UR
 function ics() {
   const x = s => String(s).replace(/[\\;,]/g, '\\$&').replace(/\n/g, ' '), c = s => s.replace(/-/g, ''), ag = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
   const ev = lista().filter(e => e.data >= hoje() && norm(e.sonoplasta) === norm(S.eu));
-  baixar(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sonoplastia Liberdade//PT', ...ev.flatMap(e => ['BEGIN:VEVENT', `UID:${e.id}@${S.eq === 'som' ? 'sonoplastia' : 'regencia'}`, `DTSTAMP:${ag}`, `DTSTART;VALUE=DATE:${c(e.data)}`, `DTEND;VALUE=DATE:${c(mais(e.data, 1))}`, `SUMMARY:${x(tx().nome + ': ' + (e.evento || 'Evento'))}`, 'LOCATION:Igreja Adventista Liberdade', 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${tx().nome} amanhã`, 'TRIGGER:-PT6H', 'END:VALARM', 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n')], { type: 'text/calendar' }), `minha-escala-${norm(tx().nome)}.ics`);
+  baixar(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sonoplastia Liberdade//PT', ...ev.flatMap(e => ['BEGIN:VEVENT', `UID:${e.id}@${S.eq === 'som' ? 'sonoplastia' : 'regencia'}`, `DTSTAMP:${ag}`, `DTSTART;VALUE=DATE:${c(e.data)}`, `DTEND;VALUE=DATE:${c(mais(e.data, 1))}`, `SUMMARY:${x(tx().nome + ': ' + (e.evento || 'Evento'))}`, 'LOCATION:Igreja Adventista Liberdade', 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${tx().nome} amanhã`, 'TRIGGER:-PT6H', 'END:VALARM', 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n')], { type: 'text/calendar' }), `minha-escala-${norm(tx().nome)}.ics`); marcaAgenda(S.eq);
   toast('Arquivo pronto. Abra para adicionar à agenda.');
 }
 
@@ -1330,7 +1361,7 @@ function tEscala() {
     if (c % 7 === 0) g += '<tr>'; const d = c - w0 + 1, f = FORTE.includes(c % 7) ? 'f' : '';
     if (d < 1 || d > n) g += '<td class="fora"></td>';
     else { const s = `${S.ano}-${p2(S.mes + 1)}-${p2(d)}`, ev = porDia[s] || [], cl = [f, ev.length ? 'tem' : '', ev.length > 1 ? 'varios' : '', umEvento(ev) ? 'um' : '', S.eu && ev.some(e => norm(e.sonoplasta) === norm(S.eu)) ? 'meu' : '', s === H ? 'hoje' : ''].join(' ');
-      const nm = musicas(s).length, dentro = `<span class="n">${d}${nm ? `<em class="mus" title="${pl(nm, 'música', 'músicas')}">${ico('nota')}${nm}</em>` : ''}</span>${ev.map(e => `<div class="ev" style="--c:${cor(e.sonoplasta)}">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b>${umEvento(ev) ? '' : `<small>${esc(e.evento || 'Evento')}</small>`}</div></div>`).join('')}${umEvento(ev) ? `<span class="evt">${esc(ev[0].evento || 'Evento')}</span>` : ''}`;
+      const nm = musicas(s).length, dentro = `<span class="n">${d}${nm ? `<em class="mus" title="${pl(nm, 'música', 'músicas')}">${ico('nota')}${nm}</em>` : ''}${temPart(s) ? `<em class="mus mic" title="Participação especial">${ico('mic')}</em>` : ''}</span>${ev.map(e => `<div class="ev" style="--c:${cor(e.sonoplasta)}">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b>${umEvento(ev) ? '' : `<small>${esc(e.evento || 'Evento')}</small>`}</div></div>`).join('')}${umEvento(ev) ? `<span class="evt">${esc(ev[0].evento || 'Evento')}</span>` : ''}`;
       g += `<td class="${cl}">${ev.length || pode() || nm || fora.has(s) ? `<button class="dia" data-act="dia" data-d="${s}" aria-label="${longa(s)}${ev.length ? ': ' + esc(ev.map(e => e.sonoplasta).join(', ')) : ', livre'}">${dentro}</button>` : `<div class="dia">${dentro}</div>`}</td>`; }
     if (c % 7 === 6) g += '</tr>';
   }
@@ -1343,7 +1374,7 @@ function tEscala() {
 function verDia(s) {
   S.dia = s; const bloco = k => { const ev = lista(k).filter(e => e.data === s), meu = k === S.eq && pode(k); if (!ev.length && k !== S.eq) return S.t[k].pronto ? `<h4>${EQ[k].nome}</h4><p class="vazio">Ninguém escalado.</p>` : '';
     return `<h4>${EQ[k].nome}</h4>${ev.map(e => `<div class="item">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b>${umEvento(ev, k) ? (e.trocaDe ? `<small>No lugar de ${esc(e.trocaDe)}</small>` : '') : `<small>${esc(e.evento || 'Evento')}${e.trocaDe ? `, no lugar de ${esc(e.trocaDe)}` : ''}</small>`}</div>${meu ? `<button class="bt q" data-act="trocar" data-id="${esc(e.id)}" aria-label="Trocar ${esc(e.sonoplasta)}">${ico('troca')}</button><button class="bt q" data-act="tirar" data-id="${esc(e.id)}" aria-label="Remover ${esc(e.sonoplasta)}">${ico('lixo')}</button>` : ''}</div>`).join('') || '<p class="vazio">Ninguém escalado.</p>'}${umEvento(ev, k) ? `<p class="evt">${esc(ev[0].evento || 'Evento')}</p>` : ''}${botaoTroca(ev, k)}${meu ? `<button class="bt larga" data-act="escalarDia" data-d="${s}">${ico('mais')}Escalar alguém</button>` : ''}`; };
-  abrir(`<h3>${longa(s)}</h3><p class="sub">${falta(s) >= 0 ? faltaTxt(s).replace(/^./, c => c.toUpperCase()) + '.' : 'Já aconteceu.'}</p>${bloco(S.eq)}${bloco(outra())}<h4>Músicas</h4>${blocoMusicas(s)}`);
+  abrir(`<h3>${longa(s)}</h3><p class="sub">${falta(s) >= 0 ? faltaTxt(s).replace(/^./, c => c.toUpperCase()) + '.' : 'Já aconteceu.'}</p>${bloco(S.eq)}${bloco(outra())}<h4>Músicas</h4>${blocoMusicas(s)}${blocoPart(s)}`);
 }
 function trocar(id) {
   const e = S.escala[id]; if (!e) return; S.dia = '';
@@ -1661,21 +1692,21 @@ const horaDe = ms => { const d = new Date(ms); return `${p2(d.getHours())}:${p2(
 const dataDe = ms => { const [a, m, d] = isoDe(ms).split('-'); return `${d}/${m}/${a}`; };
 function quando(ms) { const n = -falta(isoDe(ms)); return n <= 0 ? `Hoje, ${horaDe(ms)}` : n === 1 ? `Ontem, ${horaDe(ms)}` : n < 7 ? `Há ${n} dias` : dataDe(ms); }
 function usoDe(id) { const L = Object.values(S.uso?.[id] || {}).filter(x => x?.visto).sort((a, b) => b.visto - a.visto), min = v => v.length ? Math.min(...v) : 0;
-  return { L, visto: L[0]?.visto || 0, app: min(L.map(x => x.app).filter(Boolean)), desde: min(L.map(x => x.desde)), n: L.reduce((a, x) => a + (x.n || 1), 0) }; }
+  return { L, visto: L[0]?.visto || 0, app: min(L.map(x => x.app).filter(Boolean)), desde: min(L.map(x => x.desde)), n: L.reduce((a, x) => a + (x.n || 1), 0), agsom: Math.max(0, ...L.map(x => x.agsom || 0)), agreg: Math.max(0, ...L.map(x => x.agreg || 0)) }; }
 const ondeUsa = u => u.app ? `App no ${(u.L.find(x => x.app).tipo + '').replace('Computador', 'computador')}` : u.L.length ? `Navegador, no ${(u.L[0].tipo + '').replace('Computador', 'computador')}` : 'Ainda não entrou';
-const FU = [['todos', 'Todos', () => true], ['app', 'Instalaram', u => u.app], ['semana', 'Abriram em 7 dias', u => u.visto && Date.now() - u.visto < 6048e5], ['nav', 'Só no navegador', u => u.L.length && !u.app], ['nunca', 'Não entraram', u => !u.L.length]];
+const FU = [['todos', 'Todos', () => true], ['app', 'Instalaram', u => u.app], ['semana', 'Abriram em 7 dias', u => u.visto && Date.now() - u.visto < 6048e5], ['agenda', 'Puseram na agenda', u => u.agsom || u.agreg], ['nav', 'Só no navegador', u => u.L.length && !u.app], ['nunca', 'Não entraram', u => !u.L.length]];
 function tUsuarios(entrou) {
   const el = $('#pg-usuarios'); if (!master()) { el.innerHTML = ''; return; } if (entrou === true && S.usoNegado) ouvirUso();
   const G = gente().map(p => ({ p, u: usoDe(p.id) })).sort((a, b) => b.u.visto - a.u.visto || a.p.nome.localeCompare(b.p.nome, 'pt-BR')), f = FU.find(x => x[0] === S.fu) || FU[0], V = G.filter(x => f[2](x.u));
   const aviso = !unificado() ? 'Antes, unifique o cadastro em Pessoas.' : S.usoNegado ? 'Falta publicar as regras novas no Firebase. Sem elas, o app não registra os acessos.' : !S.uso ? 'Carregando os acessos…' : '';
   el.innerHTML = `<a class="volta" href="#config">${ico('esq')}Configurações</a><div class="cab"><div><h2>Usuários</h2><p>Quem já instalou o app e quando cada um abriu pela última vez. Toque na pessoa para ver os detalhes.</p></div></div>
   ${aviso ? `<p class="aviso">${aviso}</p>` : `<div class="fu" role="group" aria-label="Filtrar usuários">${FU.map(([k, t, c]) => `<button data-act="fu" data-k="${k}" aria-pressed="${k === f[0]}"><b>${G.filter(x => c(x.u)).length}</b>${t}</button>`).join('')}</div>
-  <div class="painel us">${V.map(({ p, u }) => `<button class="usu" data-act="usuario" data-id="${esc(p.id)}">${av(p.nome)}<span class="q"><b>${esc(p.nome)}</b><small>${EQS.filter(k => p[k]).map(k => EQ[k].nome).join(' e ') || 'Sem equipe'}${papel(p) ? `, ${papel(p).toLowerCase()}` : ''}</small></span><span class="o ${u.app ? 'sim' : ''}">${u.app ? ico('celular') : ''}${ondeUsa(u)}</span><span class="v">${u.visto ? quando(u.visto) : ''}</span>${ico('dir')}</button>`).join('') || '<p class="vazio">Ninguém neste grupo.</p>'}</div>
-  <p class="vazio">O registro começou em 29/12/2026. Quem já tinha o app aparece aqui assim que abrir de novo.</p>`}`;
+  <div class="painel us">${V.map(({ p, u }) => `<button class="usu" data-act="usuario" data-id="${esc(p.id)}">${av(p.nome)}<span class="q"><b>${esc(p.nome)}</b><small>${EQS.filter(k => p[k]).map(k => EQ[k].nome).join(' e ') || 'Sem equipe'}${papel(p) ? `, ${papel(p).toLowerCase()}` : ''}</small></span><span class="o ${u.app ? 'sim' : ''}">${u.app ? ico('celular') : ''}${ondeUsa(u)}${u.agsom || u.agreg ? `<i class="ag" title="Pôs a escala na agenda do celular">${ico('cal')}<i class="sr">, pôs na agenda</i></i>` : ''}</span><span class="v">${u.visto ? quando(u.visto) : ''}</span>${ico('dir')}</button>`).join('') || '<p class="vazio">Ninguém neste grupo.</p>'}</div>
+  <p class="vazio">O registro começou em 29/12/2026. Quem já tinha o app aparece aqui assim que abrir de novo. A agenda só conta para quem tocar no botão da agenda daqui para a frente.</p>`}`;
 }
 function verUsuario(id) {
   const p = S.pessoas[id]; if (!p || !master()) return; const u = usoDe(id), prox = EQS.flatMap(k => p[k] ? lista(k).filter(e => e.data >= hoje() && norm(e.sonoplasta) === norm(p.nome)) : []).sort((a, b) => a.data.localeCompare(b.data))[0];
-  const L = [['Último acesso', u.visto ? `${dataDe(u.visto)}, ${horaDe(u.visto)}` : 'Ainda não entrou'], ['App instalado', u.app ? `Sim, desde ${dataDe(u.app)}` : u.L.length ? 'Não, usa pelo navegador' : 'Não'], ...(u.L.length ? [['Primeiro acesso', dataDe(u.desde)], ['Vezes que abriu', u.n]] : []),
+  const L = [['Último acesso', u.visto ? `${dataDe(u.visto)}, ${horaDe(u.visto)}` : 'Ainda não entrou'], ['App instalado', u.app ? `Sim, desde ${dataDe(u.app)}` : u.L.length ? 'Não, usa pelo navegador' : 'Não'], ...(u.L.length ? [['Primeiro acesso', dataDe(u.desde)], ['Vezes que abriu', u.n]] : []), ['Agenda do celular', u.agsom || u.agreg ? EQS.filter(k => u['ag' + k]).map(k => `${EQ[k].nome}, em ${dataDe(u['ag' + k])}`).join(' e ') : 'Ainda não pôs'],
     ['Equipe', EQS.filter(k => p[k]).map(k => EQ[k].nome).join(' e ') || 'Sem equipe'], ['Permissão', papel(p) || 'Usuário'], ['Foto', p.foto ? 'Tem foto' : 'Sem foto'], ['Próxima escala', prox ? `${DIA[D(prox.data).getDay()]}, ${curta(prox.data)}` : 'Nenhuma marcada']];
   abrir(`<div class="us-t">${av(p.nome)}<h3>${esc(p.nome)}</h3></div><dl class="us-d">${L.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
   ${u.L.length > 1 ? `<h4>Aparelhos</h4><dl class="us-d">${u.L.map(x => `<div><dt>${esc(x.tipo)}${x.app ? ', app instalado' : ', navegador'}</dt><dd>${quando(x.visto)}</dd></div>`).join('')}</dl>` : ''}<button class="bt larga" data-act="pessoa" data-id="${esc(id)}">Editar cadastro</button>`);
@@ -1684,6 +1715,7 @@ function verUsuario(id) {
 // ================== CLIQUES ==================
 const ACT = {
   trNome: d => { dlg.close(); depoisEscolha = () => { if (!S.eu) return; location.hash = 'escala'; verDia(d.d); }; pedirNome(false); }, pedir: d => pedirTroca(d.k, d.id), troca: d => verTroca(d.id), trocas: () => listaTrocas(), trSim: d => responderTroca(d.id, true), trNao: d => responderTroca(d.id, false), trCancela: d => cancelarTroca(d.id),
+  edPart: d => { S.edP = d.d; refaz(d.d); $('#paN')?.focus(); }, edPartNao: d => { S.edP = ''; delete S.rascP[d.d]; refaz(d.d); }, tiraPart: d => tiraPart(d.d),
   fu: d => { S.fu = d.k; tUsuarios(); }, usuario: d => verUsuario(d.id),
   eq: d => mudarEquipe(d.k), musicas: d => escreverMusicas(d.d), meuNome: () => pedirNome(false), config: () => { location.hash === '#config' ? rota() : location.hash = 'config'; },
   fechar: () => dlg.close(), rever: () => { sess('sonoEntrou', null); abertura(); },
