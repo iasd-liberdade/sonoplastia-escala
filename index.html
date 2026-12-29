@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="09012f827551">
+<meta name="versao" content="e38b273ef8f0">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -1025,7 +1025,7 @@ function cenaNoPainel() { if (!$('#abertura').hidden) return; if (S.pg === 'inic
 const irDestino = () => { const d = S.destino || 'config'; S.destino = ''; location.hash === '#' + d ? rota() : location.hash = d; };
 function tConfig() {
   const C = conflitos(), d = EQS.filter(k => pode(k)).map(k => EQ[k].nome);
-  $('#pg-config').innerHTML = `<div class="cab"><div><h2>Configurações</h2><p>${master() ? 'Você entrou como master e pode mudar tudo.' : `Você dirige ${d.length > 1 ? 'a Sonoplastia e a Regência' : 'a ' + d[0]}. Também pode escrever e mudar as músicas de qualquer dia, tocando no dia na Escala.`}</p></div></div>
+  $('#pg-config').innerHTML = `<div class="cab"><div><h2>Configurações</h2><p>${master() ? 'Você entrou como master e pode mudar tudo.' : `Você dirige ${d.length > 1 ? 'a Sonoplastia e a Regência' : 'a ' + d[0]}. Também pode passar e mudar as músicas de qualquer dia, tocando no dia na Escala.`}</p></div></div>
   ${master() && !unificado() ? `<div class="painel chama"><h3>Falta unificar o cadastro</h3><p>${S.cadNegado ? 'Antes, publique as regras novas no Firebase. Depois volte aqui.' : 'Junte quem está na sonoplastia e na regência em um cadastro só. Leva um minuto.'}</p>${S.cadNegado ? '' : '<a class="bt p" href="#equipe">Unificar agora</a>'}</div>` : ''}
   ${C.length ? `<div class="painel chama"><h3>${pl(C.length, 'conflito de agenda', 'conflitos de agenda')}</h3><p>${C.length > 1 ? 'Estas pessoas estão' : 'Esta pessoa está'} nas duas equipes no mesmo dia. Toque para trocar.</p>${C.slice(0, 8).map(c => `<button class="lin" data-act="dia" data-d="${c.data}" style="grid-template-columns:62px auto minmax(0,1fr)"><div class="dt">${p2(D(c.data).getDate())}<small>${DIA[D(c.data).getDay()]}, ${MES[D(c.data).getMonth()].slice(0, 3).toLowerCase()}</small></div>${av(c.nome)}<b>${esc(c.nome)}</b></button>`).join('')}${C.length > 8 ? `<p class="vazio">E mais ${C.length - 8}.</p>` : ''}</div>` : ''}
   <div class="es-op"><a href="#montar">${ico('montar')}<b>Montar escala</b><span>Uma pessoa por vez, rodízio ou planilha</span></a><a href="#equipe">${ico('gente')}<b>${master() ? 'Pessoas' : 'Fotos da equipe'}</b><span>${master() ? 'Cadastrar, definir equipes e dar acesso aos diretores' : 'Trocar a foto de quem é da sua equipe'}</span></a></div>
@@ -1093,9 +1093,9 @@ const comLink = t => esc(t).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" 
 const quandoTxt = i => { const d = new Date(i); if (isNaN(d)) return ''; const s = iso(d); return `${s === hoje() ? 'hoje' : s === mais(hoje(), -1) ? 'ontem' : 'em ' + curta(s)}, às ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
 function blocoMusicas(d) {
   const L = musicas(d), m = S.mus[d] || {}, R = regentes(d), pode = podeEscrever(d);
-  return (L.length ? `<ol class="cancoes">${L.map(x => `<li><span>${comLink(x)}</span></li>`).join('')}</ol>` : `<p class="vazio">${S.musNegado ? 'As músicas ainda não foram liberadas no Firebase.' : R.length ? `${esc(junta(R))} ainda não ${R.length > 1 ? 'escreveram' : 'escreveu'} as músicas.` : 'Ainda não há regente nem músicas neste dia.'}</p>`)
-    + (m.recado ? `<p class="recado"><b>Recado da regência</b>${comLink(m.recado)}</p>` : '') + (L.length && m.por ? `<p class="porquem">Escrito por ${esc(m.por)}, ${quandoTxt(m.em)}</p>` : '')
-    + (pode ? `<button class="bt p larga" data-act="musicas" data-d="${d}">${ico('nota')}${L.length ? 'Editar músicas' : 'Escrever músicas'}</button>` : S.eq === 'reg' && R.length ? `<p class="porquem">${S.eu ? `Quem escreve neste dia é ${esc(R.join(', ').replace(/, ([^,]*)$/, ' ou $1'))}.` : 'É você? Escolha seu nome em Minha escala, no Início.'}</p>` : '');
+  return (L.length ? `<ol class="cancoes">${L.map(x => `<li><span>${comLink(x)}</span></li>`).join('')}</ol>` : `<p class="vazio">${S.musNegado ? 'As músicas ainda não foram liberadas no Firebase.' : R.length ? `${esc(junta(R))} ainda não ${R.length > 1 ? 'passaram' : 'passou'} as músicas.` : 'Ainda não há regente nem músicas neste dia.'}</p>`)
+    + (m.recado ? `<p class="recado"><b>Recado da regência</b>${comLink(m.recado)}</p>` : '') + (L.length && m.por ? `<p class="porquem">Passadas por ${esc(m.por)}, ${quandoTxt(m.em)}</p>` : '')
+    + (pode ? `<button class="bt p larga" data-act="musicas" data-d="${d}">${ico('nota')}${L.length ? 'Editar músicas' : 'Passar as músicas'}</button>` : S.eq === 'reg' && R.length ? `<p class="porquem">${S.eu ? `Quem passa as músicas neste dia é ${esc(R.join(', ').replace(/, ([^,]*)$/, ' ou $1'))}.` : 'É você? Escolha seu nome em Minha escala, no Início.'}</p>` : '');
 }
 const escreverMusicas = d => { if (!semBanco()) editorMusicas(d); }; // sem senha: basta ser o nome escalado no dia
 function editorMusicas(d) {
@@ -1434,7 +1434,7 @@ async function unificar() {
   const P = unir(pares), n = Object.values(P).map(p => norm(p.nome)), rep = Object.values(P).find((p, i) => n.indexOf(norm(p.nome)) !== i); if (rep) return eU(`Há dois cadastros separados com o nome ${rep.nome}. Junte os dois.`);
   salvando = true; try { await refP.set(P); toast(`Cadastro unificado: ${pl(Object.keys(P).length, 'pessoa', 'pessoas')}`); } catch (e) { eU(/permission/i.test(e?.code + ' ' + e?.message) ? 'O Firebase recusou. Publique as regras novas e tente de novo.' : 'Não foi salvo. Verifique a internet e tente de novo.'); } finally { salvando = false; }
 }
-const PAPEIS = [['', 'Usuário', 'Vê a escala e escreve as músicas do próprio dia'], ['dir', 'Diretor', 'Monta a escala da equipe, escreve músicas por outros e troca fotos'], ['master', 'Master', 'Faz tudo e é o único que cadastra pessoas']];
+const PAPEIS = [['', 'Usuário', 'Vê a escala e passa as músicas do próprio dia'], ['dir', 'Diretor', 'Monta a escala da equipe, passa músicas por outros e troca fotos'], ['master', 'Master', 'Faz tudo e é o único que cadastra pessoas']];
 function abrePessoa(id) { const p = S.pessoas[id]; if (!master()) return; S.form = p ? { id, nome: p.nome, foto: p.foto || '', som: !!p.som, reg: !!p.reg, papel: p.master ? 'master' : p.dsom || p.dreg ? 'dir' : '', dsom: !!p.dsom, dreg: !!p.dreg, senha: '', nova: !p.acesso } : { id: '', nome: '', foto: '', som: S.eq === 'som', reg: S.eq === 'reg', papel: '', dsom: false, dreg: false, senha: '', nova: true }; formPessoa(); }
 function formPessoa(foco) {
   const F = S.form, p = S.pessoas[F.id], pr = c => `aria-pressed="${!!c}"`, y = dlg.open ? dlg.scrollTop : 0, resta = k => p?.[k] && !F[k] ? lista(k).filter(e => e.data >= hoje() && norm(e.sonoplasta) === norm(p.nome)).length : 0;
