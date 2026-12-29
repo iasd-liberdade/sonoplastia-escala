@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="1964dab4af7d">
+<meta name="versao" content="09012f827551">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -349,7 +349,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   nav a[aria-current]::before{left:28%;right:28%;top:-6px;bottom:auto;width:auto;height:3px;border-radius:0 0 4px 4px}
   .barra{display:flex;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top)) 16px 6px;font-family:var(--disp);font-weight:750;font-size:16px}
   .barra{position:sticky;top:0;z-index:12;background:var(--fundo)}.barra::after{content:"";position:absolute;inset:100% 0 auto;height:12px;background:linear-gradient(var(--fundo),transparent);pointer-events:none}
-  .eqp-m{margin:8px 16px 0}.montar .prev,.pg{scroll-margin-top:calc(74px + env(safe-area-inset-top))}
+  .barra{flex-wrap:wrap}.barra .eqp-m{width:100%;margin:2px 0 4px;font-family:var(--txt)}.barra .eqp-m button{width:auto;display:flex}.barra .eqp-m [aria-pressed=true]{color:#2a1600}.montar .prev,.pg{scroll-margin-top:calc(130px + env(safe-area-inset-top))}
   .eqp.eqp-m{display:grid}
   .barra .marca{height:32px;margin-right:6px}
   .barra .lig{padding:0 6px;margin-left:auto}.barra .lig span{display:none}
@@ -485,8 +485,8 @@ dialog .es-so{width:100%;text-align:center;margin-top:8px}dialog .dias button{ba
     <button data-act="instalar" class="so-inst" aria-label="Instalar o app"><svg class="i"><use href="#celular"/></svg></button>
     <button data-act="rever" aria-label="Rever a abertura"><svg class="i"><use href="#play"/></svg></button>
     <button data-act="config" class="eng" aria-label="Configurações, área da direção"><svg class="i"><use href="#config"/></svg></button>
+    <div class="eqp eqp-m" role="group" aria-label="Qual escala ver"></div>
   </header>
-  <div class="eqp eqp-m" role="group" aria-label="Qual escala ver"></div>
   <aside class="trilho">
     <div class="id"><svg class="marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg><div>Escala<small>Igreja Adventista Liberdade</small></div><button data-act="config" class="eng" aria-label="Configurações, área da direção" title="Configurações"><svg class="i"><use href="#config"/></svg></button></div>
     <div class="eqp" role="group" aria-label="Qual escala ver"></div>
