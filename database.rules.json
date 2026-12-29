@@ -279,6 +279,44 @@
           ".validate": false
         }
       }
+    },
+    "config": {
+      ".read": true,
+      "cultos": {
+        ".write": "auth != null && (auth.token.email === 'admin@sonoplastia-escala.firebaseapp.com' || root.child('acessos').child(auth.uid).child('master').val() === true)",
+        "dom": {
+          ".validate": "newData.isString() && newData.val().matches(/^([01][0-9]|2[0-3]):[0-5][0-9]$/)"
+        },
+        "qua": {
+          ".validate": "newData.isString() && newData.val().matches(/^([01][0-9]|2[0-3]):[0-5][0-9]$/)"
+        },
+        "$outro": {
+          ".validate": false
+        }
+      }
+    },
+    "push": {
+      "$id": {
+        "$ap": {
+          ".write": "!newData.exists() || root.child('pessoas').child($id).child('nome').exists()",
+          ".validate": "$ap.matches(/^[a-z0-9]{20}$/) && newData.hasChildren(['e', 'p', 'a', 'em'])",
+          "e": {
+            ".validate": "newData.isString() && newData.val().length <= 1000 && newData.val().matches(/^https:\\/\\/([a-z0-9-]+\\.)*(fcm\\.googleapis\\.com|push\\.apple\\.com|push\\.services\\.mozilla\\.com|notify\\.windows\\.com)\\//)"
+          },
+          "p": {
+            ".validate": "newData.isString() && newData.val().length >= 80 && newData.val().length <= 100"
+          },
+          "a": {
+            ".validate": "newData.isString() && newData.val().length >= 16 && newData.val().length <= 40"
+          },
+          "em": {
+            ".validate": "newData.val() === now"
+          },
+          "$outro": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }
