@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="4d713f927e51">
+<meta name="versao" content="557c1033ba9c">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -455,6 +455,8 @@ nav a{position:relative}.ponto{position:absolute;width:10px;height:10px;border-r
 .tr-p{margin-top:18px}.tr-p h3{margin-bottom:6px}
 @media(max-width:940px){.ponto{right:calc(50% - 22px);top:8px;margin:0}}
 @media(max-width:560px){.ped{flex-wrap:wrap;gap:12px 14px}.ped .bt{width:100%}.tr-r .bt{flex:1 1 100%}}
+
+.cal td.tem.meu{background:#33288a}.cal td.meu .n{color:#fff}.dica-cal{margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -1251,7 +1253,7 @@ function pintaPedidos() {
   el.innerHTML = P.map(t => `<div class="painel ped">${av(nomeId(t.de))}<div><b>${esc(nomeId(t.de))} pediu uma troca com você</b><p>${t.esc2 ? `Você fica em ${diaTr(t.data)} e sai de ${diaTr(t.data2)}.` : `Para você ficar em ${diaTr(t.data)}.`}</p></div><button class="bt p" data-act="troca" data-id="${esc(t.id)}">Responder</button></div>`).join('')
     + R.map(t => `<div class="painel ped">${av(nomeId(t.de === euId() ? t.para : t.de))}<div><b>${esc(nomeId(t.de === euId() ? t.para : t.de))} ${t.st === 'aceita' && t.de === euId() ? 'aceitou a troca' : t.st === 'recusada' && t.de === euId() ? 'recusou a troca' : 'mandou mensagem'}</b><p>Troca de ${diaTr(t.data)}${t.esc2 ? ` por ${diaTr(t.data2)}` : ''}.</p></div><button class="bt" data-act="troca" data-id="${esc(t.id)}">Ver</button></div>`).join('');
 }
-function botaoTroca(ev, k) { const e = S.eu && ev.find(x => norm(x.sonoplasta) === norm(S.eu)); if (!e || !S.trocas || !unificado() || e.data < hoje()) return ''; const p = pedidoDe(e.id);
+function botaoTroca(ev, k) { if (!S.eu && k === S.eq && ev.length && ev[0].data >= hoje() && S.trocas && unificado()) return `<button class="bt larga" data-act="trNome" data-d="${ev[0].data}">${ico('troca')}Solicitar troca</button>`; const e = S.eu && ev.find(x => norm(x.sonoplasta) === norm(S.eu)); if (!e || !S.trocas || !unificado() || e.data < hoje()) return ''; const p = pedidoDe(e.id);
   return p ? `<button class="bt larga" data-act="troca" data-id="${esc(p.id)}">${ico('troca')}Troca pedida a ${esc(curto(nomeId(p.para)))}: ver</button>` : `<button class="bt larga" data-act="pedir" data-k="${k}" data-id="${esc(e.id)}">${ico('troca')}Solicitar troca</button>`; }
 function pedirTroca(k, id) {
   const e = S.t[k].escala[id], eu = euId(); if (!e || !eu || semBanco()) return; S.dia = ''; const w = D(e.data).getDay(), F = { para: '', esc2: null, msg: '' };
@@ -1311,7 +1313,7 @@ function tEscala() {
   for (let c = 0; c < Math.ceil((w0 + n) / 7) * 7; c++) {
     if (c % 7 === 0) g += '<tr>'; const d = c - w0 + 1, f = FORTE.includes(c % 7) ? 'f' : '';
     if (d < 1 || d > n) g += '<td class="fora"></td>';
-    else { const s = `${S.ano}-${p2(S.mes + 1)}-${p2(d)}`, ev = porDia[s] || [], cl = [f, ev.length ? 'tem' : '', ev.length > 1 ? 'varios' : '', umEvento(ev) ? 'um' : '', s === H ? 'hoje' : ''].join(' ');
+    else { const s = `${S.ano}-${p2(S.mes + 1)}-${p2(d)}`, ev = porDia[s] || [], cl = [f, ev.length ? 'tem' : '', ev.length > 1 ? 'varios' : '', umEvento(ev) ? 'um' : '', S.eu && ev.some(e => norm(e.sonoplasta) === norm(S.eu)) ? 'meu' : '', s === H ? 'hoje' : ''].join(' ');
       const nm = musicas(s).length, dentro = `<span class="n">${d}${nm ? `<em class="mus" title="${pl(nm, 'música', 'músicas')}">${ico('nota')}${nm}</em>` : ''}</span>${ev.map(e => `<div class="ev" style="--c:${cor(e.sonoplasta)}">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b>${umEvento(ev) ? '' : `<small>${esc(e.evento || 'Evento')}</small>`}</div></div>`).join('')}${umEvento(ev) ? `<span class="evt">${esc(ev[0].evento || 'Evento')}</span>` : ''}`;
       g += `<td class="${cl}">${ev.length || pode() || nm || fora.has(s) ? `<button class="dia" data-act="dia" data-d="${s}" aria-label="${longa(s)}${ev.length ? ': ' + esc(ev.map(e => e.sonoplasta).join(', ')) : ', livre'}">${dentro}</button>` : `<div class="dia">${dentro}</div>`}</td>`; }
     if (c % 7 === 6) g += '</tr>';
@@ -1319,7 +1321,7 @@ function tEscala() {
   $('#pg-escala').innerHTML = `<div class="cab cab-mes"><div><h2>${MES[S.mes]}<span class="h-ano"> ${S.ano}</span></h2><p>${!S.pronto ? espera() : M.length ? `${pl(M.length, 'escala', 'escalas')} em ${pl(Object.keys(porDia).length, 'dia', 'dias')}, com ${pl(Object.keys(quem).length, tx().um, tx().varios)}.` : 'Ninguém escalado neste mês ainda.'}</p></div>
     <button class="bt baixa" data-act="png" aria-label="Gerar imagem do mês" title="Gerar imagem do mês" ${M.length ? '' : 'disabled'}>${ico('baixar')}<span>Gerar imagem</span></button></div>
   <div class="ano"><button class="bt q" data-act="ano" data-n="-1" aria-label="Ano anterior">${ico('esq')}</button><span class="anoN">${S.ano}</span><div class="eq" role="group" aria-label="Meses de ${S.ano}">${MES.map((m, i) => `<button data-act="mes" data-n="${i}" aria-pressed="${i === S.mes}" aria-label="${m}, ${pl(cont[i], 'escala', 'escalas')}"><span class="col"><i style="--h:${cont[i] / mx * 100}"></i></span>${m.slice(0, 3)}</button>`).join('')}</div><button class="bt q" data-act="ano" data-n="1" aria-label="Próximo ano">${ico('dir')}</button></div>
-  <table class="cal"><colgroup>${DIA.map((_, i) => `<col class="${FORTE.includes(i) ? 'f' : ''}">`).join('')}</colgroup><thead><tr>${DIA.map((d, i) => `<th scope="col" class="${FORTE.includes(i) ? 'f' : ''}">${d}</th>`).join('')}</tr></thead><tbody>${g}</tbody></table>
+  <table class="cal"><colgroup>${DIA.map((_, i) => `<col class="${FORTE.includes(i) ? 'f' : ''}">`).join('')}</colgroup><thead><tr>${DIA.map((d, i) => `<th scope="col" class="${FORTE.includes(i) ? 'f' : ''}">${d}</th>`).join('')}</tr></thead><tbody>${g}</tbody></table>${S.trocas && S.eu && M.some(e => e.data >= H && norm(e.sonoplasta) === norm(S.eu)) ? '<p class="dica dica-cal">Os seus dias estão em destaque. Não pode em algum? Toque nele para pedir troca.</p>' : ''}
   <div class="agenda painel">${Object.keys(porDia).sort().map(d => linhasDia(porDia[d])).join('') || '<p class="vazio">Sem escalas neste mês.</p>'}</div>`;
 }
 function verDia(s) {
@@ -1665,7 +1667,7 @@ function verUsuario(id) {
 
 // ================== CLIQUES ==================
 const ACT = {
-  pedir: d => pedirTroca(d.k, d.id), troca: d => verTroca(d.id), trocas: () => listaTrocas(), trSim: d => responderTroca(d.id, true), trNao: d => responderTroca(d.id, false), trCancela: d => cancelarTroca(d.id),
+  trNome: d => { dlg.close(); depoisEscolha = () => { if (!S.eu) return; location.hash = 'escala'; verDia(d.d); }; pedirNome(false); }, pedir: d => pedirTroca(d.k, d.id), troca: d => verTroca(d.id), trocas: () => listaTrocas(), trSim: d => responderTroca(d.id, true), trNao: d => responderTroca(d.id, false), trCancela: d => cancelarTroca(d.id),
   fu: d => { S.fu = d.k; tUsuarios(); }, usuario: d => verUsuario(d.id),
   eq: d => mudarEquipe(d.k), musicas: d => escreverMusicas(d.d), meuNome: () => pedirNome(false), config: () => { location.hash === '#config' ? rota() : location.hash = 'config'; },
   fechar: () => dlg.close(), rever: () => { sess('sonoEntrou', null); abertura(); },
