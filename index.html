@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="4c23fdf82649">
+<meta name="versao" content="695506e0dc4e">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -99,7 +99,7 @@ nav a[aria-current]{color:var(--tinta);background:var(--painel2)}
 nav a[aria-current]::before{content:"";position:absolute;left:-16px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--lampada);box-shadow:0 0 14px var(--lampada)}
 .eng{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--mudo);flex:none}.trilho .id{gap:9px}.trilho .id .marca{width:40px}.trilho .id .eng{margin:0 -8px 0 auto;width:40px}.trilho .id small{font-size:13px}.volta+.cab{margin-top:0}.eng:hover{color:#fff}.eng.liga{color:var(--lampada)}.eng[aria-pressed=true]{background:var(--painel2)}
 .volta{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--mudo);text-decoration:none;font-weight:600}.volta:hover{color:#fff}.volta svg.i{width:18px;height:18px}
-.eu{display:flex;align-items:center;gap:12px;padding-bottom:12px}.eu .av{--s:44px}.eu b{flex:1;min-width:0;font-size:18px}
+.eu{display:flex;align-items:center;gap:14px;padding-bottom:12px}.eu .av{--s:52px}.eu>div{flex:1;min-width:0}.eu b{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere}.eu .cam{width:26px;height:26px;right:-7px;bottom:-7px}.eu .tf{color:var(--lampada);font-weight:600;font-size:15px;min-height:36px;white-space:nowrap}.eu .tf:hover{text-decoration:underline;text-underline-offset:3px}.eu>.bt{flex:none;padding-inline:14px}
 .pe{margin-top:auto;display:grid;gap:4px;font-size:14px}
 .pe button{display:flex;gap:11px;align-items:center;min-height:42px;padding:0 14px;border-radius:9px;color:var(--mudo);font-weight:500}
 .pe button:hover{color:var(--tinta);background:rgba(133,119,255,.1)}
@@ -996,9 +996,10 @@ async function recortar(f) {
   $('#rOk').onclick = () => { const d = c.toDataURL('image/jpeg', .82), fn = fotoPara; usou = true; dlg.close(); fn?.(d); };
 }
 const podeFoto = p => master() || EQS.some(k => p?.[k] && S.acesso?.[k]);
+const souP = p => !!S.eu && !!p && norm(p.nome) === norm(S.eu); // a própria pessoa troca a foto dela, sem senha
 function fotoPessoa(id) {
-  const p = S.pessoas[id]; if (!p || !podeFoto(p)) return; const ref = refP.child(id).child('foto'), salvar = (foto, msg) => { const antes = p.foto || null; ref.set(foto).then(() => toast(msg, () => ref.set(antes).catch(erro)), erro); };
-  const trocar = () => escolherFoto(d => semBanco() || salvar(d, `Foto de ${p.nome} salva`)); if (!p.foto) return trocar();
+  const p = S.pessoas[id]; if (!p || !(podeFoto(p) || souP(p))) return; const dir = podeFoto(p), ref = refP.child(id).child('foto'), salvar = (foto, msg) => { const antes = p.foto || null; ref.set(foto).then(() => toast(msg, antes || dir ? () => ref.set(antes).catch(erro) : null), dir ? erro : () => toast('A foto não foi salva. Avise a direção: falta publicar as regras novas no Firebase.')); };
+  const trocar = () => escolherFoto(d => semBanco() || salvar(d, souP(p) ? 'Sua foto foi trocada' : `Foto de ${p.nome} salva`)); if (!p.foto || !dir) return trocar(); // só a direção pode deixar alguém sem foto
   abrir(`<h3>Foto de ${esc(p.nome)}</h3><div class="fotona">${av(p.nome)}</div><div class="rod"><button class="bt perigo" id="fT">Remover foto</button><button class="bt p" id="fN2">Escolher outra</button></div>`);
   $('#fN2').onclick = () => { dlg.close(); trocar(); }; $('#fT').onclick = () => { dlg.close(); salvar(null, `Foto de ${p.nome} removida`); };
 }
@@ -1140,7 +1141,7 @@ function tInicio() {
   $('#cancoes').innerHTML = dM ? `<h3>Músicas${fut.length ? '' : ' de ' + (falta(dM) === 0 ? 'hoje' : falta(dM) === 1 ? 'amanhã' : longa(dM).toLowerCase())}</h3>${blocoMusicas(dM)}` : ''; $('#cancoes').hidden = !dM;
   const eu = S.eu, meus = eu ? fut.filter(e => norm(e.sonoplasta) === norm(eu)) : [];
   $('#minha').innerHTML = !eu ? `<p class="vazio">Escolha seu nome para ver aqui só os seus dias.</p><button class="bt p" style="width:100%;margin-top:6px" data-act="meuNome">Escolher meu nome</button>` :
-    `<div class="eu">${av(eu)}<b>${esc(eu)}</b><button class="bt" data-act="meuNome">Trocar</button></div>` + (!meus.length ? `<p class="vazio">Você não tem escala ${EQ[S.eq].da} nos próximos dias.</p>` :
+    `<div class="eu">${unificado() ? `<button class="fotoB" data-act="minhaFoto" aria-label="Trocar a sua foto">${av(eu)}<span class="cam">${ico('camera')}</span></button>` : av(eu)}<div><b>${esc(eu)}</b>${unificado() ? `<button class="tf" data-act="minhaFoto">${IND.foto[norm(eu)] ? 'Trocar foto' : 'Pôr uma foto'}</button>` : ''}</div><button class="bt" data-act="meuNome">Trocar nome</button></div>` + (!meus.length ? `<p class="vazio">Você não tem escala ${EQ[S.eq].da} nos próximos dias.</p>` :
       `<div>${meus.slice(0, 5).map(e => linha(e, true)).join('')}</div>${meus.length > 5 ? `<p class="vazio">E mais ${meus.length - 5} depois.</p>` : ''}<button class="bt p" style="width:100%;margin-top:14px" data-act="ics">${ico('cal')}Pôr na agenda do celular</button>`);
 }
 function baixar(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
@@ -1503,7 +1504,7 @@ const ACT = {
   rGente: d => { const g = S.rod.gente, i = g.indexOf(d.q); i < 0 ? g.push(d.q) : g.splice(i, 1); tMontar(); }, rTodos: () => { const n = nomes(); S.rod.gente = S.rod.gente.length === n.length ? [] : [...S.rod.gente, ...n.filter(x => !S.rod.gente.includes(x))]; tMontar(); },
   rDia: d => { const g = S.rod.dias, i = g.indexOf(+d.n); i < 0 ? g.push(+d.n) : g.splice(i, 1); tMontar(); }, rPor: d => { S.rod.por = d.k; tMontar(); },
   salvar: () => { const ds = diasDe(S.data, S.modo).filter(d => !naOutra(S.quem, d)); salvarItens(ds.map(data => ({ data, sonoplasta: S.quem, evento: S.evento.trim() })), `${pl(ds.length, 'dia marcado', 'dias marcados')} para ${S.quem}`); },
-  foto: d => semBanco() || fotoPessoa(d.id), pessoa: d => abrePessoa(d.id || ''), unificar,
+  foto: d => semBanco() || fotoPessoa(d.id), minhaFoto: () => { const p = pessoaDe(S.eu); if (p && !semBanco()) fotoPessoa(p.id); }, pessoa: d => abrePessoa(d.id || ''), unificar,
   modelo: () => baixarModelo().catch(e => { console.error(e); toast('Não foi possível gerar o modelo. Verifique a internet e tente de novo.'); }),
   impModo: d => { S.impModo = d.k; previa(); }, importar, impLimpar: () => { S.imp = null; tMontar(); },
   salvarRod: () => { const P = plano(); salvarItens(P, `Rodízio salvo: ${pl(P.length, 'escala', 'escalas')}`); }
