@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="c8d69df9c8aa">
+<meta name="versao" content="1964dab4af7d">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -106,7 +106,7 @@ nav a[aria-current]::before{content:"";position:absolute;left:-16px;top:9px;bott
 .lig{display:flex;align-items:center;gap:10px;padding:8px 14px;color:var(--mudo)}
 .lig i{width:9px;height:9px;border-radius:50%;background:var(--pico)}
 .on .lig i{background:var(--verde);box-shadow:0 0 10px var(--verde)}
-.barra{display:none}
+.barra,.eqp.eqp-m{display:none}
 main{padding:clamp(18px,3vw,44px);max-width:1480px;width:100%;margin:0 auto}
 .pg{display:none}.pg.at{display:block}
 .cab{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:28px}
@@ -347,11 +347,16 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   nav{flex-direction:row}
   nav a{flex:1;flex-direction:column;gap:3px;justify-content:center;font-size:12px;min-height:58px;padding:0 2px}
   nav a[aria-current]::before{left:28%;right:28%;top:-6px;bottom:auto;width:auto;height:3px;border-radius:0 0 4px 4px}
-  .barra{display:flex;align-items:center;gap:6px;padding:calc(12px + env(safe-area-inset-top)) 16px 0;font-family:var(--disp);font-weight:750;font-size:16px}
-  .barra{flex-wrap:wrap}.barra .eqp{width:100%;order:9;margin:8px 0 2px;font-family:var(--txt)}.barra .eqp button{width:auto;display:flex}
+  .barra{display:flex;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top)) 16px 6px;font-family:var(--disp);font-weight:750;font-size:16px}
+  .barra{position:sticky;top:0;z-index:12;background:var(--fundo)}.barra::after{content:"";position:absolute;inset:100% 0 auto;height:12px;background:linear-gradient(var(--fundo),transparent);pointer-events:none}
+  .eqp-m{margin:8px 16px 0}.montar .prev,.pg{scroll-margin-top:calc(74px + env(safe-area-inset-top))}
+  .eqp.eqp-m{display:grid}
   .barra .marca{height:32px;margin-right:6px}
   .barra .lig{padding:0 6px;margin-left:auto}.barra .lig span{display:none}
   .barra button{width:44px;height:44px;display:grid;place-items:center;color:var(--mudo)}
+  .heroi{min-height:0;display:block;padding:20px;border-radius:16px;margin-bottom:14px;background:linear-gradient(150deg,#382a8c,#231a5e 70%)}.heroi::before,.heroi canvas{display:none}
+  .heroi>.txt{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}.heroi .quando{order:1;width:100%;justify-content:space-between;font-size:17px}.heroi h2{order:2;width:100%;margin:0;font-size:clamp(30px,9.4vw,52px);line-height:1;font-stretch:104%}.heroi h2.longo{font-size:clamp(27px,8vw,46px);font-stretch:96%}.heroi h2.enorme{font-size:clamp(23px,6.5vw,38px);line-height:1.08}
+  .heroi .fotos{order:3;margin:4px;gap:13px;flex-wrap:wrap}.heroi .fotos .av{--s:min(60px,15vw)}.heroi .det{order:4;font-size:16px;line-height:1.35;flex:1 1 140px;min-width:0}.duas{gap:14px}
   .cal td{height:112px}.cal td button.dia{min-height:112px}
   #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 }
@@ -376,9 +381,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
   .es-op{grid-template-columns:1fr}.es-op button,.es-op a{min-height:170px;padding:22px}.es-gente{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 4px}.es-gente .av{--s:80px}
   .cal .n em.mus{float:none;display:flex;justify-content:center;gap:1px;font-size:0;height:0;position:relative;top:-13px;left:13px}.cal .n em.mus svg.i{width:11px;height:11px}
   #cancoes .bt.larga{width:100%}
-  .heroi{min-height:560px;margin-inline:-4px}
-  .heroi::before{background:linear-gradient(to top,rgba(18,12,50,.96) 24%,rgba(18,12,50,.5) 52%,transparent 74%)}
-  .heroi h2{font-size:12vw;font-stretch:100%}.heroi h2.longo{font-size:9vw}
+  .dupla-eq i{flex-wrap:wrap;max-width:81px}
   .lin{grid-template-columns:54px auto minmax(0,1fr);gap:14px}.lin .fal{grid-column:3;margin-top:-10px}
   .ano{grid-template-columns:44px 1fr 44px;gap:8px 10px;align-items:center}
   .eq{grid-column:1/-1;grid-row:2}.eq button{font-size:12px;height:74px}.eq .col{height:48px}
@@ -401,6 +404,14 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 .cab-mes{flex-wrap:nowrap;align-items:center}.cab-mes>div{min-width:0}.baixa{flex:none}
 @media(max-width:940px){.baixa{width:54px;height:54px;padding:0;display:grid;place-items:center}.baixa span{display:none}.baixa svg.i{width:26px;height:26px}}
+.chama{margin-bottom:18px;box-shadow:inset 0 0 0 1.5px var(--lampada)}.chama h3{margin-bottom:8px}.chama p{color:#d5cff5;margin-bottom:14px;max-width:60ch}.chama .bt{text-decoration:none}
+.lin.nao{opacity:.55}.lin.nao .e{color:#ffc9a3}
+.quemB{flex:1;min-width:0;display:grid;text-align:left;align-content:center;min-height:60px}.quemB:hover b{color:var(--lampada)}.membro>svg.i{color:var(--mudo)}.membro .papel{color:var(--lampada);font-weight:600}
+.pf{display:flex;gap:16px;align-items:end;margin:14px 0 24px}.pf>div{flex:1;min-width:0}.dica{color:var(--mudo);font-size:14px;margin-top:8px}
+.papeis{display:grid;gap:8px}.papeis button{display:grid;gap:2px;padding:12px 16px;border-radius:12px;background:var(--cabine);box-shadow:inset 0 0 0 1.5px var(--linha)}.papeis small{color:var(--mudo);font-size:14px;line-height:1.35}.papeis button:hover{background:#150f3a}.papeis [aria-pressed=true]{background:var(--painel2);box-shadow:inset 0 0 0 2px var(--lampada)}.papeis [aria-pressed=true] small{color:#d5cff5}
+.unir .par{display:flex;gap:18px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--linha)}.unir .par>div{flex:1;min-width:0;max-width:520px}.unir label{display:block;font-weight:600;margin-bottom:6px}
+dialog .es-so{width:100%;text-align:center;margin-top:8px}dialog .dias button{background:var(--cabine)}
+.gente .chip:disabled{opacity:.4}
 </style>
 </head>
 <body>
@@ -459,13 +470,13 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
       <div class="fader parado" id="fader" role="slider" tabindex="0" aria-label="Volume. Suba até o máximo para entrar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="fenda"><i></i></div><div class="cabo"></div>
       </div>
-      <div class="ab-botoes"><button class="bt p" id="abEntrar">Entrar</button><button class="ab-adm" id="abAdm">Sou administrador</button></div>
+      <div class="ab-botoes"><button class="bt p" id="abEntrar">Entrar</button><button class="ab-adm" id="abAdm">Sou da direção</button></div>
     </div>
   </div>
 </section>
 <div id="veu"></div>
 <div id="puxa" aria-hidden="true"><svg viewBox="0 0 64 62"><use href="#marca"/></svg></div>
-<section id="escolha" hidden aria-label="Escolha a escala"></section>
+<section id="escolha" hidden aria-label="Quem é você"></section>
 
 <!-- ===== SISTEMA ===== -->
 <div id="app">
@@ -473,11 +484,11 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
     <div class="lig"><i></i><span>Conectando…</span></div>
     <button data-act="instalar" class="so-inst" aria-label="Instalar o app"><svg class="i"><use href="#celular"/></svg></button>
     <button data-act="rever" aria-label="Rever a abertura"><svg class="i"><use href="#play"/></svg></button>
-    <button data-act="config" class="eng" aria-label="Configurações do administrador"><svg class="i"><use href="#config"/></svg></button>
-    <div class="eqp" role="group" aria-label="Qual escala ver"></div>
+    <button data-act="config" class="eng" aria-label="Configurações, área da direção"><svg class="i"><use href="#config"/></svg></button>
   </header>
+  <div class="eqp eqp-m" role="group" aria-label="Qual escala ver"></div>
   <aside class="trilho">
-    <div class="id"><svg class="marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg><div>Escala<small>Igreja Adventista Liberdade</small></div><button data-act="config" class="eng" aria-label="Configurações do administrador" title="Configurações"><svg class="i"><use href="#config"/></svg></button></div>
+    <div class="id"><svg class="marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg><div>Escala<small>Igreja Adventista Liberdade</small></div><button data-act="config" class="eng" aria-label="Configurações, área da direção" title="Configurações"><svg class="i"><use href="#config"/></svg></button></div>
     <div class="eqp" role="group" aria-label="Qual escala ver"></div>
     <nav aria-label="Principal">
       <a href="#inicio"><svg class="i"><use href="#casa"/></svg>Início</a>
@@ -488,7 +499,7 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
       <div class="lig"><i></i><span>Conectando…</span></div>
       <button data-act="instalar" class="so-inst"><svg class="i"><use href="#celular"/></svg>Instalar o app</button>
       <button data-act="rever"><svg class="i"><use href="#play"/></svg>Rever a abertura</button>
-      <button data-act="sair" class="so-adm"><svg class="i"><use href="#sair"/></svg>Sair do modo admin</button>
+      <button data-act="sair" class="so-adm"><svg class="i"><use href="#sair"/></svg>Sair da direção</button>
     </div>
   </aside>
   <main>
@@ -510,13 +521,9 @@ dialog .item>div{flex:1;min-width:0}dialog .item b{display:block;font-weight:600
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script>
 // ================== CONFIGURAÇÕES ==================
-// Usuário administrador criado no Firebase (Authentication). A senha fica só lá, nunca aqui.
+// Usuário master criado no Firebase (Authentication). A senha fica só lá, nunca aqui.
+// Os logins dos diretores são criados pelo master dentro do app, em Configurações, Pessoas.
 const ADMIN_EMAIL = "admin@sonoplastia-escala.firebaseapp.com";
-// Usuário da regência: uma senha só para quem rege, usada para escrever as músicas
-const REGENCIA_EMAIL = "regencia@sonoplastia-escala.firebaseapp.com";
-
-// Planilha antiga de fotos: usada só pelo botão "Trazer fotos da planilha antiga" da tela Equipe
-const PLANILHA_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTl1OYbuv6NtiWvmOPRj26QT8Y5RpMQeaFq6B2YzIgV70GnIAxkLeCGJJnFtERO6l0vRsKtk_jGH2Rx/pub?gid=115075574&single=true&output=csv";
 
 const firebaseConfig = {
     apiKey: "AIzaSyAMYMp2Vn9ZI98ypQbi1KyoHWc4J4xrgn4",
@@ -766,33 +773,67 @@ const domingo = s => mais(s, -D(s).getDay()); // a semana começa no domingo
 const agora = new Date();
 // As duas equipes usam as mesmas telas; muda só de onde vêm os dados e as palavras
 const EQ = {
-  som: { nome: 'Sonoplastia', um: 'sonoplasta', varios: 'sonoplastas', coluna: 'SONOPLASTA', caminho: ['escala', 'sonoplastas'], hoje: 'Hoje na mesa de som', prox: 'Próximo na mesa de som', proxs: 'Próximos na mesa de som', livre: 'Mesa livre', eu: 'sonoEu', ic: 'mesa' },
-  reg: { nome: 'Regência', um: 'regente', varios: 'regentes', coluna: 'REGENTE', caminho: ['regencia/escala', 'regencia/pessoas'], hoje: 'Hoje na regência', prox: 'Próximo na regência', proxs: 'Próximos na regência', livre: 'Sem regente', eu: 'regEu', ic: 'nota' }
+  som: { nome: 'Sonoplastia', um: 'sonoplasta', varios: 'sonoplastas', coluna: 'SONOPLASTA', caminho: ['escala', 'sonoplastas'], da: 'da Sonoplastia', hoje: 'Hoje na mesa de som', prox: 'Próximo na mesa de som', proxs: 'Próximos na mesa de som', livre: 'Mesa livre', ic: 'mesa' },
+  reg: { nome: 'Regência', um: 'regente', varios: 'regentes', coluna: 'REGENTE', caminho: ['regencia/escala', 'regencia/pessoas'], da: 'da Regência', hoje: 'Hoje na regência', prox: 'Próximo na regência', proxs: 'Próximos na regência', livre: 'Sem regente', ic: 'nota' }
 };
-const novaEq = k => ({ escala: {}, sono: {}, fotos: {}, pronto: false, falhou: false, negado: false, eu: le(EQ[k].eu), refE: null, refS: null });
+const EQS = ['som', 'reg'], novaEq = () => ({ bruto: {}, escala: {}, antigo: {}, pronto: false, falhou: false, negado: false, refE: null });
 const S = {
-  eq: le('sonoEq') === 'reg' ? 'reg' : 'som', t: { som: novaEq('som'), reg: novaEq('reg') }, mus: {}, musNegado: false, rasc: {}, papel: '',
-  admin: false, pg: '', destino: '',
+  eq: le('sonoEq') === 'reg' ? 'reg' : 'som', t: { som: novaEq(), reg: novaEq() }, mus: {}, musNegado: false, rasc: {},
+  // cadastro único: cada pessoa aparece uma vez só, com as equipes de que participa
+  pessoas: {}, cad: null, cadNegado: false, eu: '', acesso: null, pg: '', destino: '',
   mes: agora.getMonth(), ano: agora.getFullYear(), foco: '',
   rk: 'mes', ini: '', fim: '', solo: '',
   aba: 'um', modo: 'normal', data: hoje(), quem: '', evento: '',
-  fotoNova: '', imp: null, impModo: 'pular',
+  form: null, imp: null, impModo: 'pular',
   rod: { ini: '', fim: '', gente: [], dias: [0, 3, 6], por: 'semana', evento: 'Culto', pular: true }
 };
 { const s = domingo(mais(hoje(), 7)); S.rod.ini = s; S.rod.fim = mais(s, 7 * 12 - 1); }
 
-['escala', 'sono', 'fotos', 'pronto', 'falhou', 'eu'].forEach(c => Object.defineProperty(S, c, { get: () => S.t[S.eq][c], set: v => { S.t[S.eq][c] = v; } }));
+['escala', 'pronto', 'falhou'].forEach(c => Object.defineProperty(S, c, { get: () => S.t[S.eq][c], set: v => { S.t[S.eq][c] = v; } }));
 const tx = () => EQ[S.eq], outra = () => S.eq === 'som' ? 'reg' : 'som';
 
 const lista = (k = S.eq) => Object.entries(S.t[k].escala).filter(([, e]) => e && e.data && e.sonoplasta).map(([id, e]) => ({ id, ...e }))
   .sort((a, b) => a.data.localeCompare(b.data) || (a.evento || '').localeCompare(b.evento || ''));
-const nomes = (k = S.eq) => Object.values(S.t[k].sono).filter(s => s && s.nome).map(s => s.nome).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const gente = () => Object.entries(S.pessoas).filter(([, p]) => p?.nome).map(([id, p]) => ({ id, ...p })).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+const nomes = (k = S.eq) => gente().filter(p => p[k]).map(p => p.nome);
+const junta = L => L.join(', ').replace(/, ([^,]*)$/, ' e $1');
+
+// ================== CADASTRO ÚNICO ==================
+let IND = { nome: new Map(), foto: {}, cor: {} }; // nome normalizado (ou nome antigo) → nome do cadastro
+const canon = n => IND.nome.get(norm(n)) || n;
+const pessoaDe = n => { const c = norm(canon(n)); return gente().find(p => norm(p.nome) === c); };
+const antigos = p => Object.values(p?.antes || {}).filter(Boolean);
+// enquanto o master não confirma a unificação, o app junta sozinho os cadastros antigos: "Jessica" da regência é "Jéssica Aline" da sonoplastia
+function parDe(nome, som) { const n = norm(nome), p = n.split(' '), so = f => { const a = som.filter(f); return a.length === 1 ? a[0] : null; };
+  return so(([, x]) => norm(x.nome) === n) || so(([, x]) => { const y = norm(x.nome).split(' '); return p.length === 1 ? y.includes(p[0]) : y.length === 1 ? p.includes(y[0]) : y[0] === p[0] && y.at(-1) === p.at(-1); }); }
+function unir(pares) { // pares: { idRegência: idSonoplastia ou '' }
+  const som = Object.entries(S.t.som.antigo).filter(([, x]) => x?.nome), out = {}; som.forEach(([id, x]) => out[id] = { nome: x.nome, ...(x.foto ? { foto: x.foto } : {}), som: true });
+  Object.entries(S.t.reg.antigo).forEach(([id, x]) => { if (!x?.nome) return; const a = out[pares[id]]; if (!a) { out[out[id] ? 'r' + id : id] = { nome: x.nome, ...(x.foto ? { foto: x.foto } : {}), reg: true }; return; }
+    a.reg = true; if (/^data:/.test(x.foto || '') || (x.foto && !a.foto)) a.foto = x.foto; if (norm(x.nome) !== norm(a.nome)) a.antes = [x.nome]; });
+  return out;
+}
+function sugerePares() { const som = Object.entries(S.t.som.antigo).filter(([, x]) => x?.nome), usado = {}, P = {}; Object.entries(S.t.reg.antigo).forEach(([id, x]) => { if (!x?.nome) return; const a = parDe(x.nome, som)?.[0] || ''; P[id] = a; if (a) (usado[a] ??= []).push(id); });
+  Object.values(usado).forEach(v => { if (v.length > 1) v.forEach(id => P[id] = ''); }); return P; } // dois candidatos para o mesmo nome: não adivinha
+const unificado = () => !!S.cad && Object.keys(S.cad).length > 0;
+function recompor() {
+  // só monta a lista quando as duas equipes chegaram; antes disso, quem é das duas pareceria ser de uma só
+  S.pessoas = unificado() ? S.cad : EQS.every(k => S.t[k].veio) ? unir(sugerePares()) : {}; const G = gente(); IND = { nome: new Map(), foto: {}, cor: {} };
+  G.forEach(p => antigos(p).forEach(a => IND.nome.set(norm(a), p.nome))); G.forEach((p, i) => { const n = norm(p.nome); IND.nome.set(n, p.nome); IND.cor[n] = CORES[i % CORES.length]; if (/^(data:image\/|https:\/\/)/.test(p.foto || '')) IND.foto[n] = p.foto; });
+  EQS.forEach(k => { const t = S.t[k]; t.escala = Object.fromEntries(Object.entries(t.bruto).map(([id, e]) => [id, e?.sonoplasta ? { ...e, sonoplasta: canon(e.sonoplasta), ...(e.trocaDe ? { trocaDe: canon(e.trocaDe) } : {}) } : e])); });
+  const eu = le('euNome') || le(S.eq === 'reg' ? 'regEu' : 'sonoEu') || le('regEu') || le('sonoEu'); S.eu = G.length ? pessoaDe(eu)?.nome || '' : eu;
+}
+// ---- quem pode o quê. As regras do Firebase conferem de novo; aqui só mostra ou esconde
+const master = () => !!S.acesso?.master, pode = (k = S.eq) => master() || !!S.acesso?.[k], direcao = () => master() || EQS.some(k => S.acesso?.[k]);
+const minhasEq = () => { const p = S.eu && pessoaDe(S.eu), v = master() || !p ? EQS : EQS.filter(k => p[k] || p['d' + k] || S.acesso?.[k]); return v.length ? v : EQS; };
+// ---- uma pessoa não fica nas duas equipes no mesmo dia
+const naOutra = (nome, data, k = S.eq) => lista(k === 'som' ? 'reg' : 'som').some(e => e.data === data && norm(e.sonoplasta) === norm(nome));
+const conflitos = () => { const R = new Set(lista('reg').map(e => e.data + '|' + norm(e.sonoplasta))), v = {}; lista('som').forEach(e => { if (e.data >= hoje() && R.has(e.data + '|' + norm(e.sonoplasta))) v[e.data + '|' + e.sonoplasta] = { data: e.data, nome: e.sonoplasta }; }); return Object.values(v); };
 
 // cada pessoa tem sempre a mesma cor
 const CORES = ['#A79BFF', '#FFB44A', '#5BE0AE', '#FF9AA8', '#6CC8FF', '#F2D45C', '#E79BFF', '#9BD86B', '#FF9E6B', '#8FB4FF'];
-const cor = (n, k = S.eq) => { const t = nomes(k).map(norm), i = t.indexOf(norm(n)); if (i >= 0) return CORES[i % CORES.length]; let h = 0; for (const c of norm(n)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return CORES[h % CORES.length]; };
+const cor = n => { const c = IND.cor[norm(n)]; if (c) return c; let h = 0; for (const x of norm(n)) h = (h * 31 + x.charCodeAt(0)) >>> 0; return CORES[h % CORES.length]; };
 const iniciais = n => String(n || '?').trim().split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase();
-const av = (n, k = S.eq) => { const u = S.t[k].fotos[norm(n)]; return `<span class="av" style="--c:${cor(n, k)}" aria-hidden="true">${esc(iniciais(n))}${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span>`; };
+const av = n => { const u = IND.foto[norm(n)]; return `<span class="av" style="--c:${cor(n)}" aria-hidden="true">${esc(iniciais(n))}${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span>`; };
 document.addEventListener('error', e => { if (e.target.matches?.('.av img')) e.target.remove(); }, true); // foto quebrada: ficam as iniciais
 
 // ================== AVISOS E DIÁLOGO ==================
@@ -802,7 +843,7 @@ function toast(msg, desfazer) {
   if (desfazer) { const b = document.createElement('button'); b.textContent = 'Desfazer'; b.onclick = () => { t.classList.remove('v'); desfazer(); }; t.append(b); }
   t.classList.add('v'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('v'), desfazer ? 8000 : 4000);
 }
-const erro = e => /permission.denied/i.test(e?.code + ' ' + e?.message) ? toast('O Firebase recusou. Saia do modo administrador e entre de novo.') : toast('Não foi salvo: ' + (e?.message || 'verifique a internet') + '. Tente de novo.');
+const erro = e => /permission.denied/i.test(e?.code + ' ' + e?.message) ? toast('O Firebase recusou. Entre de novo na engrenagem. Se continuar, falta publicar as regras novas.') : toast('Não foi salvo: ' + (e?.message || 'verifique a internet') + '. Tente de novo.');
 const dlg = $('#dlg');
 function abrir(html) { dlg.innerHTML = `<button class="bt q x" data-act="fechar" aria-label="Fechar">${ico('x')}</button>${html}`; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -871,7 +912,7 @@ async function conferirVersao(ja) {
 // só recarrega quando ninguém está no meio de algo; senão espera a pessoa trocar de tela ou sair do app
 function atualizar() {
   const f = document.activeElement, digitando = f && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName);
-  if (!nova || !$('#abertura').hidden || dlg.open || !$('#escolha').hidden || Object.keys(S.rasc).length || digitando || salvando || gerando || S.imp || S.fotoNova || S.quem || S.evento || S.rod.gente.length) return;
+  if (!nova || !$('#abertura').hidden || dlg.open || !$('#escolha').hidden || Object.keys(S.rasc).length || digitando || salvando || gerando || S.imp || S.form || S.quem || S.evento || S.rod.gente.length) return;
   sess('sonoTentou', nova); sess('sonoAtualizou', JSON.stringify([S.mes, S.ano])); location.reload();
 }
 document.addEventListener('visibilitychange', () => {
@@ -883,34 +924,40 @@ addEventListener('online', () => conferirVersao(true)); addEventListener('hashch
 try { const a = JSON.parse(sess('sonoAtualizou') || 'null'); if (a) { sess('sonoAtualizou', null); [S.mes, S.ano] = a; setTimeout(() => toast('App atualizado'), 700); } } catch {}
 
 // guarda a última escala para abrir sem internet
-let gT; const guardaDados = () => { clearTimeout(gT); gT = setTimeout(() => guarda('sonoDados', JSON.stringify({ som: [S.t.som.escala, S.t.som.sono], reg: [S.t.reg.escala, S.t.reg.sono], m: S.mus })), 400); };
-function lerPessoas(v, t) { t.sono = v || {}; t.fotos = {}; Object.values(t.sono).forEach(p => { if (p?.nome && /^(data:image\/|https:\/\/)/.test(p.foto || '')) t.fotos[norm(p.nome)] = p.foto; }); }
-try { const d = JSON.parse(le('sonoDados') || 'null'); if (d) { if (d.e) d.som = [d.e, d.s]; ['som', 'reg'].forEach(k => { if (d[k]) { S.t[k].escala = d[k][0] || {}; lerPessoas(d[k][1], S.t[k]); S.t[k].pronto = k === 'som' || Object.keys(S.t[k].escala).length > 0; } }); S.mus = d.m || {}; } } catch {}
+let gT; const guardaDados = () => { clearTimeout(gT); gT = setTimeout(() => guarda('sonoDados', JSON.stringify({ v: 2, e: [S.t.som.bruto, S.t.reg.bruto], a: unificado() ? 0 : [S.t.som.antigo, S.t.reg.antigo], p: S.cad, m: S.mus })), 400); };
+try { const d = JSON.parse(le('sonoDados') || 'null'); if (d) { if (d.v !== 2) { const o = { ...d }; d.e = [o.som?.[0], o.reg?.[0]]; d.a = [o.som?.[1], o.reg?.[1]]; }
+  EQS.forEach((k, i) => { const t = S.t[k]; t.bruto = d.e?.[i] || {}; t.antigo = d.a?.[i] || {}; t.veio = !!d.a?.[0] && !!d.a?.[1]; t.pronto = Object.keys(t.bruto).length > 0; }); S.cad = d.p || null; S.mus = d.m || {}; } } catch {}
+recompor();
 
 // ================== FIREBASE ==================
-let refE, refS, refM, auth, banco;
+let refE, refP, refM, auth, banco, refAc = null;
 function conectar() {
   try {
     firebase.initializeApp(firebaseConfig);
-    const db = banco = firebase.database(); refM = db.ref('musicas');
-    ['som', 'reg'].forEach(k => { S.t[k].refE = db.ref(EQ[k].caminho[0]); S.t[k].refS = db.ref(EQ[k].caminho[1]); }); ({ refE, refS } = S.t[S.eq]);
+    const db = banco = firebase.database(); refM = db.ref('musicas'); refP = db.ref('pessoas');
+    EQS.forEach(k => S.t[k].refE = db.ref(EQ[k].caminho[0])); ({ refE } = S.t[S.eq]);
+    const chegou = () => { recompor(); guardaDados(); pintar(); };
     db.ref('.info/connected').on('value', s => { const on = s.val() === true; document.body.classList.toggle('on', on); $$('.lig span').forEach(x => x.textContent = on ? 'Sincronizado' : 'Sem conexão'); });
     ['som', 'reg'].forEach(k => { const t = S.t[k], falha = e => { t.falhou = true; t.negado = /permission/i.test(e?.code + ' ' + e?.message); if (t.negado) t.pronto = false; console.warn(EQ[k].nome, e?.message); pintar(); };
-      t.refE.on('value', s => { t.escala = s.val() || {}; t.pronto = true; t.falhou = t.negado = false; guardaDados(); pintar(); }, falha);
-      t.refS.on('value', s => { lerPessoas(s.val(), t); guardaDados(); pintar(); }, falha); });
+      t.refE.on('value', s => { t.bruto = s.val() || {}; t.pronto = true; t.falhou = t.negado = false; chegou(); }, falha); });
+    // cadastros antigos, separados por equipe: só servem até o master unificar
+    let leu = false; const antigosDe = () => { if (leu) return; leu = true; EQS.forEach(k => db.ref(EQ[k].caminho[1]).on('value', s => { S.t[k].antigo = s.val() || {}; S.t[k].veio = true; chegou(); }, () => { S.t[k].veio = true; chegou(); })); };
+    refP.on('value', s => { S.cad = s.val() || {}; S.cadNegado = false; if (!unificado()) antigosDe(); chegou(); }, () => { S.cad = null; S.cadNegado = true; antigosDe(); chegou(); });
     refM.on('value', s => { S.mus = s.val() || {}; S.musNegado = false; guardaDados(); pintar(); }, () => { S.musNegado = true; pintar(); });
   } catch (e) { S.t.som.falhou = S.t.reg.falhou = true; $$('.lig span').forEach(x => x.textContent = 'Sem conexão'); console.error(e); }
   try {
     auth = firebase.auth();
-    auth.onAuthStateChanged(u => { const antes = S.papel; S.papel = u?.email === ADMIN_EMAIL ? 'admin' : ''; S.admin = S.papel === 'admin'; if (S.papel === antes) return;
-      if (S.admin && S.destino && dlg.open && $('#fL')) { dlg.close(); irDestino(); }
-      if (!S.admin && SO_ADMIN.includes(S.pg)) location.hash = 'inicio';
-      pintar(); });
+    auth.onAuthStateChanged(u => { refAc?.off(); refAc = null; if (!u) return mudaAcesso(null); if (u.email === ADMIN_EMAIL) return mudaAcesso({ master: true });
+      refAc = banco.ref('acessos/' + u.uid); refAc.on('value', s => { const a = s.val(); if (a) mudaAcesso(a); else { mudaAcesso(null); auth.signOut(); if ($('#eL')) { $('#eL').textContent = 'Este acesso foi retirado. Fale com o master.'; $('#bL').disabled = false; $('#bL').textContent = 'Entrar'; } } }, () => mudaAcesso(null)); }); // o master pode tirar o acesso a qualquer momento
   } catch (e) { auth = null; console.error(e); }
   setTimeout(() => { Object.values(S.t).forEach(t => { if (!t.pronto) t.falhou = true; }); pintar(); }, 9000);
 }
+function mudaAcesso(a) { const antes = JSON.stringify(S.acesso); S.acesso = a; if (JSON.stringify(a) === antes) return;
+  if (direcao() && dlg.open && $('#fL')) { dlg.close(); if (S.destino) irDestino(); toast('Acesso liberado'); }
+  if (!direcao() && DIRECAO.includes(S.pg)) location.hash = 'inicio';
+  pintar(); }
 const semBanco = () => { if (refE) return false; toast('Sem conexão com o banco de dados. Verifique a internet e recarregue.'); return true; };
-const espera = () => S.t[S.eq].negado ? 'Esta área ainda não foi liberada. O administrador precisa publicar as regras novas no Firebase.' : S.falhou && !S.pronto ? 'Não foi possível carregar a escala. Verifique a internet e recarregue a página.' : 'Carregando a escala…';
+const espera = () => S.t[S.eq].negado ? 'Esta área ainda não foi liberada. O master precisa publicar as regras novas no Firebase.' : S.falhou && !S.pronto ? 'Não foi possível carregar a escala. Verifique a internet e recarregue a página.' : 'Carregando a escala…';
 function gravar(itens) { // [{data, sonoplasta, evento}] → chaves criadas
   const up = {}; itens.forEach(i => { up[refE.push().key] = { ...i, timestamp: new Date().toISOString() }; });
   return refE.update(up).then(() => Object.keys(up));
@@ -918,11 +965,6 @@ function gravar(itens) { // [{data, sonoplasta, evento}] → chaves criadas
 const apagar = ks => refE.update(Object.fromEntries(ks.map(k => [k, null]))).then(() => toast('Desfeito'), erro);
 
 // ================== FOTOS ==================
-function urlFoto(u) {
-  u = String(u || '').trim(); const m = u.match(/drive\.google\.com\/file\/d\/([^\/?]+)/) || u.match(/drive\.google\.com\/(?:open|uc)\?.*id=([^&]+)/);
-  if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w400`;
-  return /^https?:\/\//i.test(u) ? u : '';
-}
 function csv(t) {
   const R = []; let r = [], c = '', q = false;
   for (let i = 0; i < t.length; i++) { const x = t[i];
@@ -930,18 +972,7 @@ function csv(t) {
     else if (x === '"') q = true; else if (x === ',') { r.push(c); c = ''; } else if (x === '\n') { r.push(c); R.push(r); r = []; c = ''; } else if (x !== '\r') c += x; }
   if (c || r.length) { r.push(c); R.push(r); } return R;
 }
-// Uso único: traz as fotos da planilha antiga para dentro do site
-async function trazerFotos() {
-  if (semBanco()) return; toast('Buscando as fotos da planilha…');
-  const t = await fetch(PLANILHA_CSV).then(r => r.ok ? r.text() : Promise.reject(Error('planilha indisponível'))), R = csv(t), h = (R[0] || []).map(norm), a = h.findIndex(x => x.includes('nome')), b = h.findIndex(x => x.includes('foto'));
-  if (a < 0 || b < 0) throw Error('a planilha não tem as colunas NOME e FOTO');
-  const mapa = {}; R.slice(1).forEach(r => { const u = urlFoto(r[b]); if (norm(r[a]) && u) mapa[norm(r[a])] = u; }); const up = {};
-  for (const [id, p] of Object.entries(S.sono)) { const u = p?.nome && !p.foto && mapa[norm(p.nome)]; if (u) up[id + '/foto'] = await copiarFoto(u).catch(() => u); } // se o Google não deixar copiar, guarda o link
-  const n = Object.keys(up).length; if (!n) return toast('Nenhuma foto nova na planilha para quem está sem foto');
-  await refS.update(up); toast(`${pl(n, 'foto trazida', 'fotos trazidas')} para o site`);
-}
 const LADO = 360;
-const copiarFoto = u => new Promise((ok, no) => { const i = new Image(), t = setTimeout(() => no(Error('tempo')), 8000); i.crossOrigin = 'anonymous'; i.onerror = no; i.onload = () => { clearTimeout(t); try { const c = document.createElement('canvas'), k = Math.max(LADO / i.width, LADO / i.height); c.width = c.height = LADO; c.getContext('2d').drawImage(i, (LADO - i.width * k) / 2, (LADO - i.height * k) / 2, i.width * k, i.height * k); ok(c.toDataURL('image/jpeg', .82)); } catch (e) { no(e); } }; i.src = u; });
 
 // Escolher e enquadrar a foto. Devolve um JPEG quadrado e leve, que fica no próprio banco.
 let fotoPara = null;
@@ -950,6 +981,7 @@ async function recortar(f) {
   const url = URL.createObjectURL(f), im = new Image(); im.src = url;
   try { await im.decode(); } catch { URL.revokeObjectURL(url); return toast('Não consegui abrir essa imagem. Use uma foto JPG ou PNG.'); }
   abrir(`<h3>Enquadre a foto</h3><p class="sub">Arraste para posicionar e use a barra para aproximar.</p><canvas id="rc" width="${LADO}" height="${LADO}" tabindex="0" aria-label="Prévia da foto. Use as setas para mover"></canvas><label class="sr" for="rz">Aproximar</label><input type="range" id="rz" min="1" max="4" step="0.01" value="1"><div class="rod"><button class="bt" data-act="fechar">Cancelar</button><button class="bt p" id="rOk">Usar esta foto</button></div>`);
+  let usou = false; dlg.addEventListener('close', () => { if (!usou && S.form) formPessoa(); }, { once: true }); // cancelou no meio do cadastro: volta para ele
   const c = $('#rc'), g = c.getContext('2d'), base = Math.max(LADO / im.naturalWidth, LADO / im.naturalHeight); let z = 1, x = 0, y = 0;
   const pinta = () => { const w = im.naturalWidth * base * z, h = im.naturalHeight * base * z, mx = (w - LADO) / 2, my = (h - LADO) / 2; x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); g.fillStyle = '#fff'; g.fillRect(0, 0, LADO, LADO); g.imageSmoothingQuality = 'high'; g.drawImage(im, (LADO - w) / 2 + x, (LADO - h) / 2 + y, w, h); };
   if (im.naturalHeight > im.naturalWidth) y = (im.naturalHeight * base - LADO) * .2; pinta(); // retrato: começa mais perto do rosto
@@ -959,102 +991,111 @@ async function recortar(f) {
   c.onwheel = e => { e.preventDefault(); zoom(z * (e.deltaY < 0 ? 1.08 : .93)); }; $('#rz').oninput = e => zoom(+e.target.value);
   c.onkeydown = e => { const d = { ArrowLeft: [12, 0], ArrowRight: [-12, 0], ArrowUp: [0, 12], ArrowDown: [0, -12] }[e.key]; if (d) { e.preventDefault(); x += d[0]; y += d[1]; pinta(); } };
   dlg.addEventListener('close', () => URL.revokeObjectURL(url), { once: true });
-  $('#rOk').onclick = () => { const d = c.toDataURL('image/jpeg', .82), fn = fotoPara; dlg.close(); fn?.(d); };
+  $('#rOk').onclick = () => { const d = c.toDataURL('image/jpeg', .82), fn = fotoPara; usou = true; dlg.close(); fn?.(d); };
 }
+const podeFoto = p => master() || EQS.some(k => p?.[k] && S.acesso?.[k]);
 function fotoPessoa(id) {
-  const p = S.sono[id]; if (!p) return; const salvar = (foto, msg) => { const antes = p.foto || null; refS.child(id).update({ foto }).then(() => toast(msg, () => refS.child(id).update({ foto: antes }).catch(erro)), erro); };
+  const p = S.pessoas[id]; if (!p || !podeFoto(p)) return; const ref = refP.child(id).child('foto'), salvar = (foto, msg) => { const antes = p.foto || null; ref.set(foto).then(() => toast(msg, () => ref.set(antes).catch(erro)), erro); };
   const trocar = () => escolherFoto(d => semBanco() || salvar(d, `Foto de ${p.nome} salva`)); if (!p.foto) return trocar();
-  abrir(`<h3>Foto de ${esc(p.nome)}</h3><div class="fotona">${av(p.nome)}</div><div class="rod"><button class="bt perigo" id="fT">Tirar foto</button><button class="bt p" id="fN2">Escolher outra</button></div>`);
-  $('#fN2').onclick = () => { dlg.close(); trocar(); }; $('#fT').textContent = 'Remover foto'; $('#fT').onclick = () => { dlg.close(); salvar(null, `Foto de ${p.nome} removida`); };
+  abrir(`<h3>Foto de ${esc(p.nome)}</h3><div class="fotona">${av(p.nome)}</div><div class="rod"><button class="bt perigo" id="fT">Remover foto</button><button class="bt p" id="fN2">Escolher outra</button></div>`);
+  $('#fN2').onclick = () => { dlg.close(); trocar(); }; $('#fT').onclick = () => { dlg.close(); salvar(null, `Foto de ${p.nome} removida`); };
 }
 
 // ================== NAVEGAÇÃO ==================
 const TELAS = { inicio: tInicio, escala: tEscala, ranking: tRanking, config: tConfig, montar: tMontar, equipe: tEquipe };
-const SO_ADMIN = ['config', 'montar', 'equipe'];
+const DIRECAO = ['config', 'montar', 'equipe'];
 function rota() {
   let p = location.hash.slice(1); if (!TELAS[p]) p = 'inicio';
-  if (SO_ADMIN.includes(p) && !S.admin) { S.destino = p; history.replaceState(null, '', '#' + (S.pg || 'inicio')); if (!S.pg) mostrar('inicio'); login(); return; }
+  if (DIRECAO.includes(p) && !direcao()) { S.destino = p; history.replaceState(null, '', '#' + (S.pg || 'inicio')); if (!S.pg) mostrar('inicio'); login(); return; }
   if (p !== S.pg) mostrar(p);
 }
 function animar(fn) { document.startViewTransition && !CALMO && $('#abertura').hidden ? document.startViewTransition(fn) : fn(); }
 function mostrar(p) {
   const troca = () => {
     S.pg = p; $$('.pg').forEach(x => x.classList.toggle('at', x.id === 'pg-' + p));
-    $$('nav a').forEach(a => a.hash === '#' + p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); $$('.eng').forEach(b => b.setAttribute('aria-pressed', SO_ADMIN.includes(p)));
+    $$('nav a').forEach(a => a.hash === '#' + p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); $$('.eng').forEach(b => b.setAttribute('aria-pressed', DIRECAO.includes(p)));
     scrollTo(0, 0); TELAS[p](true); cenaNoPainel();
   };
   S.pg ? animar(troca) : troca();
 }
-function pintar() { if (passoNome) pintaNomes(); uiAdmin(); if (S.pg) TELAS[S.pg](false); if (S.dia && dlg.open) { const y = dlg.scrollTop; verDia(S.dia); dlg.scrollTop = y; } }
-function uiAdmin() { $$('.so-adm').forEach(b => b.hidden = !S.admin); $$('.eng').forEach(b => b.classList.toggle('liga', S.admin)); }
-function cenaNoPainel() { if (!$('#abertura').hidden) return; if (S.pg === 'inicio') { Cena.montar($('#heroi'), 'heroi'); Cena.entrar = 0; Cena.alvo = 1; if (CALMO) Cena.amp = 1; Cena.ligar(); } else Cena.desligar(); }
+function pintar() { if (passoNome) pintaNomes(); ajustaEquipe(); uiAdmin(); if (S.pg) TELAS[S.pg](false); if (S.dia && dlg.open) { const y = dlg.scrollTop; verDia(S.dia); dlg.scrollTop = y; } }
+function uiAdmin() { $$('.so-adm').forEach(b => b.hidden = !direcao()); $$('.eng').forEach(b => b.classList.toggle('liga', direcao())); }
+const CELULAR = matchMedia('(max-width: 940px)'); CELULAR.addEventListener?.('change', () => cenaNoPainel()); // no celular o Início começa pelos nomes, sem a igreja
+function cenaNoPainel() { if (!$('#abertura').hidden) return; if (S.pg === 'inicio' && !CELULAR.matches) { Cena.montar($('#heroi'), 'heroi'); Cena.entrar = 0; Cena.alvo = 1; if (CALMO) Cena.amp = 1; Cena.ligar(); } else Cena.desligar(); }
 const irDestino = () => { const d = S.destino || 'config'; S.destino = ''; location.hash === '#' + d ? rota() : location.hash = d; };
 function tConfig() {
-  $('#pg-config').innerHTML = `<div class="cab"><div><h2>Configurações</h2><p>Você está cuidando da ${tx().nome}. Para cuidar da outra equipe, troque no alto da tela.</p></div></div>
-  <div class="es-op"><a href="#montar">${ico('montar')}<b>Montar escala</b><span>Uma pessoa por vez, rodízio ou planilha</span></a><a href="#equipe">${ico('gente')}<b>Equipe</b><span>Cadastrar pessoas, trocar fotos e remover</span></a></div>
-  <button class="bt" style="margin-top:22px" data-act="sair">${ico('sair')}Sair do modo administrador</button>`;
+  const C = conflitos(), d = EQS.filter(k => pode(k)).map(k => EQ[k].nome);
+  $('#pg-config').innerHTML = `<div class="cab"><div><h2>Configurações</h2><p>${master() ? 'Você entrou como master e pode mudar tudo.' : `Você dirige ${d.length > 1 ? 'a Sonoplastia e a Regência' : 'a ' + d[0]}. Também pode escrever e mudar as músicas de qualquer dia, tocando no dia na Escala.`}</p></div></div>
+  ${master() && !unificado() ? `<div class="painel chama"><h3>Falta unificar o cadastro</h3><p>${S.cadNegado ? 'Antes, publique as regras novas no Firebase. Depois volte aqui.' : 'Junte quem está na sonoplastia e na regência em um cadastro só. Leva um minuto.'}</p>${S.cadNegado ? '' : '<a class="bt p" href="#equipe">Unificar agora</a>'}</div>` : ''}
+  ${C.length ? `<div class="painel chama"><h3>${pl(C.length, 'conflito de agenda', 'conflitos de agenda')}</h3><p>${C.length > 1 ? 'Estas pessoas estão' : 'Esta pessoa está'} nas duas equipes no mesmo dia. Toque para trocar.</p>${C.slice(0, 8).map(c => `<button class="lin" data-act="dia" data-d="${c.data}" style="grid-template-columns:62px auto minmax(0,1fr)"><div class="dt">${p2(D(c.data).getDate())}<small>${DIA[D(c.data).getDay()]}, ${MES[D(c.data).getMonth()].slice(0, 3).toLowerCase()}</small></div>${av(c.nome)}<b>${esc(c.nome)}</b></button>`).join('')}${C.length > 8 ? `<p class="vazio">E mais ${C.length - 8}.</p>` : ''}</div>` : ''}
+  <div class="es-op"><a href="#montar">${ico('montar')}<b>Montar escala</b><span>Uma pessoa por vez, rodízio ou planilha</span></a><a href="#equipe">${ico('gente')}<b>${master() ? 'Pessoas' : 'Fotos da equipe'}</b><span>${master() ? 'Cadastrar, definir equipes e dar acesso aos diretores' : 'Trocar a foto de quem é da sua equipe'}</span></a></div>
+  <button class="bt" style="margin-top:22px" data-act="sair">${ico('sair')}Sair</button>`;
 }
-function login() {
-  abrir(`<h3>Área do administrador</h3><p class="sub">Para montar a escala, trocar pessoas e cadastrar a equipe.</p>
-  <form id="fL"><label class="c" for="senha">Senha</label><input type="password" id="senha" autocomplete="current-password"><p class="erro" id="eL" role="alert"></p><div class="rod"><button class="bt p" id="bL">Entrar como administrador</button></div></form>`);
-  $('#senha').focus();
+// cada diretor tem o próprio login. O e-mail é montado pelo app: a pessoa só digita a senha
+const emailDe = (id, n) => `p-${id}-${n}@${ADMIN_EMAIL.split('@')[1]}`.toLowerCase();
+function login(comoMaster) {
+  const p = S.eu && pessoaDe(S.eu), seu = !comoMaster && p?.acesso;
+  abrir(`<h3>Área da direção</h3><p class="sub">${seu ? `${esc(p.nome)}, digite a sua senha.` : 'Digite a senha do master.'}</p>
+  <form id="fL"><input type="text" class="sr" autocomplete="username" tabindex="-1" aria-hidden="true" value="${esc(seu ? p.nome : 'master')}"><label class="c" for="senha">Senha</label><input type="password" id="senha" autocomplete="current-password"><p class="erro" id="eL" role="alert"></p><div class="rod"><button class="bt p" id="bL">Entrar</button></div></form>
+  ${seu ? '<button class="es-so" id="lM">Entrar com a senha do master</button>' : `<p class="vazio" style="padding-bottom:0">É diretor? ${S.eu ? 'Peça ao master para liberar o seu acesso.' : 'Escolha primeiro o seu nome em Minha escala.'}</p>`}`);
+  $('#senha').focus(); if ($('#lM')) $('#lM').onclick = () => login(true);
   $('#fL').onsubmit = async e => { e.preventDefault(); const f = $('#fL'), bt = $('#bL');
     if (!auth) { $('#eL').textContent = 'Sem conexão com o login. Verifique a internet e recarregue.'; return; }
     if (!$('#senha').value) { $('#eL').textContent = 'Digite a senha.'; return; }
     bt.disabled = true; bt.textContent = 'Entrando…'; $('#eL').textContent = '';
-    try { await entrar(ADMIN_EMAIL, $('#senha').value, 'SESSION'); S.papel = 'admin'; S.admin = true; uiAdmin(); if (dlg.open) { dlg.close(); irDestino(); } toast('Modo administrador ligado'); }
-    catch (x) { if (!f.isConnected) return; bt.disabled = false; bt.textContent = 'Entrar como administrador'; $('#eL').textContent = erroLogin(x, 'administrador', 2);
+    try { await (seu ? entrar(emailDe(p.id, p.acesso), $('#senha').value, p.master ? 'SESSION' : 'LOCAL') : entrar(ADMIN_EMAIL, $('#senha').value, 'SESSION')); } // quem fecha a janela é mudaAcesso, quando as permissões chegam
+    catch (x) { if (!f.isConnected) return; bt.disabled = false; bt.textContent = 'Entrar'; $('#eL').textContent = erroLogin(x, seu ? 'do diretor' : 'master');
       f.classList.remove('treme'); void f.offsetWidth; f.classList.add('treme'); $('#senha').select(); } };
 }
-// o administrador sai ao fechar o app
+// o master sai ao fechar o app; o diretor continua ligado no próprio celular
 const entrar = async (email, senha, onde) => { await auth.setPersistence(firebase.auth.Auth.Persistence[onde]); return auth.signInWithEmailAndPassword(email, senha); };
-function erroLogin(x, quem, passo) { const c = x.code || '';
-  return /operation-not-allowed|configuration-not-found/.test(c) ? 'O login por senha ainda não foi ativado no Firebase. Siga o passo 1 do guia.' : /user-not-found/.test(c) ? `O usuário ${quem} ainda não foi criado no Firebase. Siga o passo ${passo} do guia.` : /too-many/.test(c) ? 'Muitas tentativas. Espere alguns minutos.' : /network/.test(c) ? 'Sem internet. Verifique a conexão e tente de novo.' : /wrong-password|invalid-(login-)?credential|INVALID_LOGIN/.test(c + x.message) ? 'Senha incorreta. Confira e digite de novo.' : 'Não foi possível entrar (' + (c || 'erro desconhecido') + ').'; }
+function erroLogin(x, quem) { const c = x.code || '';
+  return /operation-not-allowed|configuration-not-found/.test(c) ? 'O login por senha ainda não foi ativado no Firebase. Siga o passo 1 do guia.' : /user-not-found/.test(c) ? `O login ${quem} não existe no Firebase.` : /too-many/.test(c) ? 'Muitas tentativas. Espere alguns minutos.' : /network/.test(c) ? 'Sem internet. Verifique a conexão e tente de novo.' : /wrong-password|invalid-(login-)?credential|INVALID_LOGIN/.test(c + x.message) ? 'Senha incorreta. Confira e digite de novo.' : 'Não foi possível entrar (' + (c || 'erro desconhecido') + ').'; }
 
 // ================== EQUIPES (SONOPLASTIA E REGÊNCIA) ==================
-const uiEquipe = () => { document.body.dataset.eq = S.eq; $$('.eqp').forEach(e => { e.innerHTML = ['som', 'reg'].map(k => `<button data-act="eq" data-k="${k}" aria-pressed="${S.eq === k}">${ico(EQ[k].ic)}${EQ[k].nome}</button>`).join(''); }); };
+const uiEquipe = () => { const V = minhasEq(); document.body.dataset.eq = S.eq; $$('.eqp').forEach(e => { e.hidden = V.length < 2; e.innerHTML = V.map(k => `<button data-act="eq" data-k="${k}" aria-pressed="${S.eq === k}">${ico(EQ[k].ic)}${EQ[k].nome}</button>`).join(''); }); };
+function poeEquipe(k) { S.eq = k; ({ refE } = S.t[k]); S.solo = S.quem = S.evento = ''; S.imp = null; S.rod.gente = []; }
+function ajustaEquipe() { const V = minhasEq(); if (!V.includes(S.eq)) poeEquipe(V[0]); uiEquipe(); } // quem é de uma equipe só não vê a outra
 function mudarEquipe(k) {
   if (!EQ[k] || salvando || gerando) return; guarda('sonoEq', k); if (k === S.eq) return uiEquipe();
   $('#toast').classList.remove('v'); if (dlg.open) dlg.close(); // o "Desfazer" pertence à equipe anterior
-  const troca = () => { S.eq = k; ({ refE, refS } = S.t[k]); S.solo = S.quem = S.evento = S.fotoNova = ''; S.imp = null; S.rod.gente = []; if ($('#novo')) $('#novo').value = ''; uiEquipe(); if (S.pg) TELAS[S.pg](true); };
-  animar(troca);
+  animar(() => { poeEquipe(k); uiEquipe(); if (S.pg) TELAS[S.pg](true); });
 }
-// entrada: qual escala a pessoa quer ver e, em seguida, quem ela é (o aparelho lembra)
+// entrada: a pessoa toca no próprio nome e cai na escala em que está cadastrada (o aparelho lembra)
 let depoisEscolha = null, passoNome = null;
-const semNome = k => 'semNome-' + k, marca = '<svg class="p-marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg>';
-function fimEscolha() { passoNome = null; $('#escolha').hidden = true; $('#app').inert = false; if (S.pg) TELAS[S.pg](false); const f = depoisEscolha; depoisEscolha = null; f?.(); }
-function abrirEscolha() { const el = $('#escolha'); el.hidden = false; el.scrollTop = 0; $('#app').inert = true; return el; }
-function escolher(fn) {
-  depoisEscolha = fn; if (!le('sonoEq')) return passoEquipe(); if (!S.eu && !le(semNome(S.eq))) return pedirNome(true); fimEscolha();
-}
-function passoEquipe() {
-  passoNome = null; const el = abrirEscolha();
-  el.innerHTML = `<div class="es-cx">${marca}<h2>Qual escala você quer ver?</h2><div class="es-op"><button data-eq="som">${ico('mesa')}<b>Sonoplastia</b><span>Quem está na mesa de som e as músicas do dia</span></button><button data-eq="reg">${ico('nota')}<b>Regência</b><span>Quem rege e a lista de músicas para escrever</span></button></div><p>Você pode trocar quando quiser, no alto da tela.</p></div>`;
-  el.querySelectorAll('[data-eq]').forEach(b => b.onclick = () => { mudarEquipe(b.dataset.eq); pedirNome(true, b.dataset.eq); });
-}
-function pedirNome(entrada, k = S.eq) { passoNome = { k, entrada, nome: nomes(k).find(n => norm(n) === norm(S.t[k].eu || '')) || '' }; abrirEscolha(); pintaNomes(); }
+const marca = '<svg class="p-marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg>';
+function fimEscolha() { passoNome = null; $('#escolha').hidden = true; $('#app').inert = false; ajustaEquipe(); if (S.pg) TELAS[S.pg](true); const f = depoisEscolha; depoisEscolha = null; f?.(); }
+function escolher(fn) { depoisEscolha = fn; !S.eu && !le('semNome') ? pedirNome(true) : fimEscolha(); }
+function pedirNome(entrada) { passoNome = { entrada, nome: S.eu }; const el = $('#escolha'); el.hidden = false; el.scrollTop = 0; $('#app').inert = true; pintaNomes(); }
 function pintaNomes() {
-  const P = passoNome, el = $('#escolha'), N = nomes(P.k), t = S.t[P.k], y = el.scrollTop, foco = el.contains(document.activeElement) ? document.activeElement.dataset.nome : '';
-  el.innerHTML = `<div class="es-cx es-quem"><button class="volta" id="qVolta">${ico('esq')}Voltar</button><h2>Quem é você?</h2><p>Toque na sua foto e depois em Avançar.</p>
-    ${N.length ? `<div class="es-gente">${N.map(n => `<button data-nome="${esc(n)}" aria-pressed="${n === P.nome}">${av(n, P.k)}<b>${esc(n)}</b></button>`).join('')}</div>` : `<p class="es-vazio">${t.negado ? 'Esta área ainda não foi liberada no Firebase.' : t.pronto ? 'A equipe ainda não foi cadastrada.' : t.falhou ? 'Sem conexão. Verifique a internet.' : 'Carregando a equipe…'}</p>`}
+  const P = passoNome, el = $('#escolha'), N = gente().map(p => p.nome), y = el.scrollTop, foco = el.contains(document.activeElement) ? document.activeElement.dataset.nome : '', T = Object.values(S.t); if (P.nome && !N.includes(P.nome)) P.nome = '';
+  el.innerHTML = `<div class="es-cx es-quem">${P.entrada ? marca : `<button class="volta" id="qVolta">${ico('esq')}Voltar</button>`}<h2>Quem é você?</h2><p>Toque na sua foto e depois em Avançar.</p>
+    ${N.length ? `<div class="es-gente">${N.map(n => `<button data-nome="${esc(n)}" aria-pressed="${n === P.nome}">${av(n)}<b>${esc(n)}</b></button>`).join('')}</div>` : `<p class="es-vazio">${T.every(t => t.falhou) ? 'Sem conexão. Verifique a internet.' : T.every(t => t.pronto) ? 'Ninguém foi cadastrado ainda.' : 'Carregando os nomes…'}</p>`}
     <div class="es-pe"><button class="bt p" id="qVai" ${P.nome ? '' : 'disabled'}>Avançar</button><button class="es-so" id="qSo">${P.entrada ? 'Meu nome não está aqui, só quero ver' : 'Ficar sem nome neste aparelho'}</button></div></div>`;
-  el.scrollTop = y; const grava = n => { S.t[P.k].eu = n; guarda(EQ[P.k].eu, n || undefined); guarda(semNome(P.k), n ? undefined : '1'); if (P.entrada && S.pg !== 'inicio') location.hash = 'inicio'; fimEscolha(); };
+  el.scrollTop = y;
   el.querySelectorAll('[data-nome]').forEach(b => { b.onclick = () => { P.nome = b.dataset.nome; el.querySelectorAll('[data-nome]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#qVai').disabled = false; }; if (foco && b.dataset.nome === foco) b.focus({ preventScroll: true }); });
-  $('#qVai').onclick = () => grava(P.nome); $('#qSo').onclick = () => grava(''); $('#qVolta').onclick = () => P.entrada ? passoEquipe() : fimEscolha();
+  $('#qVai').onclick = () => souEu(P.nome); $('#qSo').onclick = () => souEu(''); if ($('#qVolta')) $('#qVolta').onclick = fimEscolha;
+}
+function souEu(n) {
+  const mudou = norm(n) !== norm(S.eu); S.eu = n; guarda('euNome', n || undefined); guarda('semNome', n ? undefined : '1'); ['regEu', 'sonoEu', 'semNome-som', 'semNome-reg'].forEach(k => guarda(k, undefined));
+  if (mudou && S.acesso?.pessoa && S.acesso.pessoa !== pessoaDe(n)?.id) { S.acesso = null; auth?.signOut(); } // o acesso de diretor é da pessoa, não do aparelho
+  // quem é das duas equipes começa pela que tem a próxima escala dele
+  if (mudou && n) { const V = minhasEq(), prox = k => lista(k).find(e => e.data >= hoje() && norm(e.sonoplasta) === norm(n))?.data || '9'; const k = [...V].sort((a, b) => prox(a).localeCompare(prox(b)))[0]; if (k !== S.eq) poeEquipe(k); guarda('sonoEq', k); }
+  if (S.pg !== 'inicio') location.hash = 'inicio'; fimEscolha();
 }
 
 // ================== MÚSICAS DO DIA ==================
 const musicas = d => { const v = S.mus[d]?.itens; return v ? Object.values(v).filter(Boolean) : []; };
 const regentes = d => [...new Set(lista('reg').filter(e => e.data === d).map(e => e.sonoplasta))];
-const souRegente = d => !!S.t.reg.eu && regentes(d).some(n => norm(n) === norm(S.t.reg.eu));
-const podeEscrever = d => S.admin || (S.eq === 'reg' && souRegente(d));
+const souRegente = d => !!S.eu && regentes(d).some(n => norm(n) === norm(S.eu));
+const podeEscrever = d => direcao() || souRegente(d); // a direção escreve por qualquer pessoa
 const comLink = t => esc(t).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">abrir link</a>`);
 const quandoTxt = i => { const d = new Date(i); if (isNaN(d)) return ''; const s = iso(d); return `${s === hoje() ? 'hoje' : s === mais(hoje(), -1) ? 'ontem' : 'em ' + curta(s)}, às ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
 function blocoMusicas(d) {
   const L = musicas(d), m = S.mus[d] || {}, R = regentes(d), pode = podeEscrever(d);
-  return (L.length ? `<ol class="cancoes">${L.map(x => `<li><span>${comLink(x)}</span></li>`).join('')}</ol>` : `<p class="vazio">${S.musNegado ? 'As músicas ainda não foram liberadas no Firebase.' : R.length ? `${esc(R.join(', ').replace(/, ([^,]*)$/, ' e $1'))} ainda não ${R.length > 1 ? 'escreveram' : 'escreveu'} as músicas.` : 'Ainda não há regente nem músicas neste dia.'}</p>`)
+  return (L.length ? `<ol class="cancoes">${L.map(x => `<li><span>${comLink(x)}</span></li>`).join('')}</ol>` : `<p class="vazio">${S.musNegado ? 'As músicas ainda não foram liberadas no Firebase.' : R.length ? `${esc(junta(R))} ainda não ${R.length > 1 ? 'escreveram' : 'escreveu'} as músicas.` : 'Ainda não há regente nem músicas neste dia.'}</p>`)
     + (m.recado ? `<p class="recado"><b>Recado da regência</b>${comLink(m.recado)}</p>` : '') + (L.length && m.por ? `<p class="porquem">Escrito por ${esc(m.por)}, ${quandoTxt(m.em)}</p>` : '')
-    + (pode ? `<button class="bt p larga" data-act="musicas" data-d="${d}">${ico('nota')}${L.length ? 'Editar músicas' : 'Escrever músicas'}</button>` : S.eq === 'reg' && R.length ? `<p class="porquem">${S.t.reg.eu ? `Quem escreve neste dia é ${esc(R.join(' ou '))}.` : 'É você? Escolha seu nome em Minha escala, no Início.'}</p>` : '');
+    + (pode ? `<button class="bt p larga" data-act="musicas" data-d="${d}">${ico('nota')}${L.length ? 'Editar músicas' : 'Escrever músicas'}</button>` : S.eq === 'reg' && R.length ? `<p class="porquem">${S.eu ? `Quem escreve neste dia é ${esc(R.join(', ').replace(/, ([^,]*)$/, ' ou $1'))}.` : 'É você? Escolha seu nome em Minha escala, no Início.'}</p>` : '');
 }
 const escreverMusicas = d => { if (!semBanco()) editorMusicas(d); }; // sem senha: basta ser o nome escalado no dia
 function editorMusicas(d) {
@@ -1070,10 +1111,10 @@ function editorMusicas(d) {
   $('#edMais').onclick = soma; pinta(musicas(d).length ? undefined : 0);
   $('#fM').onsubmit = async e => { e.preventDefault(); const itens = r.itens.map(t => t.trim().replace(/\s+/g, ' ')).filter(Boolean), recado = r.recado.trim(), antes = S.mus[d] || null, b = $('#edS');
     if (!itens.length && !antes) return $('#eM').textContent = 'Escreva pelo menos uma música.'; b.disabled = true; b.textContent = 'Salvando…';
-    const por = (souRegente(d) && nomes('reg').find(n => norm(n) === norm(S.t.reg.eu))) || (S.admin ? 'administração' : S.t.reg.eu) || 'regência';
+    const por = S.eu || (direcao() ? 'direção' : 'regência');
     try { itens.length ? await refM.child(d).set({ itens, ...(recado ? { recado } : {}), por, em: new Date().toISOString() }) : await refM.child(d).remove();
       delete S.rasc[d]; if (dlg.open && $('#fM')) dlg.close(); toast(itens.length ? `${pl(itens.length, 'música salva', 'músicas salvas')} para ${curta(d)}` : `Músicas de ${curta(d)} removidas`, () => (antes ? refM.child(d).set(antes) : refM.child(d).remove()).catch(erro)); }
-    catch (x) { if (!$('#eM')) return erro(x); b.disabled = false; b.textContent = 'Salvar músicas'; $('#eM').textContent = /permission/i.test(x?.code + ' ' + x?.message) ? 'O Firebase recusou. O administrador precisa publicar as regras novas.' : 'Não foi salvo. Verifique a internet e tente de novo.'; } };
+    catch (x) { if (!$('#eM')) return erro(x); b.disabled = false; b.textContent = 'Salvar músicas'; $('#eM').textContent = /permission/i.test(x?.code + ' ' + x?.message) ? 'O Firebase recusou. O master precisa publicar as regras novas.' : 'Não foi salvo. Verifique a internet e tente de novo.'; } };
 }
 
 // ================== INÍCIO ==================
@@ -1085,18 +1126,18 @@ function linha(e) {
 function tInicio() {
   const fut = lista().filter(e => e.data >= hoje()), h = $('#heroiTxt');
   if (!S.pronto) h.innerHTML = `<h2 class="longo">${S.t[S.eq].negado ? tx().nome : S.falhou ? 'Sem conexão' : 'Passagem de som'}</h2><p class="det">${espera()}</p>`;
-  else if (!fut.length) h.innerHTML = `<h2 class="longo">${tx().livre}</h2><p class="det">Ninguém está escalado daqui para frente.</p>${S.admin ? '<p style="margin-top:20px"><a class="bt p" style="text-decoration:none" href="#montar">Montar a escala</a></p>' : ''}`;
+  else if (!fut.length) h.innerHTML = `<h2 class="longo">${tx().livre}</h2><p class="det">Ninguém está escalado daqui para frente.</p>${pode() ? '<p style="margin-top:20px"><a class="bt p" style="text-decoration:none" href="#montar">Montar a escala</a></p>' : ''}`;
   else {
-    const dia = fut[0].data, ev = fut.filter(e => e.data === dia), g = [...new Set(ev.map(e => e.sonoplasta))], nome = g.join(' e ');
-    h.innerHTML = `<div class="fotos">${g.slice(0, 4).map(n => av(n)).join('')}</div><div class="quando">${falta(dia) === 0 ? tx().hoje : g.length > 1 ? tx().proxs : tx().prox}<span class="selo">${faltaTxt(dia)}</span></div>
-    <h2 class="${nome.length > 12 ? 'longo' : ''}">${esc(nome)}</h2><p class="det">${longa(dia)}<br>${esc([...new Set(ev.map(e => e.evento || 'Evento'))].join(', '))}</p>`;
+    const dia = fut[0].data, ev = fut.filter(e => e.data === dia), g = [...new Set(ev.map(e => e.sonoplasta))], nome = junta(g);
+    h.innerHTML = `<div class="fotos">${g.slice(0, 6).map(n => av(n)).join('')}</div><div class="quando">${falta(dia) === 0 ? tx().hoje : g.length > 1 ? tx().proxs : tx().prox}<span class="selo">${faltaTxt(dia)}</span></div>
+    <h2 class="${nome.length > 34 ? 'longo enorme' : nome.length > 12 ? 'longo' : ''}">${esc(nome)}</h2><p class="det">${longa(dia)}<br>${esc([...new Set(ev.map(e => e.evento || 'Evento'))].join(', '))}</p>`;
   }
   // o próximo dia com escala em qualquer das equipes: quem rege, quem opera e o que vai tocar
   const dM = [fut[0]?.data, lista(outra()).find(e => e.data >= hoje())?.data, Object.keys(S.mus).filter(d => d >= hoje() && musicas(d).length).sort()[0]].filter(Boolean).sort()[0], pes = k => [...new Set(lista(k).filter(e => e.data === dM).map(e => e.sonoplasta))];
-  $('#cancoes').innerHTML = dM ? `<div class="can-cab"><div><h3>Músicas de ${falta(dM) === 0 ? 'hoje' : falta(dM) === 1 ? 'amanhã' : longa(dM).toLowerCase()}</h3></div><div class="dupla-eq">${['reg', 'som'].map(k => `<span><i>${pes(k).map(n => av(n, k)).join('')}</i><small>${EQ[k].nome}</small><b>${esc(pes(k).join(' e ') || 'Sem ninguém')}</b></span>`).join('')}</div></div>${blocoMusicas(dM)}` : ''; $('#cancoes').hidden = !dM;
-  const todos = nomes(), eu = todos.find(n => norm(n) === norm(S.eu)) || '', meus = eu ? fut.filter(e => norm(e.sonoplasta) === norm(eu)) : [];
+  $('#cancoes').innerHTML = dM ? `<div class="can-cab"><div><h3>Músicas de ${falta(dM) === 0 ? 'hoje' : falta(dM) === 1 ? 'amanhã' : longa(dM).toLowerCase()}</h3></div><div class="dupla-eq">${['reg', 'som'].map(k => `<span><i>${pes(k).map(n => av(n)).join('')}</i><small>${EQ[k].nome}</small><b>${esc(junta(pes(k)) || 'Sem ninguém')}</b></span>`).join('')}</div></div>${blocoMusicas(dM)}` : ''; $('#cancoes').hidden = !dM;
+  const eu = S.eu, meus = eu ? fut.filter(e => norm(e.sonoplasta) === norm(eu)) : [];
   $('#minha').innerHTML = !eu ? `<p class="vazio">Escolha seu nome para ver aqui só os seus dias.</p><button class="bt p" style="width:100%;margin-top:6px" data-act="meuNome">Escolher meu nome</button>` :
-    `<div class="eu">${av(eu)}<b>${esc(eu)}</b><button class="bt" data-act="meuNome">Trocar</button></div>` + (!meus.length ? `<p class="vazio">Você não está escalado nos próximos dias.</p>` :
+    `<div class="eu">${av(eu)}<b>${esc(eu)}</b><button class="bt" data-act="meuNome">Trocar</button></div>` + (!meus.length ? `<p class="vazio">Você não tem escala ${EQ[S.eq].da} nos próximos dias.</p>` :
       `<div>${meus.slice(0, 5).map(linha).join('')}</div>${meus.length > 5 ? `<p class="vazio">E mais ${meus.length - 5} depois.</p>` : ''}<button class="bt p" style="width:100%;margin-top:14px" data-act="ics">${ico('cal')}Pôr na agenda do celular</button>`);
 }
 function baixar(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
@@ -1119,7 +1160,7 @@ function tEscala() {
     if (d < 1 || d > n) g += '<td class="fora"></td>';
     else { const s = `${S.ano}-${p2(S.mes + 1)}-${p2(d)}`, ev = porDia[s] || [], cl = [f, ev.length ? 'tem' : '', ev.length > 1 ? 'varios' : '', s === H ? 'hoje' : ''].join(' ');
       const nm = musicas(s).length, dentro = `<span class="n">${d}${nm ? `<em class="mus" title="${pl(nm, 'música', 'músicas')}">${ico('nota')}${nm}</em>` : ''}</span>${ev.map(e => `<div class="ev" style="--c:${cor(e.sonoplasta)}">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><small>${esc(e.evento || 'Evento')}</small></div></div>`).join('')}`;
-      g += `<td class="${cl}">${ev.length || S.admin || nm || fora.has(s) ? `<button class="dia" data-act="dia" data-d="${s}" aria-label="${longa(s)}${ev.length ? ': ' + esc(ev.map(e => e.sonoplasta).join(', ')) : ', livre'}">${dentro}</button>` : `<div class="dia">${dentro}</div>`}</td>`; }
+      g += `<td class="${cl}">${ev.length || pode() || nm || fora.has(s) ? `<button class="dia" data-act="dia" data-d="${s}" aria-label="${longa(s)}${ev.length ? ': ' + esc(ev.map(e => e.sonoplasta).join(', ')) : ', livre'}">${dentro}</button>` : `<div class="dia">${dentro}</div>`}</td>`; }
     if (c % 7 === 6) g += '</tr>';
   }
   $('#pg-escala').innerHTML = `<div class="cab cab-mes"><div><h2>${MES[S.mes]}<span class="h-ano"> ${S.ano}</span></h2><p>${!S.pronto ? espera() : M.length ? `${pl(M.length, 'escala', 'escalas')} em ${pl(Object.keys(porDia).length, 'dia', 'dias')}, com ${pl(Object.keys(quem).length, tx().um, tx().varios)}.` : 'Ninguém escalado neste mês ainda.'}</p></div>
@@ -1129,13 +1170,14 @@ function tEscala() {
   <div class="agenda painel">${M.map(linha).join('') || '<p class="vazio">Sem escalas neste mês.</p>'}</div>`;
 }
 function verDia(s) {
-  S.dia = s; const bloco = k => { const ev = lista(k).filter(e => e.data === s), meu = k === S.eq && S.admin; if (!ev.length && k !== S.eq) return S.t[k].pronto ? `<h4>${EQ[k].nome}</h4><p class="vazio">Ninguém escalado.</p>` : '';
-    return `<h4>${EQ[k].nome}</h4>${ev.map(e => `<div class="item">${av(e.sonoplasta, k)}<div><b>${esc(e.sonoplasta)}</b><small>${esc(e.evento || 'Evento')}${e.trocaDe ? `, no lugar de ${esc(e.trocaDe)}` : ''}</small></div>${meu ? `<button class="bt q" data-act="trocar" data-id="${esc(e.id)}" aria-label="Trocar ${esc(e.sonoplasta)}">${ico('troca')}</button><button class="bt q" data-act="tirar" data-id="${esc(e.id)}" aria-label="Remover ${esc(e.sonoplasta)}">${ico('lixo')}</button>` : ''}</div>`).join('') || '<p class="vazio">Ninguém escalado.</p>'}${meu ? `<button class="bt larga" data-act="escalarDia" data-d="${s}">${ico('mais')}Escalar alguém</button>` : ''}`; };
+  S.dia = s; const bloco = k => { const ev = lista(k).filter(e => e.data === s), meu = k === S.eq && pode(k); if (!ev.length && k !== S.eq) return S.t[k].pronto ? `<h4>${EQ[k].nome}</h4><p class="vazio">Ninguém escalado.</p>` : '';
+    return `<h4>${EQ[k].nome}</h4>${ev.map(e => `<div class="item">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><small>${esc(e.evento || 'Evento')}${e.trocaDe ? `, no lugar de ${esc(e.trocaDe)}` : ''}</small></div>${meu ? `<button class="bt q" data-act="trocar" data-id="${esc(e.id)}" aria-label="Trocar ${esc(e.sonoplasta)}">${ico('troca')}</button><button class="bt q" data-act="tirar" data-id="${esc(e.id)}" aria-label="Remover ${esc(e.sonoplasta)}">${ico('lixo')}</button>` : ''}</div>`).join('') || '<p class="vazio">Ninguém escalado.</p>'}${meu ? `<button class="bt larga" data-act="escalarDia" data-d="${s}">${ico('mais')}Escalar alguém</button>` : ''}`; };
   abrir(`<h3>${longa(s)}</h3><p class="sub">${falta(s) >= 0 ? faltaTxt(s).replace(/^./, c => c.toUpperCase()) + '.' : 'Já aconteceu.'}</p>${bloco(S.eq)}${bloco(outra())}<h4>Músicas</h4>${blocoMusicas(s)}`);
 }
 function trocar(id) {
   const e = S.escala[id]; if (!e) return; S.dia = '';
-  abrir(`<h3>Quem entra no lugar?</h3><p class="sub">${esc(e.sonoplasta)} sai de ${longa(e.data).toLowerCase()}. O evento continua o mesmo.</p><div class="gente">${nomes().filter(n => norm(n) !== norm(e.sonoplasta)).map(n => `<button class="chip" data-novo="${esc(n)}">${av(n)}${esc(n)}</button>`).join('') || '<p class="vazio">Cadastre outra pessoa na Equipe primeiro.</p>'}</div>`);
+  const N = nomes().filter(n => norm(n) !== norm(e.sonoplasta)), livre = N.filter(n => !naOutra(n, e.data)), preso = N.filter(n => naOutra(n, e.data));
+  abrir(`<h3>Quem entra no lugar?</h3><p class="sub">${esc(e.sonoplasta)} sai de ${longa(e.data).toLowerCase()}. O evento continua o mesmo.</p><div class="gente">${livre.map(n => `<button class="chip" data-novo="${esc(n)}">${av(n)}${esc(n)}</button>`).join('') || '<p class="vazio">Não há outra pessoa livre nesta equipe.</p>'}</div>${preso.length ? `<p class="aviso">${esc(junta(preso))} já ${preso.length > 1 ? 'estão' : 'está'} na ${EQ[outra()].nome} neste dia.</p>` : ''}`);
   dlg.querySelectorAll('[data-novo]').forEach(b => b.onclick = () => { const antes = { sonoplasta: e.sonoplasta, trocaDe: e.trocaDe ?? null, trocaEm: e.trocaEm ?? null }; dlg.close();
     refE.child(id).update({ sonoplasta: b.dataset.novo, trocaDe: e.sonoplasta, trocaEm: new Date().toISOString() }).then(() => toast(`${b.dataset.novo} entra no lugar de ${e.sonoplasta}`, () => refE.child(id).update(antes).catch(erro)), erro); });
 }
@@ -1145,7 +1187,7 @@ function zap() {
   open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
 }
 // foto pronta para desenhar na imagem; sem foto (ou bloqueada pelo Google), devolve null e entram as iniciais
-const fotoImg = n => new Promise(ok => { const u = S.fotos[norm(n)]; if (!u) return ok(null); const i = new Image(), t = setTimeout(() => ok(null), 6000), fim = v => { clearTimeout(t); ok(v); }; if (!u.startsWith('data:')) i.crossOrigin = 'anonymous'; i.onload = () => fim(i); i.onerror = () => fim(null); i.src = u; });
+const fotoImg = n => new Promise(ok => { const u = IND.foto[norm(n)]; if (!u) return ok(null); const i = new Image(), t = setTimeout(() => ok(null), 6000), fim = v => { clearTimeout(t); ok(v); }; if (!u.startsWith('data:')) i.crossOrigin = 'anonymous'; i.onload = () => fim(i); i.onerror = () => fim(null); i.src = u; });
 // desenha um mês em calendário. altura: estica até o tamanho da folha; k: nitidez; claro: versão para imprimir
 async function desenhaMes(ano, mes, { altura = 0, k = 1, claro = false } = {}) {
   const X = claro ? { t: '#1B1446', sub: '#4A3FA0', mudo: '#5F5791', cheio: '#EFECFC', vazio: '#F8F7FD', num: '#8A82B5', eq: '#A79BFF', topo: '#F0A02E' } : { t: '#F4F1FF', sub: '#c9c1f2', mudo: '#ACA4D9', cheio: 'rgba(12,8,38,.62)', vazio: 'rgba(12,8,38,.26)', num: '#8f86c4', eq: 'rgba(133,119,255,.55)', topo: '#FFB44A' };
@@ -1234,20 +1276,23 @@ const diasDe = (s, m) => m === 'dia' ? [s] : (m === 'completa' ? [0, 1, 2, 3, 4,
 function sugestoes() { const c = {}; lista().forEach(e => { if (e.evento) c[e.evento] = (c[e.evento] || 0) + 1; }); const t = Object.entries(c).sort((a, b) => b[1] - a[1]).map(x => x[0]); return [...new Set([...t, 'Culto', 'Ensaio', 'Vigília'])].slice(0, 6); }
 const ocupados = () => { const o = {}; lista().forEach(e => (o[e.data] ??= []).push(e.sonoplasta)); return o; };
 function plano() {
-  const r = S.rod, o = ocupados(), P = []; if (!r.gente.length || !r.ini || !r.fim || r.fim < r.ini || !r.dias.length) return P;
-  if ((D(r.fim) - D(r.ini)) / 864e5 > 740) return P;
+  const r = S.rod, o = ocupados(), P = []; P.semNinguem = []; if (!r.gente.length || !r.ini || !r.fim || r.fim < r.ini || !r.dias.length) return P;
+  if ((D(r.fim) - D(r.ini)) / 864e5 > 740) return P; const presos = new Set(lista(outra()).map(e => e.data + '|' + norm(e.sonoplasta))), T = r.gente.length;
   let vez = -1, sem = '';
-  for (let d = r.ini; d <= r.fim; d = mais(d, 1)) { if (!r.dias.includes(D(d).getDay()) || (r.pular && o[d])) continue; const k = domingo(d); if (r.por === 'dia' || k !== sem) { vez++; sem = k; } P.push({ data: d, sonoplasta: r.gente[vez % r.gente.length], evento: r.evento.trim(), sem: k }); }
+  for (let d = r.ini; d <= r.fim; d = mais(d, 1)) { if (!r.dias.includes(D(d).getDay()) || (r.pular && o[d])) continue; const k = domingo(d); if (r.por === 'dia' || k !== sem) { vez++; sem = k; }
+    let i = 0; while (i < T && presos.has(d + '|' + norm(r.gente[(vez + i) % T]))) i++; if (i === T) { P.semNinguem.push(d); continue; } // a pessoa da vez já está na outra equipe: entra a próxima da fila
+    P.push({ data: d, sonoplasta: r.gente[(vez + i) % T], evento: r.evento.trim(), sem: k, no: i ? r.gente[vez % T] : '' }); }
   return P;
 }
 function tMontar() {
   // não atrapalha quem está digitando quando chega atualização em tempo real
   const at = document.activeElement, id = at && $('#pg-montar').contains(at) ? at.id : '', pos = id && at.type === 'text' ? at.selectionStart : null;
+  if (!pode()) { $('#pg-montar').innerHTML = `<a class="volta" href="#config">${ico('esq')}Configurações</a><div class="cab"><div><h2>Montar escala</h2></div></div><div class="painel"><p class="vazio">Você não monta a escala ${tx().da}.</p><button class="bt p" data-act="eq" data-k="${outra()}">Ir para a ${EQ[outra()].nome}</button></div>`; return; }
   const N = nomes(), r = S.rod; r.gente = r.gente.filter(g => N.includes(g)); if (!N.includes(S.quem)) S.quem = '';
-  const press = c => `aria-pressed="${!!c}"`, sem = '<p class="vazio">Ninguém cadastrado. Adicione as pessoas na tela Equipe.</p>';
+  const press = c => `aria-pressed="${!!c}"`, sem = '<p class="vazio">Ninguém nesta equipe ainda. O master cadastra em Configurações, Pessoas.</p>';
   const um = `<div class="painel"><div class="campo"><span class="rot">Período</span><div class="modos">${[['normal', 'Semana normal', 'Domingo, quarta e sábado'], ['completa', 'Semana completa', 'Domingo a sábado'], ['dia', 'Um dia', 'Evento em data específica']].map(([k, t, d]) => `<button data-act="modo" data-k="${k}" ${press(S.modo === k)}><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>
     <div class="campo"><label class="c" for="mData">${S.modo === 'dia' ? 'Data do evento' : 'Qualquer dia da semana desejada'}</label><input type="date" id="mData" value="${S.data}"></div>
-    <div class="campo"><span class="rot">${tx().um.replace(/^./, c => c.toUpperCase())}</span><div class="gente">${N.map(n => `<button class="chip" data-act="quem" data-q="${esc(n)}" ${press(S.quem === n)}>${av(n)}${esc(n)}</button>`).join('') || sem}</div></div>
+    <div class="campo"><span class="rot">${tx().um.replace(/^./, c => c.toUpperCase())}</span><div class="gente">${N.map(n => `<button class="chip" data-act="quem" data-q="${esc(n)}" ${press(S.quem === n)} ${S.modo === 'dia' && S.data && naOutra(n, S.data) ? `disabled title="Já está na ${EQ[outra()].nome} neste dia"` : ''}>${av(n)}${esc(n)}</button>`).join('') || sem}</div></div>
     <div><label class="c" for="mEv">Tipo do evento</label><input type="text" id="mEv" value="${esc(S.evento)}" placeholder="Culto, ensaio, vigília…" autocomplete="off"><div class="sug">${sugestoes().map(s => `<button data-act="sug" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div></div></div>`;
   const ro = `<div class="painel"><div class="dupla"><div class="campo"><label class="c" for="rI">Começa em</label><input type="date" id="rI" value="${r.ini}"></div><div class="campo"><label class="c" for="rF">Termina em</label><input type="date" id="rF" value="${r.fim}"></div></div>
     <div class="campo"><span class="rot">Quem participa, na ordem do rodízio</span><div class="gente">${N.map(n => { const i = r.gente.indexOf(n); return `<button class="chip" data-act="rGente" data-q="${esc(n)}" ${press(i >= 0)}>${av(n)}${esc(n)}${i >= 0 ? `<span class="ord">${i + 1}</span>` : ''}</button>`; }).join('') || sem}</div>${N.length ? `<div class="sug"><button data-act="rTodos">${r.gente.length === N.length ? 'Limpar' : 'Escolher todos'}</button></div>` : ''}</div>
@@ -1264,22 +1309,24 @@ function tMontar() {
   <div class="montar">${S.aba === 'um' ? um : S.aba === 'rod' ? ro : im}<div class="painel prev" id="previa"></div></div>`;
   previa(); if (id && $('#' + id)) { $('#' + id).focus(); if (pos !== null) $('#' + id).setSelectionRange(pos, pos); }
 }
+const avisoRod = P => { const t = P.filter(p => p.no); return (t.length ? `<p class="aviso">Trocas para ninguém ficar nas duas equipes no mesmo dia: ${t.slice(0, 6).map(p => `${curta(p.data)}, ${esc(p.sonoplasta)} no lugar de ${esc(p.no)}`).join('. ')}${t.length > 6 ? `. E mais ${t.length - 6}` : ''}.</p>` : '') + (P.semNinguem?.length ? `<p class="aviso">Sem ninguém livre em ${junta(P.semNinguem.map(curta))}.</p>` : ''); };
 function previa() {
   const el = $('#previa'); if (!el) return; if (S.aba === 'imp') return previaImp(el);
   if (S.aba === 'um') {
-    const ds = S.data ? diasDe(S.data, S.modo) : [], o = ocupados(), ch = ds.filter(d => o[d]), ok = ds.length && S.quem && S.evento.trim(), dup = S.quem ? ds.filter(d => lista(outra()).some(e => e.data === d && norm(e.sonoplasta) === norm(S.quem))) : [];
-    el.innerHTML = `<h3>Como vai ficar</h3>${ds.length ? ds.map(d => { const x = D(d); return `<div class="lin" style="grid-template-columns:62px auto minmax(0,1fr)"><div class="dt">${p2(x.getDate())}<small>${DIA[x.getDay()]}, ${MES[x.getMonth()].slice(0, 3).toLowerCase()}</small></div>${S.quem ? av(S.quem) : '<span></span>'}<div><b>${esc(S.quem || 'Escolha a pessoa')}</b><span class="e">${esc(S.evento || 'Escolha o evento')}</span></div></div>`; }).join('') : '<p class="vazio">Escolha uma data.</p>'}
-    ${ch.length ? `<p class="aviso">${ch.map(d => `${curta(d)} já tem ${esc(o[d].join(' e '))}`).join('. ')}. Se salvar, ficam juntos no mesmo dia.</p>` : ''}${dup.length ? `<p class="aviso">${esc(S.quem)} também está na ${EQ[outra()].nome} em ${dup.map(curta).join(', ')}.</p>` : ''}<button class="bt p" style="margin-top:14px" data-act="salvar" ${ok ? '' : 'disabled'}>Salvar na escala</button>`;
+    const ds = S.data ? diasDe(S.data, S.modo) : [], o = ocupados(), ch = ds.filter(d => o[d]), dup = S.quem ? ds.filter(d => naOutra(S.quem, d)) : [], vale = ds.length - dup.length, ok = vale > 0 && S.quem && S.evento.trim();
+    el.innerHTML = `<h3>Como vai ficar</h3>${ds.length ? ds.map(d => { const x = D(d); return `<div class="lin ${dup.includes(d) ? 'nao' : ''}" style="grid-template-columns:62px auto minmax(0,1fr)"><div class="dt">${p2(x.getDate())}<small>${DIA[x.getDay()]}, ${MES[x.getMonth()].slice(0, 3).toLowerCase()}</small></div>${S.quem ? av(S.quem) : '<span></span>'}<div><b>${esc(S.quem || 'Escolha a pessoa')}</b><span class="e">${dup.includes(d) ? `Já está na ${EQ[outra()].nome}` : esc(S.evento || 'Escolha o evento')}</span></div></div>`; }).join('') : '<p class="vazio">Escolha uma data.</p>'}
+    ${ch.length ? `<p class="aviso">${ch.map(d => `${curta(d)} já tem ${esc(o[d].join(' e '))}`).join('. ')}. Se salvar, ficam juntos no mesmo dia.</p>` : ''}${dup.length ? `<p class="aviso">${esc(S.quem)} já está na ${EQ[outra()].nome} em ${junta(dup.map(curta))}. ${vale ? 'Esse dia fica de fora.' : 'Escolha outra pessoa.'}</p>`.replace('Esse dia fica', dup.length > 1 ? 'Esses dias ficam' : 'Esse dia fica') : ''}<button class="bt p" style="margin-top:14px" data-act="salvar" ${ok ? '' : 'disabled'}>${dup.length && vale ? `Salvar ${pl(vale, 'dia', 'dias')}` : 'Salvar na escala'}</button>`;
   } else {
     const P = plano(), sm = {}, tot = {}; P.forEach(p => { (sm[p.sem + p.sonoplasta] ??= []).push(p); tot[p.sonoplasta] = (tot[p.sonoplasta] || 0) + 1; });
     const r = S.rod, porque = !r.gente.length ? 'Escolha quem participa para ver o rodízio aqui.' : r.fim < r.ini ? 'A data final está antes da inicial.' : (D(r.fim) - D(r.ini)) / 864e5 > 740 ? 'Escolha um período de até dois anos.' : !r.dias.length ? 'Escolha pelo menos um dia da semana.' : 'Todos os dias desse período já têm alguém.';
-    el.innerHTML = `<h3>${P.length ? pl(P.length, 'escala nova', 'escalas novas') : 'Prévia do rodízio'}</h3>${P.length ? `<p class="vazio" style="padding-top:0">${Object.entries(tot).map(([n, t]) => `${esc(n)}: ${t}`).join(', ')}</p><div class="rolagem">${Object.values(sm).map(v => `<div class="lin">${av(v[0].sonoplasta)}<div><b>${esc(v[0].sonoplasta)}</b><span class="e">${v.map(p => `${DIA[D(p.data).getDay()].toLowerCase()} ${curta(p.data)}`).join(', ')}</span></div></div>`).join('')}</div>` : `<p class="vazio">${porque}</p>`}<button class="bt p" data-act="salvarRod" ${P.length && r.evento.trim() ? '' : 'disabled'}>Salvar rodízio</button>`;
+    el.innerHTML = `<h3>${P.length ? pl(P.length, 'escala nova', 'escalas novas') : 'Prévia do rodízio'}</h3>${P.length ? `<p class="vazio" style="padding-top:0">${Object.entries(tot).map(([n, t]) => `${esc(n)}: ${t}`).join(', ')}</p><div class="rolagem">${Object.values(sm).map(v => `<div class="lin">${av(v[0].sonoplasta)}<div><b>${esc(v[0].sonoplasta)}</b><span class="e">${v.map(p => `${DIA[D(p.data).getDay()].toLowerCase()} ${curta(p.data)}`).join(', ')}</span></div></div>`).join('')}</div>` : `<p class="vazio">${porque}</p>`}${avisoRod(P)}<button class="bt p" data-act="salvarRod" ${P.length && r.evento.trim() ? '' : 'disabled'}>Salvar rodízio</button>`;
   }
 }
 document.addEventListener('input', e => { const v = e.target.value, r = S.rod;
-  switch (e.target.id) { case 'mData': S.data = v; break; case 'mEv': S.evento = v; break; case 'rI': r.ini = v; break; case 'rF': r.fim = v; break; case 'rEv': r.evento = v; break; case 'rPular': r.pular = e.target.checked; break; default: return; } previa(); });
+  switch (e.target.id) { case 'mData': S.data = v; if (S.modo === 'dia') tMontar(); break; case 'mEv': S.evento = v; break; case 'rI': r.ini = v; break; case 'rF': r.fim = v; break; case 'rEv': r.evento = v; break; case 'rPular': r.pular = e.target.checked; break; default: return; } previa(); });
 let salvando = false;
 function salvarItens(it, msg) {
+  it = it.filter(i => !naOutra(i.sonoplasta, i.data)); // confere de novo com o que acabou de chegar do banco
   if (semBanco() || salvando || !it.length) return; salvando = true;
   gravar(it.map(({ data, sonoplasta, evento }) => ({ data, sonoplasta, evento }))).then(ks => { const d = D(it[0].data); S.mes = d.getMonth(); S.ano = d.getFullYear(); toast(msg, () => apagar(ks)); return true; }, e => { erro(e); return false; }).then(ok => { salvando = false; if (ok) { S.evento = ''; S.quem = ''; if (S.aba === 'rod') location.hash = 'escala'; else if (S.pg === 'montar') tMontar(); } });
 }
@@ -1329,63 +1376,119 @@ async function lerArquivo(f) {
   if (S.pg === 'montar' && S.aba === 'imp') { tMontar(); if (innerWidth <= 1180) $('#previa').scrollIntoView({ behavior: CALMO ? 'auto' : 'smooth' }); }
 }
 function planoImp() {
-  const I = S.imp, N = nomes(), acha = Object.fromEntries(N.map(n => [norm(n), n])), fora = [...new Map(I.linhas.filter(l => !acha[norm(l.nome)]).map(l => [norm(l.nome), l.nome])).entries()];
-  const pend = fora.filter(([k]) => !I.mapa[k] || (I.mapa[k] !== '+' && !N.includes(I.mapa[k]))), quem = l => acha[norm(l.nome)] || (I.mapa[norm(l.nome)] && I.mapa[norm(l.nome)] !== '+' ? I.mapa[norm(l.nome)] : fora.find(f => f[0] === norm(l.nome))[1]);
-  const L = lista(), chave = e => `${e.data}|${norm(e.sonoplasta)}|${norm(e.evento)}`, tem = new Set(L.map(chave)), dia = new Set(L.map(e => e.data)), visto = new Set(), novas = [], pular = new Set(); let iguais = 0; const manter = new Set();
+  const I = S.imp, N = nomes(), acha = Object.fromEntries(gente().filter(p => p[S.eq]).flatMap(p => [...antigos(p), p.nome].map(n => [norm(n), p.nome]))), fora = [...new Map(I.linhas.filter(l => !acha[norm(l.nome)]).map(l => [norm(l.nome), l.nome])).entries()];
+  const pend = fora.filter(([k]) => !I.mapa[k] || (I.mapa[k] === '+' ? !master() || !unificado() : !N.includes(I.mapa[k]))), quem = l => acha[norm(l.nome)] || (I.mapa[norm(l.nome)] && I.mapa[norm(l.nome)] !== '+' ? I.mapa[norm(l.nome)] : canon(fora.find(f => f[0] === norm(l.nome))[1]));
+  const L = lista(), chave = e => `${e.data}|${norm(e.sonoplasta)}|${norm(e.evento)}`, tem = new Set(L.map(chave)), dia = new Set(L.map(e => e.data)), visto = new Set(), novas = [], conf = [], pular = new Set(); let iguais = 0; const manter = new Set();
   I.linhas.forEach(l => { const e = { data: l.data, sonoplasta: quem(l), evento: l.evento }, c = chave(e); if (visto.has(c)) return; visto.add(c);
-    if (tem.has(c)) { iguais++; manter.add(c); } else if (dia.has(l.data) && S.impModo === 'pular') pular.add(l.data); else novas.push(e); });
+    if (tem.has(c)) { iguais++; manter.add(c); } else if (naOutra(e.sonoplasta, e.data)) conf.push(e); else if (dia.has(l.data) && S.impModo === 'pular') pular.add(l.data); else novas.push(e); });
   const datas = new Set(I.linhas.map(l => l.data)), sai = S.impModo === 'trocar' ? L.filter(e => datas.has(e.data) && !manter.has(chave(e))) : [];
   const ocup = [...datas].filter(d => L.some(e => e.data === d && !manter.has(chave(e)))).sort();
-  novas.sort((a, b) => a.data.localeCompare(b.data)); return { N, fora, pend, novas, iguais, pular: pular.size, sai, ocup, cad: fora.filter(([k]) => I.mapa[k] === '+').map(f => f[1]) };
+  novas.sort((a, b) => a.data.localeCompare(b.data)); return { N, fora, pend, novas, conf, iguais, pular: pular.size, sai, ocup, cad: fora.filter(([k]) => I.mapa[k] === '+').map(f => f[1]) };
 }
 function previaImp(el) {
   const I = S.imp; if (!I) { el.innerHTML = '<h3>Conferência</h3><p class="vazio">Depois de enviar, você confere tudo aqui. Nada é salvo antes de você confirmar.</p>'; return; }
   const P = planoImp(), gr = {}, press = c => `aria-pressed="${c}"`; P.novas.forEach(p => (gr[p.data.slice(0, 7)] ??= []).push(p)); const pri = n => norm(n).split(' ')[0];
   el.innerHTML = `<h3>${P.novas.length ? pl(P.novas.length, 'escala para importar', 'escalas para importar') : 'Nada novo para importar'}</h3>
   ${I.erros.length ? `<div class="aviso">${I.erros.slice(0, 6).map(esc).join('<br>')}${I.erros.length > 6 ? `<br>E mais ${I.erros.length - 6} linhas com problema.` : ''}</div>` : ''}
-  ${P.fora.map(([k, n]) => `<div class="campo" style="margin-bottom:14px"><label class="c" for="mp-${esc(k)}">${esc(n)} não está na equipe. Quem é?</label><select id="mp-${esc(k)}" data-mapa="${esc(k)}"><option value="">Escolha</option><option value="+" ${I.mapa[k] === '+' ? 'selected' : ''}>Pessoa nova, cadastrar</option>${[...P.N].sort((a, b) => (pri(b) === pri(n)) - (pri(a) === pri(n))).map(x => `<option ${I.mapa[k] === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`).join('')}
+  ${P.fora.map(([k, n]) => `<div class="campo" style="margin-bottom:14px"><label class="c" for="mp-${esc(k)}">${esc(n)} não está na equipe. Quem é?</label><select id="mp-${esc(k)}" data-mapa="${esc(k)}"><option value="">Escolha</option>${master() && unificado() ? `<option value="+" ${I.mapa[k] === '+' ? 'selected' : ''}>${pessoaDe(n) ? 'Pôr ' + esc(canon(n)) + ' nesta equipe' : 'Pessoa nova, cadastrar'}</option>` : ''}${[...P.N].sort((a, b) => (pri(b) === pri(n)) - (pri(a) === pri(n))).map(x => `<option ${I.mapa[k] === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`).join('')}
   ${P.ocup.length ? `<div class="campo" style="margin-bottom:14px"><span class="rot">${pl(P.ocup.length, 'dia já tem', 'dias já têm')} outra pessoa no site (${P.ocup.slice(0, 3).map(curta).join(', ')}${P.ocup.length > 3 ? '…' : ''})</span><div class="dias"><button data-act="impModo" data-k="pular" ${press(S.impModo === 'pular')}>Manter o do site</button><button data-act="impModo" data-k="trocar" ${press(S.impModo === 'trocar')}>Usar o da planilha</button></div></div>` : ''}
   ${P.iguais ? `<p class="vazio" style="padding:0 0 10px">${pl(P.iguais, 'escala já estava', 'escalas já estavam')} no site e não ${P.iguais === 1 ? 'será repetida' : 'serão repetidas'}.</p>` : ''}
+  ${P.conf.length ? `<p class="aviso">${pl(P.conf.length, 'linha fica', 'linhas ficam')} de fora, porque a pessoa já está na ${EQ[outra()].nome} no mesmo dia: ${P.conf.slice(0, 8).map(e => `${esc(e.sonoplasta)} em ${curta(e.data)}`).join(', ')}${P.conf.length > 8 ? ` e mais ${P.conf.length - 8}` : ''}.</p>` : ''}
   ${P.novas.length ? `<div class="rolagem">${Object.entries(gr).map(([m, v]) => `<p class="rot" style="margin:14px 0 4px">${MES[+m.slice(5) - 1]} ${m.slice(0, 4)}</p>${v.map(e => `<div class="lin">${av(e.sonoplasta)}<div><b>${esc(e.sonoplasta)}</b><span class="e">${DIA[D(e.data).getDay()].toLowerCase()} ${curta(e.data)}, ${esc(e.evento)}</span></div></div>`).join('')}`).join('')}</div>` : ''}
   <button class="bt p" data-act="importar" ${P.novas.length && !P.pend.length ? '' : 'disabled'}>${P.pend.length ? 'Diga quem é cada nome acima' : 'Importar para a escala'}</button><button class="bt" style="margin-top:8px" data-act="impLimpar">Descartar arquivo</button>`;
 }
 async function importar() {
   if (semBanco() || salvando || !S.imp) return; const P = planoImp(); if (!P.novas.length || P.pend.length) return; salvando = true;
   try {
-    const gente = {}; P.cad.forEach(n => gente[refS.push().key] = { nome: n }); if (P.cad.length) await refS.update(gente);
+    const novos = {}, voltaP = {}; P.cad.forEach(n => { const x = pessoaDe(n), k = x ? `${x.id}/${S.eq}` : refP.push().key; novos[k] = x ? true : { nome: n, [S.eq]: true }; voltaP[k] = null; }); if (P.cad.length) await refP.update(novos);
     const up = {}, volta = {}, ts = new Date().toISOString(); P.novas.forEach(e => { const k = refE.push().key; up[k] = { ...e, timestamp: ts }; volta[k] = null; });
     P.sai.forEach(({ id }) => { up[id] = null; volta[id] = S.escala[id]; }); await refE.update(up);
     const d = D(P.novas[0].data); S.mes = d.getMonth(); S.ano = d.getFullYear(); S.imp = null; salvando = false; location.hash = 'escala';
-    toast(`${pl(P.novas.length, 'escala importada', 'escalas importadas')}`, () => refE.update(volta).then(() => P.cad.length && refS.update(Object.fromEntries(Object.keys(gente).map(k => [k, null])))).then(() => toast('Importação desfeita'), erro));
+    toast(`${pl(P.novas.length, 'escala importada', 'escalas importadas')}`, () => refE.update(volta).then(() => P.cad.length && refP.update(voltaP)).then(() => toast('Importação desfeita'), erro));
   } catch (e) { salvando = false; erro(e); }
 }
 document.addEventListener('change', e => { if (e.target.id === 'arq' && e.target.files[0]) lerArquivo(e.target.files[0]); if (e.target.dataset.mapa) { S.imp.mapa[e.target.dataset.mapa] = e.target.value; previa(); } });
 ['dragover', 'dragleave', 'drop'].forEach(t => document.addEventListener(t, e => { const z = $('.pg.at #solta'); if (!z) return; e.preventDefault(); z.classList.toggle('sobre', t === 'dragover' && z.contains(e.target)); if (t === 'drop' && z.contains(e.target) && e.dataTransfer.files[0]) lerArquivo(e.dataTransfer.files[0]); }));
 
-// ================== EQUIPE ==================
+// ================== PESSOAS ==================
+const papel = p => p.master ? 'Master' : p.dsom || p.dreg ? `Diretor ${junta(EQS.filter(k => p['d' + k]).map(k => EQ[k].da))}` : '';
 function tEquipe() {
-  const at = document.activeElement?.id === 'novo', val = $('#novo')?.value || '', L = lista(), a = String(new Date().getFullYear());
-  const it = Object.entries(S.sono).filter(([, s]) => s?.nome).sort((x, y) => x[1].nome.localeCompare(y[1].nome, 'pt-BR'));
-  $('#pg-equipe').innerHTML = `<a class="volta" href="#config">${ico('esq')}Configurações</a><div class="cab"><div><h2>Equipe</h2><p>${tx().nome}: cadastre as pessoas com nome e foto. Para trocar uma foto, toque nela.</p></div>${S.eq === 'som' && it.some(([, s]) => !s.foto) && it.length ? `<button class="bt" data-act="trazerFotos">${ico('baixar')}Trazer fotos da planilha antiga</button>` : ''}</div>
-  <form class="novo" id="fN"><button type="button" class="fotoN" data-act="fotoNova" aria-label="${S.fotoNova ? 'Trocar a foto escolhida' : 'Escolher foto'}">${S.fotoNova ? `<img src="${S.fotoNova}" alt="">` : ico('camera')}</button><label class="sr" for="novo">Nome</label><input type="text" id="novo" placeholder="Nome do ${tx().um}" autocomplete="off" value="${esc(val)}"><button class="bt p">${ico('mais')}Cadastrar</button></form><p class="erro" id="eN" role="alert"></p>
-  <div class="equipe">${it.map(([id, s]) => { const m = L.filter(e => norm(e.sonoplasta) === norm(s.nome)), p = m.find(e => e.data >= hoje()); return `<div class="membro"><button class="fotoB" data-act="foto" data-id="${esc(id)}" aria-label="${s.foto ? 'Trocar' : 'Adicionar'} foto de ${esc(s.nome)}">${av(s.nome)}<span class="cam">${ico('camera')}</span></button><div><b>${esc(s.nome)}</b><small>${pl(m.filter(e => e.data.startsWith(a)).length, 'escala', 'escalas')} em ${a}</small><small>${p ? 'Próxima: ' + DIA[D(p.data).getDay()].toLowerCase() + ' ' + curta(p.data) : 'Sem escala marcada'}</small></div><button class="bt q" data-act="tirarPessoa" data-id="${esc(id)}" aria-label="Remover ${esc(s.nome)}">${ico('lixo')}</button></div>`; }).join('') || '<p class="vazio">Ninguém cadastrado ainda. Digite o primeiro nome acima.</p>'}</div>`;
-  if (at) { const i = $('#novo'); i.focus(); i.setSelectionRange(val.length, val.length); }
-  $('#fN').onsubmit = e => { e.preventDefault(); const i = $('#novo'), n = i.value.trim().replace(/\s+/g, ' ');
-    if (!n) { $('#eN').textContent = 'Digite o nome da pessoa.'; return i.focus(); }
-    if (nomes().some(x => norm(x) === norm(n))) { $('#eN').textContent = `${n} já está na equipe.`; return i.select(); }
-    if (semBanco()) return; const foto = S.fotoNova; i.value = ''; S.fotoNova = ''; refS.push(foto ? { nome: n, foto } : { nome: n }).then(() => toast(`${n} entrou na equipe`), err => { S.fotoNova = foto; erro(err); tEquipe(); $('#novo').value = n; }); };
+  const volta = `<a class="volta" href="#config">${ico('esq')}Configurações</a>`, ed = document.activeElement; if (master() && !unificado()) { if (!(ed?.dataset?.par && $('#pg-equipe').contains(ed))) tUnir(volta); return; }
+  const a = String(new Date().getFullYear()), G = gente().filter(p => podeFoto(p)), cont = Object.fromEntries(EQS.map(k => [k, lista(k)]));
+  $('#pg-equipe').innerHTML = `${volta}<div class="cab"><div><h2>${master() ? 'Pessoas' : 'Fotos da equipe'}</h2><p>${master() ? 'Um cadastro só para as duas equipes. Toque na pessoa para mudar o nome, as equipes ou o acesso.' : 'Toque na foto para trocar. Quem cadastra e remove pessoas é o master.'}</p></div>${master() ? `<button class="bt p" data-act="pessoa">${ico('mais')}Cadastrar pessoa</button>` : ''}</div>
+  <div class="equipe">${G.map(p => { const eqs = EQS.filter(k => p[k]), m = eqs.flatMap(k => cont[k].filter(e => norm(e.sonoplasta) === norm(p.nome))), prox = m.filter(e => e.data >= hoje()).sort((x, y) => x.data.localeCompare(y.data))[0], dentro = `<b>${esc(p.nome)}</b><small>${eqs.map(k => EQ[k].nome).join(' e ') || 'Sem equipe'}</small>${papel(p) ? `<small class="papel">${papel(p)}</small>` : ''}<small>${prox ? 'Próxima: ' + DIA[D(prox.data).getDay()].toLowerCase() + ' ' + curta(prox.data) : 'Sem escala marcada'}</small>`;
+    return `<div class="membro"><button class="fotoB" data-act="foto" data-id="${esc(p.id)}" aria-label="${p.foto ? 'Trocar' : 'Adicionar'} foto de ${esc(p.nome)}">${av(p.nome)}<span class="cam">${ico('camera')}</span></button>${master() ? `<button class="quemB" data-act="pessoa" data-id="${esc(p.id)}" aria-label="Editar ${esc(p.nome)}">${dentro}</button>${ico('dir')}` : `<div>${dentro}</div>`}</div>`; }).join('') || '<p class="vazio">Ninguém cadastrado ainda.</p>'}</div>`;
 }
-function tirarPessoa(id) { const s = S.sono[id]; if (!s) return; const n = lista().filter(e => norm(e.sonoplasta) === norm(s.nome) && e.data >= hoje()).length;
-  confirmar(`Remover ${s.nome}?`, n ? `Ainda há ${pl(n, 'escala futura', 'escalas futuras')} com esse nome. Elas continuam no calendário até você trocar.` : 'O histórico de escalas dessa pessoa continua guardado.', 'Remover da equipe', () => refS.child(id).remove().then(() => toast(`${s.nome} saiu da equipe`, () => refS.child(id).set(s).catch(erro)), erro)); }
+// uma vez só: junta os dois cadastros antigos
+let pares = null;
+function tUnir(volta) {
+  const S1 = Object.entries(S.t.som.antigo).filter(([, x]) => x?.nome).sort((a, b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR')), R = Object.entries(S.t.reg.antigo).filter(([, x]) => x?.nome).sort((a, b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR')); pares = { ...sugerePares(), ...pares }; Object.keys(pares).forEach(k => { if (!S.t.reg.antigo[k]) delete pares[k]; });
+  const rosto = x => `<span class="av" style="--c:#8577FF">${esc(iniciais(x.nome))}${/^(data:image|https)/.test(x.foto || '') ? `<img src="${esc(x.foto)}" alt="">` : ''}</span>`;
+  $('#pg-equipe').innerHTML = `${volta}<div class="cab"><div><h2>Unificar o cadastro</h2><p>Confira quem da regência é a mesma pessoa da sonoplastia. O nome que vale depois é o da sonoplastia, e você pode mudar quando quiser.</p></div></div>
+  ${S.cadNegado ? '<p class="aviso">O Firebase ainda não aceita o cadastro novo. Publique as regras novas e volte aqui.</p>' : ''}
+  <div class="painel unir">${R.map(([id, x]) => `<div class="par">${rosto(x)}<div><label for="u-${esc(id)}">${esc(x.nome)}, na regência</label><select id="u-${esc(id)}" data-par="${esc(id)}"><option value="">Só está na regência</option>${S1.map(([i, y]) => `<option value="${esc(i)}" ${pares[id] === i ? 'selected' : ''}>É ${esc(y.nome)}</option>`).join('')}</select></div></div>`).join('') || '<p class="vazio">Ninguém na regência ainda.</p>'}<p class="erro" id="eU" role="alert"></p><button class="bt p" style="width:100%" data-act="unificar" ${S.cadNegado ? 'disabled' : ''}>Unificar o cadastro</button></div>`;
+  $$('[data-par]').forEach(s => s.onchange = () => { pares[s.dataset.par] = s.value; s.blur(); });
+}
+async function unificar() {
+  if (semBanco() || salvando) return; const eU = t => { $('#eU').textContent = t; }, v = Object.values(pares).filter(Boolean); if (new Set(v).size < v.length) return eU('Duas pessoas da regência estão ligadas ao mesmo nome da sonoplastia. Corrija uma delas.');
+  const P = unir(pares), n = Object.values(P).map(p => norm(p.nome)), rep = Object.values(P).find((p, i) => n.indexOf(norm(p.nome)) !== i); if (rep) return eU(`Há dois cadastros separados com o nome ${rep.nome}. Junte os dois.`);
+  salvando = true; try { await refP.set(P); toast(`Cadastro unificado: ${pl(Object.keys(P).length, 'pessoa', 'pessoas')}`); } catch (e) { eU(/permission/i.test(e?.code + ' ' + e?.message) ? 'O Firebase recusou. Publique as regras novas e tente de novo.' : 'Não foi salvo. Verifique a internet e tente de novo.'); } finally { salvando = false; }
+}
+const PAPEIS = [['', 'Usuário', 'Vê a escala e escreve as músicas do próprio dia'], ['dir', 'Diretor', 'Monta a escala da equipe, escreve músicas por outros e troca fotos'], ['master', 'Master', 'Faz tudo e é o único que cadastra pessoas']];
+function abrePessoa(id) { const p = S.pessoas[id]; if (!master()) return; S.form = p ? { id, nome: p.nome, foto: p.foto || '', som: !!p.som, reg: !!p.reg, papel: p.master ? 'master' : p.dsom || p.dreg ? 'dir' : '', dsom: !!p.dsom, dreg: !!p.dreg, senha: '', nova: !p.acesso } : { id: '', nome: '', foto: '', som: S.eq === 'som', reg: S.eq === 'reg', papel: '', dsom: false, dreg: false, senha: '', nova: true }; formPessoa(); }
+function formPessoa(foco) {
+  const F = S.form, p = S.pessoas[F.id], pr = c => `aria-pressed="${!!c}"`, y = dlg.open ? dlg.scrollTop : 0, resta = k => p?.[k] && !F[k] ? lista(k).filter(e => e.data >= hoje() && norm(e.sonoplasta) === norm(p.nome)).length : 0;
+  abrir(`<h3>${F.id ? 'Editar pessoa' : 'Cadastrar pessoa'}</h3><form id="fP" autocomplete="off"><div class="pf"><button type="button" class="fotoN" id="pF" aria-label="${F.foto ? 'Trocar a foto' : 'Escolher foto'}">${F.foto ? `<img src="${esc(F.foto)}" alt="">` : ico('camera')}</button><div><label class="c" for="pN">Nome</label><input type="text" id="pN" maxlength="80" autocomplete="off" value="${esc(F.nome)}"></div></div>
+  <div class="campo"><span class="rot">Equipes</span><div class="dias">${EQS.map(k => `<button type="button" data-eqp="${k}" ${pr(F[k])}>${EQ[k].nome}</button>`).join('')}</div>${EQS.map(k => resta(k) ? `<p class="aviso">Ainda há ${pl(resta(k), 'escala futura', 'escalas futuras')} ${EQ[k].da}. Elas continuam no calendário até você trocar.</p>` : '').join('')}</div>
+  <div class="campo"><span class="rot">Acesso</span><div class="papeis">${PAPEIS.map(([k, t, d]) => `<button type="button" data-papel="${k}" ${pr(F.papel === k)}><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>
+  ${F.papel === 'dir' ? `<div class="campo"><span class="rot">Dirige qual equipe?</span><div class="dias">${EQS.map(k => `<button type="button" data-dir="${k}" ${pr(F['d' + k])}>${EQ[k].nome}</button>`).join('')}</div></div>` : ''}
+  ${F.papel ? `<div class="campo">${F.nova ? `<label class="c" for="pS">Senha de acesso</label><input type="text" id="pS" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(F.senha)}" placeholder="Pelo menos 6 letras ou números"><p class="dica">Anote e passe para a pessoa. Ela não aparece de novo.</p>` : `<span class="rot">Senha de acesso</span><button type="button" class="bt" id="pT">Definir outra senha</button>`}</div>` : ''}
+  <p class="erro" id="eP" role="alert"></p><div class="rod">${F.id ? `<button type="button" class="bt perigo" id="pX">Remover</button>` : ''}<button class="bt p" id="pG">${F.id ? 'Salvar' : 'Cadastrar'}</button></div></form>`); dlg.scrollTop = y;
+  const muda = f => { f(); formPessoa(); }; $('#pN').oninput = e => F.nome = e.target.value; if ($('#pS')) $('#pS').oninput = e => F.senha = e.target.value; if (!F.id && !F.nome && foco !== false && !CELULAR.matches) $('#pN').focus();
+  dlg.querySelectorAll('[data-eqp]').forEach(b => b.onclick = () => muda(() => F[b.dataset.eqp] = !F[b.dataset.eqp]));
+  dlg.querySelectorAll('[data-papel]').forEach(b => b.onclick = () => muda(() => { F.papel = b.dataset.papel; if (F.papel === 'dir' && !F.dsom && !F.dreg) { if (F.som !== F.reg) F[F.som ? 'dsom' : 'dreg'] = true; } }));
+  dlg.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => muda(() => F['d' + b.dataset.dir] = !F['d' + b.dataset.dir]));
+  if ($('#pT')) $('#pT').onclick = () => { muda(() => F.nova = true); $('#pS').focus(); }; $('#pF').onclick = () => escolherFoto(d => { F.foto = d; S.form = F; formPessoa(false); });
+  if ($('#pX')) $('#pX').onclick = () => { S.form = null; tirarPessoa(F.id); }; $('#fP').onsubmit = e => { e.preventDefault(); salvarPessoa(); };
+}
+dlg.addEventListener('close', () => { if (!dlg.open && !$('#rc')) S.form = null; });
+// cria o login do diretor sem derrubar o do master: usa uma segunda instância do Firebase
+async function criarLogin(id, n, senha) {
+  const app = firebase.initializeApp(firebaseConfig, 'cadastro-' + Date.now()), a = app.auth(); await a.setPersistence(firebase.auth.Auth.Persistence.NONE);
+  try { for (let i = 0; ; i++) try { const c = await a.createUserWithEmailAndPassword(emailDe(id, n + i), senha); return { uid: c.user.uid, n: n + i }; } catch (e) { if (e.code !== 'auth/email-already-in-use' || i > 8) throw e; } }
+  finally { a.signOut().catch(() => {}); app.delete?.().catch(() => {}); }
+}
+async function salvarPessoa() {
+  const F = S.form, eP = t => { $('#eP').textContent = t; $('#eP').scrollIntoView({ block: 'nearest' }); }, nome = F.nome.trim().replace(/\s+/g, ' '), antes = S.pessoas[F.id] || null, b = $('#pG');
+  if (!nome) { eP('Digite o nome da pessoa.'); return $('#pN').focus(); }
+  const igual = gente().find(p => p.id !== F.id && [p.nome, ...antigos(p)].some(n => norm(n) === norm(nome))); if (igual) return eP(norm(igual.nome) === norm(nome) ? `${igual.nome} já está no cadastro. Abra o cadastro dela para mudar as equipes.` : `"${nome}" é um nome antigo de ${igual.nome}. Use nome e sobrenome.`);
+  if (F.papel === 'dir' && !F.dsom && !F.dreg) return eP('Escolha qual equipe essa pessoa dirige.'); if (!F.som && !F.reg && !F.papel) return eP('Escolha pelo menos uma equipe.');
+  const cria = F.papel && F.nova; if (cria && F.senha.length < 6) return eP('A senha precisa ter pelo menos 6 letras ou números.'); if (semBanco() || salvando) return;
+  salvando = true; b.disabled = true; b.textContent = 'Salvando…';
+  try {
+    const id = F.id || refP.push().key, d = { dsom: F.papel === 'dir' && F.dsom, dreg: F.papel === 'dir' && F.dreg, master: F.papel === 'master' }, ap = [...new Set([...antigos(antes), ...(antes && norm(antes.nome) !== norm(nome) ? [antes.nome] : [])])].filter(n => norm(n) !== norm(nome));
+    const p = { nome, ...(F.foto ? { foto: F.foto } : {}), ...Object.fromEntries(['som', 'reg'].filter(k => F[k]).map(k => [k, true])), ...Object.fromEntries(Object.keys(d).filter(k => d[k]).map(k => [k, true])), ...(ap.length ? { antes: ap } : {}) }, up = {};
+    if (F.papel || antes?.acesso) { const ac = { pessoa: id, ...(d.master ? { master: true } : {}), ...(d.dsom ? { som: true } : {}), ...(d.dreg ? { reg: true } : {}) }, tem = Object.entries((await banco.ref('acessos').once('value')).val() || {}).filter(([, a]) => a?.pessoa === id).map(([u]) => u);
+      if (cria) { const c = await criarLogin(id, (antes?.acesso || antes?.acessoN || 0) + 1, F.senha); tem.forEach(u => up['acessos/' + u] = null); up['acessos/' + c.uid] = ac; p.acesso = c.n; }
+      else tem.forEach(u => up['acessos/' + u] = F.papel ? ac : null); if (!cria && F.papel) p.acesso = antes.acesso; else if (!F.papel) p.acessoN = antes?.acesso || antes?.acessoN || 0; }
+    if (!p.acessoN) delete p.acessoN; up['pessoas/' + id] = p; await banco.ref().update(up);
+    S.form = null; dlg.close(); toast(F.id ? `Cadastro de ${nome} salvo` : `${nome} entrou no cadastro`);
+  } catch (e) { console.error(e); if ($('#eP')) { b.disabled = false; b.textContent = F.id ? 'Salvar' : 'Cadastrar'; const c = (e?.code || '') + ' ' + (e?.message || ''); eP(/weak-password/.test(c) ? 'O Firebase achou a senha fraca. Use uma maior.' : /operation-not-allowed|admin-restricted/.test(c) ? 'O Firebase não deixa criar logins. Em Authentication, Configurações, ative a criação de contas.' : /too-many/.test(c) ? 'Muitas tentativas. Espere alguns minutos.' : /permission/i.test(c) ? 'O Firebase recusou. Publique as regras novas e entre de novo.' : 'Não foi salvo. Verifique a internet e tente de novo.'); } else erro(e); }
+  finally { salvando = false; }
+}
+function tirarPessoa(id) { const p = S.pessoas[id]; if (!p || !master()) return; const n = EQS.flatMap(k => lista(k)).filter(e => norm(e.sonoplasta) === norm(p.nome) && e.data >= hoje()).length;
+  confirmar(`Remover ${p.nome}?`, n ? `Ainda há ${pl(n, 'escala futura', 'escalas futuras')} com esse nome. Elas continuam no calendário até você trocar.` : 'O histórico de escalas dessa pessoa continua guardado.', 'Remover do cadastro', async () => {
+    try { const ac = p.acesso ? Object.fromEntries(Object.entries((await banco.ref('acessos').once('value')).val() || {}).filter(([, a]) => a?.pessoa === id).map(([u, a]) => ['acessos/' + u, a])) : {}, up = { ['pessoas/' + id]: p, ...ac };
+      await banco.ref().update(Object.fromEntries(Object.keys(up).map(k => [k, null]))); toast(`${p.nome} saiu do cadastro`, () => banco.ref().update(up).catch(erro)); } catch (e) { erro(e); } }); }
 
 // ================== CLIQUES ==================
 const ACT = {
   eq: d => mudarEquipe(d.k), musicas: d => escreverMusicas(d.d), meuNome: () => pedirNome(false), config: () => { location.hash === '#config' ? rota() : location.hash = 'config'; },
   fechar: () => dlg.close(), rever: () => { sess('sonoEntrou', null); abertura(); },
-  sair: () => { S.admin = false; S.papel = ''; auth?.signOut(); uiAdmin(); toast('Você saiu do modo administrador'); SO_ADMIN.includes(S.pg) ? location.hash = 'inicio' : pintar(); },
+  sair: () => { S.acesso = null; auth?.signOut(); uiAdmin(); toast('Você saiu da área da direção'); DIRECAO.includes(S.pg) ? location.hash = 'inicio' : pintar(); },
   ics, zap, png: () => png().catch(e => { console.error(e); toast('Não foi possível gerar a imagem neste navegador.'); }),
   instalar, instalarPorta, copiarLink, pdfAno: escolherPdf, pdf: d => pdf(d.k === 'claro').catch(e => { console.error(e); toast('Não foi possível gerar o PDF neste navegador.'); }),
-  dia: d => verDia(d.d), trocar: d => semBanco() || trocar(d.id), tirar: d => semBanco() || tirar(d.id), tirarPessoa: d => semBanco() || tirarPessoa(d.id),
+  dia: d => verDia(d.d), trocar: d => semBanco() || trocar(d.id), tirar: d => semBanco() || tirar(d.id),
   escalarDia: d => { dlg.close(); S.aba = 'um'; S.modo = 'dia'; S.data = d.d; location.hash = 'montar'; },
   mes: d => animar(() => { S.mes = +d.n; tEscala(); }), ano: d => animar(() => { S.ano += +d.n; tEscala(); }), mesHoje: () => animar(() => { S.mes = agora.getMonth(); S.ano = agora.getFullYear(); tEscala(); }),
   periodo: d => { periodo(d.k); tRanking(true); },
@@ -1393,8 +1496,8 @@ const ACT = {
   aba: d => { S.aba = d.k; tMontar(); }, modo: d => { S.modo = d.k; tMontar(); }, quem: d => { S.quem = d.q; tMontar(); }, sug: d => { S.evento = d.q; tMontar(); },
   rGente: d => { const g = S.rod.gente, i = g.indexOf(d.q); i < 0 ? g.push(d.q) : g.splice(i, 1); tMontar(); }, rTodos: () => { const n = nomes(); S.rod.gente = S.rod.gente.length === n.length ? [] : [...S.rod.gente, ...n.filter(x => !S.rod.gente.includes(x))]; tMontar(); },
   rDia: d => { const g = S.rod.dias, i = g.indexOf(+d.n); i < 0 ? g.push(+d.n) : g.splice(i, 1); tMontar(); }, rPor: d => { S.rod.por = d.k; tMontar(); },
-  salvar: () => { const ds = diasDe(S.data, S.modo); salvarItens(ds.map(data => ({ data, sonoplasta: S.quem, evento: S.evento.trim() })), `${pl(ds.length, 'dia marcado', 'dias marcados')} para ${S.quem}`); },
-  foto: d => semBanco() || fotoPessoa(d.id), fotoNova: () => escolherFoto(f => { S.fotoNova = f; tEquipe(); $('#novo').focus(); }), trazerFotos: () => trazerFotos().catch(erro),
+  salvar: () => { const ds = diasDe(S.data, S.modo).filter(d => !naOutra(S.quem, d)); salvarItens(ds.map(data => ({ data, sonoplasta: S.quem, evento: S.evento.trim() })), `${pl(ds.length, 'dia marcado', 'dias marcados')} para ${S.quem}`); },
+  foto: d => semBanco() || fotoPessoa(d.id), pessoa: d => abrePessoa(d.id || ''), unificar,
   modelo: () => baixarModelo().catch(e => { console.error(e); toast('Não foi possível gerar o modelo. Verifique a internet e tente de novo.'); }),
   impModo: d => { S.impModo = d.k; previa(); }, importar, impLimpar: () => { S.imp = null; tMontar(); },
   salvarRod: () => { const P = plano(); salvarItens(P, `Rodízio salvo: ${pl(P.length, 'escala', 'escalas')}`); }
@@ -1415,7 +1518,7 @@ function volume(v) {
 }
 function subir() { if (indo || subindo) return; fader.classList.remove('parado'); Som.iniciar(); if (CALMO) return volume(1); const v0 = vol, t0 = performance.now(); const f = n => { const k = Math.min(1, (n - t0) / 2300); volume(v0 + (1 - v0) * (k * k * (3 - 2 * k))); subindo = k < 1 && !indo ? requestAnimationFrame(f) : 0; }; subindo = requestAnimationFrame(f); }
 function passar() {
-  indo = true; subindo = 0; const v = $('#veu'), fim = () => { sess('sonoEntrou', '1'); guarda('sonoAbertura', hoje()); ab.hidden = true; $('#app').inert = false; Som.fim(); cenaNoPainel(); escolher(() => { if (irAdmin) { irAdmin = false; if (S.admin) location.hash = 'config'; else { S.destino = 'config'; login(); } } }); };
+  indo = true; subindo = 0; const v = $('#veu'), fim = () => { sess('sonoEntrou', '1'); guarda('sonoAbertura', hoje()); ab.hidden = true; $('#app').inert = false; Som.fim(); cenaNoPainel(); escolher(() => { if (irAdmin) { irAdmin = false; if (direcao()) location.hash = 'config'; else { S.destino = 'config'; login(); } } }); };
   if (CALMO || !Cena.ok) { Cena.amp = 1; setTimeout(fim, 500); return; }
   setTimeout(() => { ab.classList.add('indo'); const t0 = performance.now();
     const f = n => { const k = Math.min(1, (n - t0) / 1900); Cena.entrar = k; v.style.opacity = Math.max(0, (k - .62) / .38);
