@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="802f369feafe">
+<meta name="versao" content="ba00cd4c4891">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -479,6 +479,14 @@ nav a{position:relative}.ponto{position:absolute;width:10px;height:10px;border-r
 .av-l{display:grid;gap:16px;margin:18px 0 8px}.av-l>div{display:flex;gap:14px}.av-l svg.i{flex:none;width:22px;height:22px;margin-top:2px;color:var(--lampada)}.av-l p{color:var(--mudo);line-height:1.4}.av-l b{display:block;color:var(--tinta)}
 .cul{margin-top:18px}.cul.chama{margin-bottom:0}.cul h3{margin-bottom:8px}.cul>p{color:#d5cff5;margin-bottom:14px;max-width:60ch}.cul form{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.cul form>div{flex:0 1 190px}.cul input{width:100%}
 @media(max-width:560px){.av-p>div:not(.av-b){flex:1 1 60%}.av-b{width:100%}.av-b .bt{flex:1;width:auto}.cul form>div{flex:1 1 40%;min-width:0}.cul form .bt{width:100%}}
+.dt-in{position:relative;display:block;min-width:0;height:48px;overflow:hidden;border:1px solid var(--linha);border-radius:10px;background:var(--cabine)}.dt-in:focus-within{outline:2px solid var(--lampada);outline-offset:2px}
+.dt-in input{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;height:100%;min-height:0;margin:0;padding:0 14px;border:0;border-radius:0;background:none;text-align:left}.dt-in input:focus{outline:0}.dt-in input::-webkit-date-and-time-value{text-align:left;margin:0}
+.ios .dt-in.vz::after{content:'Escolher';position:absolute;left:14px;top:0;line-height:46px;color:var(--mudo);pointer-events:none}
+#trF{display:flex;gap:12px;margin:12px 0 8px}#trF>div{flex:1 1 0;min-width:0;max-width:320px}#trN{height:48px}.tr-q{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mudo)}.tr-q button{min-height:44px;color:var(--lampada);font-weight:600}
+@media(max-width:560px){.cul form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cul form .bt{grid-column:1/-1}}
+.ios .dt-in.vz input{color:transparent}
+@media(max-width:560px){.usu .o{gap:6px;white-space:nowrap}.usu .o svg.i{width:16px;height:16px}.usu{column-gap:10px}.usu .av{margin-right:4px}.usu .v{font-size:13px!important}.usu .o{font-size:13.5px!important}}
+@media(max-width:700px){.usu .q{grid-column:2!important;grid-row:1}.usu .v{grid-column:3;grid-row:1;align-self:start;padding-top:2px;color:var(--mudo)}.usu .o{grid-column:2/4!important;grid-row:2}}
 </style>
 </head>
 <body>
@@ -1017,7 +1025,7 @@ function conectar() {
     // cadastros antigos, separados por equipe: só servem até o master unificar
     let leu = false; const antigosDe = () => { if (leu) return; leu = true; EQS.forEach(k => db.ref(EQ[k].caminho[1]).on('value', s => { S.t[k].antigo = s.val() || {}; S.t[k].veio = true; chegou(); }, () => { S.t[k].veio = true; chegou(); })); };
     refP.on('value', s => { S.cad = s.val() || {}; S.cadNegado = false; if (!unificado()) antigosDe(); chegou(); cadVeio = true; marcarUso(); acertaAvisos(); }, () => { S.cad = null; S.cadNegado = true; antigosDe(); chegou(); });
-    banco.ref('config').on('value', s => { S.conf = s.val() || {}; acertaAvisos(); if (S.pg === 'config' && !/^c(Dom|Qua)$/.test(document.activeElement?.id || '')) tConfig(); if (S.pg === 'inicio') pintaAvisos(); }, () => { S.conf = null; });
+    banco.ref('config').on('value', s => { S.conf = s.val() || {}; acertaAvisos(); if (S.pg === 'config') tConfig(); if (S.pg === 'inicio') pintaAvisos(); }, () => { S.conf = null; });
     banco.ref('trocas').on('value', s => { const antes = S.trocas; S.trocas = s.val() || {}; S.trNegado = false; avisaTrocas(antes); pintar(); }, () => { S.trocas = null; S.trNegado = true; pintar(); });
     refX = db.ref('participacoes'); refX.on('value', s => { S.part = s.val() || {}; S.partNegado = false; Object.entries(S.rascP).forEach(([d, r]) => { if (r.nome.trim() === (S.part[d]?.nome || '') && r.musica.trim() === (S.part[d]?.musica || '')) delete S.rascP[d]; }); guardaDados(); pintar(); }, () => { S.partNegado = true; pintar(); });
     refM.on('value', s => { S.mus = s.val() || {}; S.musNegado = false; guardaDados(); pintar(); }, () => { S.musNegado = true; pintar(); });
@@ -1048,8 +1056,10 @@ function marcarUso() {
   usoQual = id; usoEm = agora; const foi = () => guarda('sonoUso', JSON.stringify(u)), k = `uso/${id}/${u.ap}`; banco.ref().update(up).then(foi, () => { if (!up[k]?.agsom && !up[k]?.agreg) return; const { agsom, agreg, ...sem } = up[k]; banco.ref().update({ ...up, [k]: sem }).then(foi, () => {}); }); // sem as regras novas, o banco recusa e o app segue normal
 }
 function marcaAgenda(k) { let u = {}; try { u = JSON.parse(le('sonoUso')) || {}; } catch {} const id = (S.eu && pessoaDe(S.eu)?.id) || ''; if (!id) return; if (u.id && u.id !== id) u = { ...u, agsom: 0, agreg: 0 }; u['ag' + k] = Date.now(); guarda('sonoUso', JSON.stringify(u)); usoEm = 0; marcarUso(); }
-document.addEventListener('visibilitychange', () => { marcarUso(); if (!document.hidden && S.usoNegado) ouvirUso(); });
-function ouvirUso() { refUso?.off(); refUso = null; S.uso = null; S.usoNegado = false; if (!master() || !banco) return;
+document.addEventListener('visibilitychange', () => { marcarUso(); if (!document.hidden && (S.usoNegado || (S.uso && !S.push && master()))) ouvirUso(); });
+let refPush = null;
+function ouvirUso() { refUso?.off(); refPush?.off(); refUso = refPush = null; S.uso = S.push = null; S.usoNegado = false; if (!master() || !banco) return;
+  refPush = banco.ref('push'); refPush.on('value', s => { S.push = s.val() || {}; pintarUso(); }, () => { S.push = null; pintarUso(); });
   refUso = banco.ref('uso'); refUso.on('value', s => { S.uso = s.val() || {}; S.usoNegado = false; pintarUso(); }, () => { S.usoNegado = true; pintarUso(); }); }
 const pintarUso = () => { if (S.pg === 'usuarios' || S.pg === 'config') TELAS[S.pg](false); };
 const semBanco = () => { if (refE) return false; toast('Sem conexão com o banco de dados. Verifique a internet e recarregue.'); return true; };
@@ -1120,15 +1130,20 @@ function uiAdmin() { $$('.so-adm').forEach(b => b.hidden = !direcao()); $$('.eng
 const CELULAR = matchMedia('(max-width: 940px)'); CELULAR.addEventListener?.('change', () => cenaNoPainel()); // no celular o Início começa pelos nomes, sem a igreja
 function cenaNoPainel() { if (!$('#abertura').hidden) return; if (S.pg === 'inicio' && !CELULAR.matches) { Cena.montar($('#heroi'), 'heroi'); Cena.entrar = 0; Cena.alvo = 1; if (CALMO) Cena.amp = 1; Cena.ligar(); } else Cena.desligar(); }
 const irDestino = () => { const d = S.destino || 'config'; S.destino = ''; location.hash === '#' + d ? rota() : location.hash = d; };
+let confPend = false; // não redesenha a página enquanto a pessoa escreve ou escolhe a data
+const naConf = () => /^(cDom|cQua|trN|trD)$/.test(document.activeElement?.id || '');
+document.addEventListener('focusout', () => { if (confPend) setTimeout(() => { if (confPend && !naConf()) { confPend = false; if (S.pg === 'config') tConfig(); } }, 400); });
 function tConfig() {
+  if (naConf()) { confPend = true; pintaTrocasDir(); return; }
   const C = conflitos(), d = EQS.filter(k => pode(k)).map(k => EQ[k].nome);
   $('#pg-config').innerHTML = `<div class="cab"><div><h2>Configurações</h2><p>${master() ? 'Você entrou como master e pode mudar tudo.' : `Você dirige ${d.length > 1 ? 'a Sonoplastia e a Regência' : 'a ' + d[0]}. Também pode passar e mudar as músicas de qualquer dia, tocando no dia na Escala.`}</p></div></div>
   ${master() && !unificado() ? `<div class="painel chama"><h3>Falta unificar o cadastro</h3><p>${S.cadNegado ? 'Antes, publique as regras novas no Firebase. Depois volte aqui.' : 'Junte quem está na sonoplastia e na regência em um cadastro só. Leva um minuto.'}</p>${S.cadNegado ? '' : '<a class="bt p" href="#equipe">Unificar agora</a>'}</div>` : ''}
   ${C.length ? `<div class="painel chama"><h3>${pl(C.length, 'conflito de agenda', 'conflitos de agenda')}</h3><p>${C.length > 1 ? 'Estas pessoas estão' : 'Esta pessoa está'} nas duas equipes no mesmo dia. Toque para trocar.</p>${C.slice(0, 8).map(c => `<button class="lin" data-act="dia" data-d="${c.data}" style="grid-template-columns:62px auto minmax(0,1fr)"><div class="dt">${p2(D(c.data).getDate())}<small>${DIA[D(c.data).getDay()]}, ${MES[D(c.data).getMonth()].slice(0, 3).toLowerCase()}</small></div>${av(c.nome)}<b>${esc(c.nome)}</b></button>`).join('')}${C.length > 8 ? `<p class="vazio">E mais ${C.length - 8}.</p>` : ''}</div>` : ''}
   <div class="es-op ${master() ? 'tres' : ''}"><a href="#montar">${ico('montar')}<b>Montar escala</b><span>Uma pessoa por vez, rodízio ou planilha</span></a><a href="#equipe">${ico('gente')}<b>${master() ? 'Pessoas' : 'Fotos da equipe'}</b><span>${master() ? 'Cadastrar, definir equipes e dar acesso aos diretores' : 'Trocar a foto de quem é da sua equipe'}</span></a>${master() ? `<a href="#usuarios">${ico('uso')}<b>Usuários</b><span>${S.uso && unificado() ? `${gente().filter(p => usoDe(p.id).app).length} de ${gente().length} com o app instalado` : 'Quem instalou e o último acesso de cada um'}</span></a>` : ''}</div>
-  ${S.trNegado ? '<p class="aviso" style="margin-top:18px">Falta publicar as regras novas no Firebase. Sem elas, ninguém consegue pedir troca.</p>' : ''}${painelTrocas()}
-  ${painelCultos()}<button class="bt" style="margin-top:22px" data-act="sair">${ico('sair')}Sair</button>`;
+  ${S.trNegado ? '<p class="aviso" style="margin-top:18px">Falta publicar as regras novas no Firebase. Sem elas, ninguém consegue pedir troca.</p>' : ''}${painelCultos()}${painelTrocas()}
+  <button class="bt" style="margin-top:22px" data-act="sair">${ico('sair')}Sair</button>`;
   if ($('#fC')) { $('#fC').onsubmit = salvaCultos; $('#fC').oninput = () => S.rCul = { dom: $('#cDom').value, qua: $('#cQua').value }; }
+  if ($('#trF')) { $('#trF').onsubmit = e => { e.preventDefault(); $('#trN').blur(); }; $('#trF').oninput = () => { S.trB = { n: $('#trN').value, d: $('#trD').value }; S.trT = false; pintaTrocasDir(); }; pintaTrocasDir(); }
 }
 // cada diretor tem o próprio login. O e-mail é montado pelo app: a pessoa só digita a senha
 const emailDe = (id, n) => `p-${id}-${n}@${ADMIN_EMAIL.split('@')[1]}`.toLowerCase();
@@ -1164,14 +1179,14 @@ function mudarEquipe(k) {
 let depoisEscolha = null, passoNome = null;
 const marca = '<svg class="p-marca" viewBox="0 0 64 62" aria-hidden="true"><use href="#marca"/></svg>';
 function fimEscolha() { passoNome = null; $('#escolha').hidden = true; $('#app').inert = false; ajustaEquipe(); if (S.pg) TELAS[S.pg](true); const f = depoisEscolha; depoisEscolha = null; f?.();
-  if (S.eu && !le('usoAviso2')) { guarda('usoAviso2', '1'); setTimeout(() => toast('Novidade: o responsável pelo app vê se você instalou, quando abriu e se pôs a escala na agenda.', null, 9000), 1500); } }
+  if (S.eu && !le('usoAviso2')) { guarda('usoAviso2', '1'); setTimeout(() => toast('Novidade: o responsável pelo app vê se você instalou, quando abriu, se pôs a escala na agenda e se ligou os avisos.', null, 9000), 1500); } }
 function escolher(fn) { depoisEscolha = fn; !S.eu && !le('semNome') ? pedirNome(true) : fimEscolha(); }
 function pedirNome(entrada) { passoNome = { entrada, nome: S.eu }; const el = $('#escolha'); el.hidden = false; el.scrollTop = 0; $('#app').inert = true; pintaNomes(); }
 function pintaNomes() {
   const P = passoNome, el = $('#escolha'), N = gente().map(p => p.nome), y = el.scrollTop, foco = el.contains(document.activeElement) ? document.activeElement.dataset.nome : '', T = Object.values(S.t); if (P.nome && !N.includes(P.nome)) P.nome = '';
   el.innerHTML = `<div class="es-cx es-quem">${P.entrada ? marca : `<button class="volta" id="qVolta">${ico('esq')}Voltar</button>`}<h2>Quem é você?</h2><p>Toque na sua foto e depois em Avançar.</p>
     ${N.length ? `<div class="es-gente">${N.map(n => `<button data-nome="${esc(n)}" aria-pressed="${n === P.nome}">${av(n)}<b>${esc(n)}</b></button>`).join('')}</div>` : `<p class="es-vazio">${T.every(t => t.falhou) ? 'Sem conexão. Verifique a internet.' : T.every(t => t.pronto) ? 'Ninguém foi cadastrado ainda.' : 'Carregando os nomes…'}</p>`}
-    <div class="es-pe"><button class="bt p" id="qVai" ${P.nome ? '' : 'disabled'}>Avançar</button><button class="es-so" id="qSo">${P.entrada ? 'Meu nome não está aqui, só quero ver' : 'Ficar sem nome neste aparelho'}</button><p class="es-nota">O responsável pelo app vê se você instalou, quando abriu pela última vez e se pôs a escala na agenda.</p></div></div>`;
+    <div class="es-pe"><button class="bt p" id="qVai" ${P.nome ? '' : 'disabled'}>Avançar</button><button class="es-so" id="qSo">${P.entrada ? 'Meu nome não está aqui, só quero ver' : 'Ficar sem nome neste aparelho'}</button><p class="es-nota">O responsável pelo app vê se você instalou, quando abriu pela última vez, se pôs a escala na agenda e se ligou os avisos.</p></div></div>`;
   el.scrollTop = y;
   el.querySelectorAll('[data-nome]').forEach(b => { b.onclick = () => { P.nome = b.dataset.nome; el.querySelectorAll('[data-nome]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#qVai').disabled = false; }; if (foco && b.dataset.nome === foco) b.focus({ preventScroll: true }); });
   $('#qVai').onclick = () => souEu(P.nome); $('#qSo').onclick = () => souEu(''); if ($('#qVolta')) $('#qVolta').onclick = fimEscolha;
@@ -1356,7 +1371,12 @@ function cancelarTroca(id) { if (semBanco()) return; const T = firebase.database
 const linhaTroca = (t, novo) => { const mo = motivoTroca(t), s = mo ? 'não vale mais' : { aberta: 'esperando', aceita: 'aceita', recusada: 'recusada', cancelada: 'cancelada' }[t.st]; return `<button class="item tr-l ${novo === true ? 'nova' : ''}" data-act="troca" data-id="${esc(t.id)}">${av(nomeId(t.de))}<div><b>${esc(curto(nomeId(t.de)))} com ${esc(curto(nomeId(t.para)))}</b><small>${diaTr(t.data)}${t.data2 ? ` por ${diaTr(t.data2)}` : ''}</small></div><span class="${mo ? '' : t.st}">${s}</span></button>`; };
 function listaTrocas() { S.tr = ''; const T = minhasTrocas().slice(0, 40), N = new Set(T.filter(temNovo).map(t => t.id)), A = T.filter(emAberto), R = T.filter(t => !A.includes(t)), L = X => X.map(t => linhaTroca(t, N.has(t.id))).join('');
   abrir(`<h3>Minhas trocas</h3>${A.length ? `<h4>Sem resposta</h4>${L(A)}` : ''}${R.length ? `<h4>Resolvidas</h4>${L(R)}` : ''}${T.length ? '' : '<p class="vazio">Você ainda não tem trocas.</p>'}`); R.forEach(marcaVisto); pintaPedidos(); }
-function painelTrocas() { const L = trs().filter(t => pode(t.eq)).slice(0, 8); return L.length ? `<div class="painel tr-p"><h3>Trocas entre a equipe</h3>${L.map(linhaTroca).join('')}</div>` : ''; }
+const trDir = () => trs().filter(t => pode(t.eq));
+function painelTrocas() { if (!trDir().length) return ''; const b = S.trB ||= { n: '', d: '' };
+  return `<div class="painel tr-p"><h3>Trocas entre a equipe</h3><form id="trF" role="search"><div><label class="c" for="trN">Nome</label><input type="text" id="trN" autocomplete="off" placeholder="De quem?" value="${esc(b.n)}"></div><div><label class="c" for="trD">Data</label>${campoDt('date', 'trD', b.d)}</div></form><div id="trL"></div></div>`; }
+function pintaTrocasDir() { const el = $('#trL'), b = S.trB; if (!el) return; const q = norm(b.n), com = !!(q || b.d);
+  const L = trDir().filter(t => (!q || [t.de, t.para].some(i => norm(nomeId(i)).includes(q))) && (!b.d || t.data === b.d || t.data2 === b.d)), V = S.trT ? L : L.slice(0, 8);
+  el.innerHTML = `${com ? `<div class="tr-q"><span role="status">${L.length ? pl(L.length, 'troca', 'trocas') : 'Nenhuma troca encontrada'}</span><button data-act="trLimpa">Limpar pesquisa</button></div>` : ''}${V.map(linhaTroca).join('')}${L.length > V.length ? `<button class="bt larga" style="margin-top:14px" data-act="trMais">Ver todas (${L.length})</button>` : ''}`; }
 
 // ================== AVISOS NO CELULAR ==================
 // O aparelho se inscreve em push/{pessoa}/{aparelho}. Quem envia são as funções da pasta functions, no Firebase.
@@ -1407,10 +1427,14 @@ function verAvisos() {
   ${!AVISA ? `<p class="aviso">${IPHONE || APARELHO === 'iPad' ? 'Este iPhone não recebe avisos de apps instalados pelo navegador. Atualize o iOS para a versão 16.4 ou mais nova.' : 'Este navegador não recebe avisos. Use o Chrome.'}</p>` : bloq ? `<p class="aviso">Os avisos estão bloqueados. ${IPHONE ? 'Abra Ajustes, toque em Notificações, depois em Escala, e ligue Permitir Notificações.' : ANDROID ? 'Segure o ícone do Escala, toque em Informações do app e em Notificações, e permita.' : 'Clique no ícone ao lado do endereço do site e permita as notificações.'} Depois volte aqui.</p>` : liga ? '<button class="bt larga" data-act="avDesliga">Desligar os avisos</button><p class="dica">Não chegou? Veja se o celular não está em Não perturbe.</p>' : `<button class="bt p larga" data-act="avLiga">Ligar avisos</button>${cel ? '<p class="dica">O celular vai perguntar se pode mostrar notificações. Toque em Permitir.</p>' : ''}`}`);
 }
 const cultos = () => S.conf?.cultos || {};
+// no iPhone, o campo de data ou hora vazio não mostra nada e pode passar da caixa: a borda fica por fora e ele ganha um texto
+const campoDt = (tipo, id, v) => `<span class="dt-in ${v ? '' : 'vz'}"><input type="${tipo}" id="${id}" value="${esc(v || '')}" ${tipo === 'time' ? 'step="300"' : ''}></span>`;
+if (IPHONE || APARELHO === 'iPad') document.documentElement.classList.add('ios');
+document.addEventListener('input', e => e.target.parentElement?.classList.contains('dt-in') && e.target.parentElement.classList.toggle('vz', !e.target.value));
 function painelCultos() {
   if (!master() || !S.conf) return ''; const c = S.rCul || cultos();
   return `<div class="painel cul ${cultos().dom && cultos().qua ? '' : 'chama'}"><h3>Avisos no celular</h3>${S.conf.vapid ? '' : '<p class="aviso">Falta instalar o envio no Firebase. Veja a parte 3 do COMO PUBLICAR.</p>'}<p>Coloque a hora dos cultos. No domingo e na quarta, quem está na escala é avisado 4 horas antes.</p>
-  <form id="fC"><div><label class="c" for="cDom">Culto de domingo</label><input type="time" step="300" id="cDom" value="${esc(c.dom || '')}"></div><div><label class="c" for="cQua">Culto de quarta</label><input type="time" step="300" id="cQua" value="${esc(c.qua || '')}"></div><button class="bt p">Salvar horários</button></form></div>`;
+  <form id="fC"><div><label class="c" for="cDom">Culto de domingo</label>${campoDt('time', 'cDom', c.dom)}</div><div><label class="c" for="cQua">Culto de quarta</label>${campoDt('time', 'cQua', c.qua)}</div><button class="bt p">Salvar horários</button></form></div>`;
 }
 async function salvaCultos(e) {
   e.preventDefault(); if (semBanco()) return; const v = { dom: $('#cDom').value || null, qua: $('#cQua').value || null }; document.activeElement?.blur();
@@ -1761,7 +1785,7 @@ async function salvarPessoa() {
 }
 function tirarPessoa(id) { const p = S.pessoas[id]; if (!p || !master()) return; const n = EQS.flatMap(k => lista(k)).filter(e => norm(e.sonoplasta) === norm(p.nome) && e.data >= hoje()).length;
   confirmar(`Remover ${p.nome}?`, n ? `Ainda há ${pl(n, 'escala futura', 'escalas futuras')} com esse nome. Elas continuam no calendário até você trocar.` : 'O histórico de escalas dessa pessoa continua guardado.', 'Remover do cadastro', async () => {
-    try { const ac = p.acesso ? Object.fromEntries(Object.entries((await banco.ref('acessos').once('value')).val() || {}).filter(([, a]) => a?.pessoa === id).map(([u, a]) => ['acessos/' + u, a])) : {}, up = { ['pessoas/' + id]: p, ...ac, ...(S.uso?.[id] ? { ['uso/' + id]: S.uso[id] } : {}) };
+    try { const ac = p.acesso ? Object.fromEntries(Object.entries((await banco.ref('acessos').once('value')).val() || {}).filter(([, a]) => a?.pessoa === id).map(([u, a]) => ['acessos/' + u, a])) : {}, up = { ['pessoas/' + id]: p, ...ac, ...(S.uso?.[id] ? { ['uso/' + id]: S.uso[id] } : {}), ...Object.fromEntries(Object.keys(S.push?.[id] || {}).map(a => [`push/${id}/${a}`, S.push[id][a]])) };
       await banco.ref().update(Object.fromEntries(Object.keys(up).map(k => [k, null]))); toast(`${p.nome} saiu do cadastro`, () => banco.ref().update(up).catch(erro)); } catch (e) { erro(e); } }); }
 
 // ================== USUÁRIOS (painel do master) ==================
@@ -1770,21 +1794,21 @@ const horaDe = ms => { const d = new Date(ms); return `${p2(d.getHours())}:${p2(
 const dataDe = ms => { const [a, m, d] = isoDe(ms).split('-'); return `${d}/${m}/${a}`; };
 function quando(ms) { const n = -falta(isoDe(ms)); return n <= 0 ? `Hoje, ${horaDe(ms)}` : n === 1 ? `Ontem, ${horaDe(ms)}` : n < 7 ? `Há ${n} dias` : dataDe(ms); }
 function usoDe(id) { const L = Object.values(S.uso?.[id] || {}).filter(x => x?.visto).sort((a, b) => b.visto - a.visto), min = v => v.length ? Math.min(...v) : 0;
-  return { L, visto: L[0]?.visto || 0, app: min(L.map(x => x.app).filter(Boolean)), desde: min(L.map(x => x.desde)), n: L.reduce((a, x) => a + (x.n || 1), 0), agsom: Math.max(0, ...L.map(x => x.agsom || 0)), agreg: Math.max(0, ...L.map(x => x.agreg || 0)) }; }
+  return { L, visto: L[0]?.visto || 0, app: min(L.map(x => x.app).filter(Boolean)), desde: min(L.map(x => x.desde)), n: L.reduce((a, x) => a + (x.n || 1), 0), agsom: Math.max(0, ...L.map(x => x.agsom || 0)), agreg: Math.max(0, ...L.map(x => x.agreg || 0)), avisos: Object.values(S.push?.[id] || {}).filter(x => x?.e).length }; }
 const ondeUsa = u => u.app ? `App no ${(u.L.find(x => x.app).tipo + '').replace('Computador', 'computador')}` : u.L.length ? `Navegador, no ${(u.L[0].tipo + '').replace('Computador', 'computador')}` : 'Ainda não entrou';
-const FU = [['todos', 'Todos', () => true], ['app', 'Instalaram', u => u.app], ['semana', 'Abriram em 7 dias', u => u.visto && Date.now() - u.visto < 6048e5], ['agenda', 'Puseram na agenda', u => u.agsom || u.agreg], ['nav', 'Só no navegador', u => u.L.length && !u.app], ['nunca', 'Não entraram', u => !u.L.length]];
+const FU = [['todos', 'Todos', () => true], ['app', 'Instalaram', u => u.app], ['nav', 'Só no navegador', u => u.L.length && !u.app], ['nunca', 'Não entraram', u => !u.L.length], ['agenda', 'Puseram na agenda', u => u.agsom || u.agreg], ['avisos', 'Avisos ligados', u => u.avisos]];
 function tUsuarios(entrou) {
   const el = $('#pg-usuarios'); if (!master()) { el.innerHTML = ''; return; } if (entrou === true && S.usoNegado) ouvirUso();
   const G = gente().map(p => ({ p, u: usoDe(p.id) })).sort((a, b) => b.u.visto - a.u.visto || a.p.nome.localeCompare(b.p.nome, 'pt-BR')), f = FU.find(x => x[0] === S.fu) || FU[0], V = G.filter(x => f[2](x.u));
   const aviso = !unificado() ? 'Antes, unifique o cadastro em Pessoas.' : S.usoNegado ? 'Falta publicar as regras novas no Firebase. Sem elas, o app não registra os acessos.' : !S.uso ? 'Carregando os acessos…' : '';
   el.innerHTML = `<a class="volta" href="#config">${ico('esq')}Configurações</a><div class="cab"><div><h2>Usuários</h2><p>Quem já instalou o app e quando cada um abriu pela última vez. Toque na pessoa para ver os detalhes.</p></div></div>
-  ${aviso ? `<p class="aviso">${aviso}</p>` : `<div class="fu" role="group" aria-label="Filtrar usuários">${FU.map(([k, t, c]) => `<button data-act="fu" data-k="${k}" aria-pressed="${k === f[0]}"><b>${G.filter(x => c(x.u)).length}</b>${t}</button>`).join('')}</div>
-  <div class="painel us">${V.map(({ p, u }) => `<button class="usu" data-act="usuario" data-id="${esc(p.id)}">${av(p.nome)}<span class="q"><b>${esc(p.nome)}</b><small>${EQS.filter(k => p[k]).map(k => EQ[k].nome).join(' e ') || 'Sem equipe'}${papel(p) ? `, ${papel(p).toLowerCase()}` : ''}</small></span><span class="o ${u.app ? 'sim' : ''}">${u.app ? ico('celular') : ''}${ondeUsa(u)}${u.agsom || u.agreg ? `<i class="ag" title="Pôs a escala na agenda do celular">${ico('cal')}<i class="sr">, pôs na agenda</i></i>` : ''}</span><span class="v">${u.visto ? quando(u.visto) : ''}</span>${ico('dir')}</button>`).join('') || '<p class="vazio">Ninguém neste grupo.</p>'}</div>
+  ${aviso ? `<p class="aviso">${aviso}</p>` : `<div class="fu" role="group" aria-label="Filtrar usuários">${FU.map(([k, t, c]) => `<button data-act="fu" data-k="${k}" aria-pressed="${k === f[0]}"><b>${k === 'avisos' && !S.push ? '?' : G.filter(x => c(x.u)).length}</b>${t}</button>`).join('')}</div>${S.push ? '' : '<p class="aviso">Para ver quem ligou os avisos, falta publicar as regras novas no Firebase.</p>'}
+  <div class="painel us">${V.map(({ p, u }) => `<button class="usu" data-act="usuario" data-id="${esc(p.id)}">${av(p.nome)}<span class="q"><b>${esc(p.nome)}</b><small>${EQS.filter(k => p[k]).map(k => EQ[k].nome).join(' e ') || 'Sem equipe'}${papel(p) ? `, ${papel(p).toLowerCase()}` : ''}</small></span><span class="o ${u.app ? 'sim' : ''}">${u.app ? ico('celular') : ''}${ondeUsa(u)}${u.agsom || u.agreg ? `<i class="ag" title="Pôs a escala na agenda do celular">${ico('cal')}<i class="sr">, pôs na agenda</i></i>` : ''}${u.avisos ? `<i class="ag" title="Avisos ligados">${ico('sino')}<i class="sr">, avisos ligados</i></i>` : ''}</span><span class="v">${u.visto ? quando(u.visto) : ''}</span>${ico('dir')}</button>`).join('') || '<p class="vazio">Ninguém neste grupo.</p>'}</div>
   <p class="vazio">O registro começou em 29/12/2026. Quem já tinha o app aparece aqui assim que abrir de novo. A agenda só conta para quem tocar no botão da agenda daqui para a frente.</p>`}`;
 }
 function verUsuario(id) {
   const p = S.pessoas[id]; if (!p || !master()) return; const u = usoDe(id), prox = EQS.flatMap(k => p[k] ? lista(k).filter(e => e.data >= hoje() && norm(e.sonoplasta) === norm(p.nome)) : []).sort((a, b) => a.data.localeCompare(b.data))[0];
-  const L = [['Último acesso', u.visto ? `${dataDe(u.visto)}, ${horaDe(u.visto)}` : 'Ainda não entrou'], ['App instalado', u.app ? `Sim, desde ${dataDe(u.app)}` : u.L.length ? 'Não, usa pelo navegador' : 'Não'], ...(u.L.length ? [['Primeiro acesso', dataDe(u.desde)], ['Vezes que abriu', u.n]] : []), ['Agenda do celular', u.agsom || u.agreg ? EQS.filter(k => u['ag' + k]).map(k => `${EQ[k].nome}, em ${dataDe(u['ag' + k])}`).join(' e ') : 'Ainda não pôs'],
+  const L = [['Último acesso', u.visto ? `${dataDe(u.visto)}, ${horaDe(u.visto)}` : 'Ainda não entrou'], ['App instalado', u.app ? `Sim, desde ${dataDe(u.app)}` : u.L.length ? 'Não, usa pelo navegador' : 'Não'], ...(u.L.length ? [['Primeiro acesso', dataDe(u.desde)], ['Vezes que abriu', u.n]] : []), ['Agenda do celular', u.agsom || u.agreg ? EQS.filter(k => u['ag' + k]).map(k => `${EQ[k].nome}, em ${dataDe(u['ag' + k])}`).join(' e ') : 'Ainda não pôs'], ['Avisos no celular', !S.push ? 'Falta publicar as regras' : u.avisos ? `Ligados${u.avisos > 1 ? ` em ${u.avisos} aparelhos` : ''}` : 'Desligados'],
     ['Equipe', EQS.filter(k => p[k]).map(k => EQ[k].nome).join(' e ') || 'Sem equipe'], ['Permissão', papel(p) || 'Usuário'], ['Foto', p.foto ? 'Tem foto' : 'Sem foto'], ['Próxima escala', prox ? `${DIA[D(prox.data).getDay()]}, ${curta(prox.data)}` : 'Nenhuma marcada']];
   abrir(`<div class="us-t">${av(p.nome)}<h3>${esc(p.nome)}</h3></div><dl class="us-d">${L.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
   ${u.L.length > 1 ? `<h4>Aparelhos</h4><dl class="us-d">${u.L.map(x => `<div><dt>${esc(x.tipo)}${x.app ? ', app instalado' : ', navegador'}</dt><dd>${quando(x.visto)}</dd></div>`).join('')}</dl>` : ''}<button class="bt larga" data-act="pessoa" data-id="${esc(id)}">Editar cadastro</button>`);
@@ -1795,6 +1819,7 @@ const ACT = {
   trNome: d => { dlg.close(); depoisEscolha = () => { if (!S.eu) return; location.hash = 'escala'; verDia(d.d); }; pedirNome(false); }, pedir: d => pedirTroca(d.k, d.id), troca: d => verTroca(d.id), trocas: () => listaTrocas(), trSim: d => responderTroca(d.id, true), trNao: d => responderTroca(d.id, false), trCancela: d => cancelarTroca(d.id),
   edPart: d => { S.edP = d.d; refaz(d.d); $('#paN')?.focus(); }, edPartNao: d => { S.edP = ''; delete S.rascP[d.d]; refaz(d.d); }, tiraPart: d => tiraPart(d.d),
   avisos: () => verAvisos(), avLiga: () => ligarAvisos(), avDesliga: () => desligarAvisos(), avNao: () => { guarda('avisosNao', '1'); pintaAvisos(); toast('Quando quiser, ligue em Minha escala'); },
+  trLimpa: () => { S.trB = { n: '', d: '' }; S.trT = false; tConfig(); }, trMais: () => { S.trT = true; pintaTrocasDir(); },
   fu: d => { S.fu = d.k; tUsuarios(); }, usuario: d => verUsuario(d.id),
   eq: d => mudarEquipe(d.k), musicas: d => escreverMusicas(d.d), meuNome: () => pedirNome(false), config: () => { location.hash === '#config' ? rota() : location.hash = 'config'; },
   fechar: () => dlg.close(), rever: () => { sess('sonoEntrou', null); abertura(); },

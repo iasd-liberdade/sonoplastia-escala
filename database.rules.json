@@ -296,6 +296,7 @@
       }
     },
     "push": {
+      ".read": "auth != null && (auth.token.email === 'admin@sonoplastia-escala.firebaseapp.com' || root.child('acessos').child(auth.uid).child('master').val() === true)",
       "$id": {
         "$ap": {
           ".write": "!newData.exists() || root.child('pessoas').child($id).child('nome').exists()",
