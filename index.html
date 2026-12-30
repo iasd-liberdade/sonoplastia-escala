@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="versao" content="ba00cd4c4891">
+<meta name="versao" content="4d620b4118f1">
 <meta name="theme-color" content="#0C0826">
 <meta name="description" content="Escala da sonoplastia e da regência da Igreja Adventista Liberdade.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -487,6 +487,10 @@ nav a{position:relative}.ponto{position:absolute;width:10px;height:10px;border-r
 .ios .dt-in.vz input{color:transparent}
 @media(max-width:560px){.usu .o{gap:6px;white-space:nowrap}.usu .o svg.i{width:16px;height:16px}.usu{column-gap:10px}.usu .av{margin-right:4px}.usu .v{font-size:13px!important}.usu .o{font-size:13.5px!important}}
 @media(max-width:700px){.usu .q{grid-column:2!important;grid-row:1}.usu .v{grid-column:3;grid-row:1;align-self:start;padding-top:2px;color:var(--mudo)}.usu .o{grid-column:2/4!important;grid-row:2}}
+
+.cor-b{position:relative;height:44px;margin:14px 0 -6px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}.cor-b::before{content:'';position:absolute;inset:17px 0;border-radius:9px;background:linear-gradient(90deg,#FF7F8E 16px,#FFB44A calc(16px + (100% - 32px)*.17),#F2DC5C calc(16px + (100% - 32px)*.31),#7FE07A calc(16px + (100% - 32px)*.45),#5BE0D0 calc(16px + (100% - 32px)*.58),#6CB8FF calc(16px + (100% - 32px)*.71),#A79BFF calc(16px + (100% - 32px)*.84),#F58BEA calc(100% - 16px))}
+.cor-b input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.cor-b i{position:absolute;top:6px;left:calc((100% - 32px)*var(--x)/100);width:32px;height:32px;border-radius:50%;background:var(--k);border:4px solid var(--tinta);box-shadow:0 3px 12px rgba(4,1,20,.6);pointer-events:none}.cor-b input:focus-visible+i{outline:2px solid var(--lampada);outline-offset:3px}
+@media(max-width:350px){.eu{gap:10px}.eu .tf{white-space:normal;text-align:left}.eu .bt{padding-inline:12px;white-space:normal}}
 </style>
 </head>
 <body>
@@ -881,6 +885,7 @@ const curto = n => { const p = n.trim().split(/\s+/), a = norm(p[0]); if (p.leng
 const junta = L => L.join(', ').replace(/, ([^,]*)$/, ' e $1');
 
 // ================== CADASTRO ÚNICO ==================
+const HEX = /^#[0-9A-F]{6}$/;
 let IND = { nome: new Map(), foto: {}, cor: {} }; // nome normalizado (ou nome antigo) → nome do cadastro
 const canon = n => IND.nome.get(norm(n)) || n;
 const pessoaDe = n => { const c = norm(canon(n)); return gente().find(p => norm(p.nome) === c); };
@@ -900,7 +905,7 @@ const unificado = () => !!S.cad && Object.keys(S.cad).length > 0;
 function recompor() {
   // só monta a lista quando as duas equipes chegaram; antes disso, quem é das duas pareceria ser de uma só
   S.pessoas = unificado() ? S.cad : EQS.every(k => S.t[k].veio) ? unir(sugerePares()) : {}; const G = gente(); IND = { nome: new Map(), foto: {}, cor: {} };
-  G.forEach(p => antigos(p).forEach(a => IND.nome.set(norm(a), p.nome))); G.forEach((p, i) => { const n = norm(p.nome); IND.nome.set(n, p.nome); IND.cor[n] = CORES[i % CORES.length]; if (/^(data:image\/|https:\/\/)/.test(p.foto || '')) IND.foto[n] = p.foto; });
+  G.forEach(p => antigos(p).forEach(a => IND.nome.set(norm(a), p.nome))); G.forEach((p, i) => { const n = norm(p.nome); IND.nome.set(n, p.nome); IND.cor[n] = HEX.test(p.cor || '') ? p.cor : CORES[i % CORES.length]; if (/^(data:image\/|https:\/\/)/.test(p.foto || '')) IND.foto[n] = p.foto; });
   EQS.forEach(k => { const t = S.t[k]; t.escala = Object.fromEntries(Object.entries(t.bruto).map(([id, e]) => [id, e?.sonoplasta ? { ...e, sonoplasta: canon(e.sonoplasta), ...(e.trocaDe ? { trocaDe: canon(e.trocaDe) } : {}) } : e])); });
   const eu = le('euNome') || le(S.eq === 'reg' ? 'regEu' : 'sonoEu') || le('regEu') || le('sonoEu'); S.eu = G.length ? pessoaDe(eu)?.nome || '' : eu;
 }
@@ -1101,11 +1106,23 @@ async function recortar(f) {
 }
 const podeFoto = p => master() || EQS.some(k => p?.[k] && S.acesso?.[k]);
 const souP = p => !!S.eu && !!p && norm(p.nome) === norm(S.eu); // a própria pessoa troca a foto dela, sem senha
+// cor do contorno: um ponto de 0 a 100 na mesma faixa de cores desenhada no CSS (.cor-b)
+const FAIXA = [[0, 0xFF7F8E], [17, 0xFFB44A], [31, 0xF2DC5C], [45, 0x7FE07A], [58, 0x5BE0D0], [71, 0x6CB8FF], [84, 0xA79BFF], [100, 0xF58BEA]];
+const corDoX = x => { const i = Math.max(1, FAIXA.findIndex(f => x <= f[0])), [a, A] = FAIXA[i - 1], [z, Z] = FAIXA[i], q = (x - a) / (z - a); return '#' + [16, 8, 0].map(d => Math.round((A >> d & 255) + ((Z >> d & 255) - (A >> d & 255)) * q).toString(16).padStart(2, '0')).join('').toUpperCase(); };
+const xDaCor = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), L = Array.from({ length: 101 }, (_, x) => { const c = corDoX(x); return v.reduce((a, y, i) => a + (y - parseInt(c.slice(1 + i * 2, 3 + i * 2), 16)) ** 2, 0); }); return L.indexOf(Math.min(...L)); };
 function fotoPessoa(id) {
   const p = S.pessoas[id]; if (!p || !(podeFoto(p) || souP(p))) return; const dir = podeFoto(p), ref = refP.child(id).child('foto'), salvar = (foto, msg) => { const antes = p.foto || null; ref.set(foto).then(() => toast(msg, antes || dir ? () => ref.set(antes).catch(erro) : null), dir ? erro : () => toast('A foto não foi salva. Avise a direção: falta publicar as regras novas no Firebase.')); };
-  const trocar = () => escolherFoto(d => semBanco() || salvar(d, souP(p) ? 'Sua foto foi trocada' : `Foto de ${p.nome} salva`)); if (!p.foto || !dir) return trocar(); // só a direção pode deixar alguém sem foto
-  abrir(`<h3>Foto de ${esc(p.nome)}</h3><div class="fotona">${av(p.nome)}</div><div class="rod"><button class="bt perigo" id="fT">Remover foto</button><button class="bt p" id="fN2">Escolher outra</button></div>`);
-  $('#fN2').onclick = () => { dlg.close(); trocar(); }; $('#fT').onclick = () => { dlg.close(); salvar(null, `Foto de ${p.nome} removida`); };
+  const trocar = () => escolherFoto(d => semBanco() || salvar(d, souP(p) ? 'Sua foto foi trocada' : `Foto de ${p.nome} salva`)), x0 = xDaCor(cor(p.nome));
+  abrir(`<h3>${souP(p) ? 'Sua foto' : `Foto de ${esc(p.nome)}`}</h3><div class="fotona">${av(p.nome)}</div><div class="cor-b" id="corB" style="--x:${x0};--k:${corDoX(x0)}"><input type="range" id="corR" min="0" max="100" step="1" value="${x0}" aria-label="Cor do contorno da foto"><i></i></div>
+  <div class="rod">${p.foto && dir ? '<button class="bt perigo" id="fT">Remover foto</button>' : ''}<button class="bt p" id="fN2">${p.foto ? 'Escolher outra' : 'Escolher foto'}</button></div>`); document.activeElement?.blur(); // só a direção pode deixar alguém sem foto
+  $('#fN2').onclick = () => { dlg.close(); trocar(); }; if ($('#fT')) $('#fT').onclick = () => { dlg.close(); salvar(null, `Foto de ${p.nome} removida`); };
+  const b = $('#corB'), r = $('#corR'), rosto = $('.fotona .av'); let salva = x0, dedo = null;
+  const pinta = x => { r.value = x; const k = corDoX(+r.value); b.style.setProperty('--x', r.value); b.style.setProperty('--k', k); rosto.style.setProperty('--c', k); };
+  const fixa = () => { const x = +r.value; if (x === salva) return; const era = salva; salva = x; if (semBanco()) return;
+    refP.child(id).child('cor').set(corDoX(x)).then(() => toast('Cor salva'), () => { salva = era; if (b.isConnected) pinta(era); toast('A cor não foi salva. Avise a direção: falta publicar as regras novas no Firebase.'); }); };
+  const vai = e => { const q = b.getBoundingClientRect(); pinta(Math.round((e.clientX - q.left - 16) / (q.width - 32) * 100)); };
+  b.onpointerdown = e => { if (e.button) return; dedo = e.pointerId; b.setPointerCapture(dedo); vai(e); }; b.onpointermove = e => { if (e.pointerId === dedo) vai(e); };
+  b.onpointerup = b.onpointercancel = e => { if (e.pointerId === dedo) { dedo = null; fixa(); } }; r.oninput = () => pinta(+r.value); r.onchange = fixa;
 }
 
 // ================== NAVEGAÇÃO ==================
@@ -1282,7 +1299,7 @@ function tInicio() {
   $('#cancoes').innerHTML = dM ? `<h3>Músicas${fut.length ? '' : ' de ' + (falta(dM) === 0 ? 'hoje' : falta(dM) === 1 ? 'amanhã' : longa(dM).toLowerCase())}</h3>${blocoMusicas(dM)}${temPart(dM) ? `<h4>Participação especial</h4>${verPart(dM)}` : ''}` : ''; $('#cancoes').hidden = !dM;
   const eu = S.eu, meus = eu ? fut.filter(e => norm(e.sonoplasta) === norm(eu)) : [];
   $('#minha').innerHTML = !eu ? `<p class="vazio">Escolha seu nome para ver aqui só os seus dias.</p><button class="bt p" style="width:100%;margin-top:6px" data-act="meuNome">Escolher meu nome</button>` :
-    `<div class="eu">${unificado() ? `<button class="fotoB" data-act="minhaFoto" aria-label="Trocar a sua foto">${av(eu)}<span class="cam">${ico('camera')}</span></button>` : av(eu)}<div><b>${esc(eu)}</b>${unificado() ? `<button class="tf" data-act="minhaFoto">${IND.foto[norm(eu)] ? 'Trocar foto' : 'Pôr uma foto'}</button>` : ''}</div><button class="bt" data-act="meuNome">Trocar nome</button></div>` + (!meus.length ? `<p class="vazio">Você não tem escala ${EQ[S.eq].da} nos próximos dias.</p>` :
+    `<div class="eu">${unificado() ? `<button class="fotoB" data-act="minhaFoto" aria-label="Mudar a sua foto e a cor do contorno">${av(eu)}<span class="cam">${ico('camera')}</span></button>` : av(eu)}<div><b>${esc(eu)}</b>${unificado() ? `<button class="tf" data-act="minhaFoto">${IND.foto[norm(eu)] ? 'Foto e cor' : 'Pôr uma foto'}</button>` : ''}</div><button class="bt" data-act="meuNome">Trocar nome</button></div>` + (!meus.length ? `<p class="vazio">Você não tem escala ${EQ[S.eq].da} nos próximos dias.</p>` :
       `<div>${meus.slice(0, 5).map(e => linha(e, true)).join('')}</div>${meus.length > 5 ? `<p class="vazio">E mais ${meus.length - 5} depois.</p>` : ''}<button class="bt p" style="width:100%;margin-top:14px" data-act="ics">${ico('cal')}Pôr na agenda do celular</button><p class="dica">Não pode em algum dia? Toque nele para pedir troca.</p>`) + '<button class="av-lin" id="avLin" data-act="avisos" hidden></button>'; pintaAvisos();
 }
 function baixar(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
@@ -1774,7 +1791,7 @@ async function salvarPessoa() {
   salvando = true; b.disabled = true; b.textContent = 'Salvando…';
   try {
     const id = F.id || refP.push().key, d = { dsom: F.papel === 'dir' && F.dsom, dreg: F.papel === 'dir' && F.dreg, master: F.papel === 'master' }, ap = [...new Set([...antigos(antes), ...(antes && norm(antes.nome) !== norm(nome) ? [antes.nome] : [])])].filter(n => norm(n) !== norm(nome));
-    const p = { nome, ...(F.foto ? { foto: F.foto } : {}), ...Object.fromEntries(['som', 'reg'].filter(k => F[k]).map(k => [k, true])), ...Object.fromEntries(Object.keys(d).filter(k => d[k]).map(k => [k, true])), ...(ap.length ? { antes: ap } : {}) }, up = {};
+    const p = { nome, ...(F.foto ? { foto: F.foto } : {}), ...(S.pessoas[id]?.cor ? { cor: S.pessoas[id].cor } : {}), ...Object.fromEntries(['som', 'reg'].filter(k => F[k]).map(k => [k, true])), ...Object.fromEntries(Object.keys(d).filter(k => d[k]).map(k => [k, true])), ...(ap.length ? { antes: ap } : {}) }, up = {};
     if (F.papel || antes?.acesso) { const ac = { pessoa: id, ...(d.master ? { master: true } : {}), ...(d.dsom ? { som: true } : {}), ...(d.dreg ? { reg: true } : {}) }, tem = Object.entries((await banco.ref('acessos').once('value')).val() || {}).filter(([, a]) => a?.pessoa === id).map(([u]) => u);
       if (cria) { const c = await criarLogin(id, (antes?.acesso || antes?.acessoN || 0) + 1, F.senha); tem.forEach(u => up['acessos/' + u] = null); up['acessos/' + c.uid] = ac; p.acesso = c.n; }
       else tem.forEach(u => up['acessos/' + u] = F.papel ? ac : null); if (!cria && F.papel) p.acesso = antes.acesso; else if (!F.papel) p.acessoN = antes?.acesso || antes?.acessoN || 0; }

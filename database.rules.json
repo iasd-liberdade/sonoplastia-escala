@@ -104,6 +104,10 @@
           ".write": "data.parent().child('nome').exists() && ((newData.isString() && newData.val().beginsWith('data:image/jpeg;base64,')) || (auth != null && ((root.child('acessos').child(auth.uid).child('som').val() === true && data.parent().child('som').val() === true) || (root.child('acessos').child(auth.uid).child('reg').val() === true && data.parent().child('reg').val() === true))))",
           ".validate": "newData.isString() && newData.val().length <= 200000 && (newData.val().beginsWith('data:image/jpeg;base64,') || newData.val().beginsWith('https://'))"
         },
+        "cor": {
+          ".write": "data.parent().child('nome').exists() && newData.isString()",
+          ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-F]{6}$/)"
+        },
         "som": {
           ".validate": "newData.val() === true"
         },
